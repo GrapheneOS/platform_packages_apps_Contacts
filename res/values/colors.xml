@@ -256,4 +256,7 @@
     <!-- Highlight color used in places such as ripples -->
     <color name="control_highlight_color">#1A000000</color>
 
+    <color name="icon_fill_color">@android:color/white</color>
+    <color name="sold_background_color">@android:color/white</color>
+    <color name="navigation_bar_color">@android:color/transparent</color>
 </resources>
