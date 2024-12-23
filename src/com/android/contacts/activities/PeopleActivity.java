@@ -50,6 +50,7 @@ import android.widget.Toast;
 import androidx.annotation.LayoutRes;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.graphics.drawable.DrawerArrowDrawable;
 import androidx.appcompat.widget.Toolbar;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.content.ContextCompat;
@@ -389,6 +390,10 @@ public class PeopleActivity extends AppCompatContactsActivity implements
                 onBackPressed();
             }
         });
+
+        DrawerArrowDrawable drawerArrowDrawable = new DrawerArrowDrawable(this);
+        drawerArrowDrawable.setColor(ContextCompat.getColor(this, R.color.actionbar_icon_color));
+        mToggle.setDrawerArrowDrawable(drawerArrowDrawable);
 
         // Set up navigation mode.
         if (savedState != null) {
