@@ -389,7 +389,7 @@
     <string name="exporting_vcard_finished_title" msgid="1984393609140969504">"Izvoz fajla <xliff:g id="FILENAME">%s</xliff:g> je završen."</string>
     <string name="exporting_vcard_finished_title_fallback" msgid="9029067439586573959">"Izvoz kontakata je završen."</string>
     <string name="exporting_vcard_finished_toast" msgid="5463125514187187782">"Izvoz kontakata je završen. Kliknite obavještenje da podijelite kontakte."</string>
-    <string name="touch_to_share_contacts" msgid="7678194978416052577">"Dodirnite da podijelite kontakte."</string>
+    <string name="touch_to_share_contacts" msgid="7678194978416052577">"Dodirnite za dijeljenje kontakata."</string>
     <string name="exporting_vcard_canceled_title" msgid="1287529222628052526">"Izvoz fajla <xliff:g id="FILENAME">%s</xliff:g> je otkazan."</string>
     <string name="exporting_contact_list_title" msgid="6599904516394311592">"Izvoz podataka kontakta u toku"</string>
     <string name="exporting_contact_list_message" msgid="6253904938452184387">"Podaci kontakta se izvoze."</string>
