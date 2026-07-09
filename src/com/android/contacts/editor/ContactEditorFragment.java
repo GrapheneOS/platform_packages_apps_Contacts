@@ -1072,17 +1072,20 @@ public class ContactEditorFragment extends Fragment
         // If there is no default account or the accounts have changed such that we need to
         // prompt the user again, then launch the account prompt.
         if (mEditorUtils.shouldShowAccountChangedNotification(accounts)) {
-            Intent intent = new Intent(Settings.ACTION_SET_DEFAULT_ACCOUNT);
+            final Intent intent = new Intent(Settings.ACTION_SET_DEFAULT_ACCOUNT);
             // Prevent a second instance from being started on rotates
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            mStatus = Status.SUB_ACTIVITY;
-            startActivityForResult(intent, REQUEST_CODE_ACCOUNTS_CHANGED);
-        } else {
-            // Otherwise, there should be a default account. Then either create a local contact
-            // (if default account is null) or create a contact with the specified account.
-            AccountWithDataSet defaultAccount = mEditorUtils.getOnlyOrDefaultAccount(accounts);
-            createContact(defaultAccount);
+            if (intent.resolveActivity(mContext.getPackageManager()) != null) {
+                mStatus = Status.SUB_ACTIVITY;
+                startActivityForResult(intent, REQUEST_CODE_ACCOUNTS_CHANGED);
+                return;
+            }
         }
+
+        // Otherwise, there should be a default account. Then either create a local contact
+        // (if default account is null) or create a contact with the specified account.
+        final AccountWithDataSet defaultAccount = mEditorUtils.getOnlyOrDefaultAccount(accounts);
+        createContact(defaultAccount);
     }
 
     /**
