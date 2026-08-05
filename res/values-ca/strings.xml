@@ -18,7 +18,7 @@
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="applicationLabel" msgid="8908212014470937609">"Contactes"</string>
     <string name="contactsList" msgid="4456188358262700898">"Contactes"</string>
-    <string name="shortcut_add_contact" msgid="7949342235528657981">"Afegeix un contacte"</string>
+    <string name="shortcut_add_contact" msgid="7949342235528657981">"Afegeix contacte"</string>
     <string name="shortcutContact" msgid="8009736387364461511">"Contacte"</string>
     <string name="shortcutDialContact" msgid="155367248069127153">"Marcatge directe"</string>
     <string name="shortcutMessageContact" msgid="9123517151981679277">"Missatge directe"</string>
