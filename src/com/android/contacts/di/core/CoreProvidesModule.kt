@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.content.pm.ShortcutManager
 import android.content.res.Resources
+import android.net.ConnectivityManager
 import android.os.PowerManager
 import android.os.UserManager
 import android.telecom.TelecomManager
@@ -22,6 +23,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import java.io.File
 import kotlin.random.Random
+import kotlin.time.TimeSource
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.asCoroutineDispatcher
@@ -82,6 +84,14 @@ internal class CoreProvidesModule {
 
     @Provides
     @Reusable
+    fun provideConnectivityManager(
+        @ApplicationContext context: Context,
+    ): ConnectivityManager {
+        return context.getSystemService(ConnectivityManager::class.java)
+    }
+
+    @Provides
+    @Reusable
     fun provideTelephonyManager(
         @ApplicationContext context: Context,
     ): TelephonyManager {
@@ -132,6 +142,12 @@ internal class CoreProvidesModule {
     @Reusable
     fun provideCurrentTimeProvider(): CurrentTimeProvider {
         return CurrentTimeProvider { System.currentTimeMillis() }
+    }
+
+    @Provides
+    @Reusable
+    fun provideTimeSource(): TimeSource {
+        return TimeSource.Monotonic
     }
 
     @Provides

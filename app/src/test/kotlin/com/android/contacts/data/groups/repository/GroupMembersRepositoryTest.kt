@@ -14,6 +14,7 @@ import android.provider.ContactsContract.Data
 import android.provider.ContactsContract.RawContacts
 import app.cash.turbine.test
 import com.android.contacts.ContactSaveService
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.data.contacts.delegate.QueryContactsRepositoryDelegateImpl.Companion.PROJECTION
 import com.android.contacts.data.contacts.model.AccountQuerySelection.Companion.LOCAL_RAW_CONTACT_SELECTION
 import com.android.contacts.data.contacts.model.AccountQuerySelection.Companion.WITHOUT_DATA_SET_RAW_CONTACT_SELECTION
@@ -26,7 +27,6 @@ import com.android.contacts.data.settings.model.SortOrder
 import com.android.contacts.data.tests.givenQueryResult
 import com.android.contacts.data.tests.givenQueryRows
 import com.android.contacts.data.tests.givenRegisteredContentObserver
-import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.group.GroupUtil
 import com.android.contacts.tests.factory.AccountModelFactory
 import io.mockk.mockk
@@ -93,8 +93,8 @@ internal class GroupMembersRepositoryTest {
     @Test
     fun queryGroupMembers_mapsRows() = runTest {
         contentResolver.givenQueryRows(
-            arrayOf(1L, "Alice", "Alice", null, 1),
-            arrayOf(2L, null, null, null, 0),
+            arrayOf(1L, "Alice", "Alice", null, 1, null),
+            arrayOf(2L, null, null, null, 0, null),
         )
 
         val result = subject.queryGroupMembers(7L, SortOrder.GIVEN_NAME_FIRST).first()
@@ -125,12 +125,12 @@ internal class GroupMembersRepositoryTest {
     @Test
     fun queryGroupMembers_whenContactsChange_emitsAgain() = runTest {
         val observerSlot = contentResolver.givenRegisteredContentObserver()
-        contentResolver.givenQueryRows(arrayOf(1L, "Alice", null, null, 0))
+        contentResolver.givenQueryRows(arrayOf(1L, "Alice", null, null, 0, null))
 
         subject.queryGroupMembers(7L, SortOrder.GIVEN_NAME_FIRST).test {
             assertEquals(1L, awaitItem().single().id)
 
-            contentResolver.givenQueryRows(arrayOf(2L, "Bob", null, null, 0))
+            contentResolver.givenQueryRows(arrayOf(2L, "Bob", null, null, 0, null))
             observerSlot.captured.onChange(false)
 
             assertEquals(2L, awaitItem().single().id)

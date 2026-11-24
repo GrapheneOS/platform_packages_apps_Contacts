@@ -44,8 +44,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.android.contacts.R
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.domain.accounts.model.AccountIconData
-import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.ui.common.model.SelectableItem
 import com.android.contacts.ui.core.ContactsPreviewTheme
 import com.android.contacts.ui.core.scrollingScreenPadding

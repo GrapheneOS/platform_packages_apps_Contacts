@@ -5,10 +5,10 @@ import android.net.Uri
 import android.provider.ContactsContract
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
+import com.android.contacts.data.accounts.model.AccountModel
+import com.android.contacts.data.accounts.repository.AccountsRepository
 import com.android.contacts.domain.accounts.model.AccountDisplayModel
-import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.domain.accounts.usecase.GetDefaultAccount
-import com.android.contacts.domain.accounts.usecase.LoadAccounts
 import com.android.contacts.domain.groups.model.Group
 import com.android.contacts.domain.groups.model.GroupFilter
 import com.android.contacts.domain.groups.model.GroupSort
@@ -52,7 +52,7 @@ internal class GroupsViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private val getGroups = mockk<GetGroups>(relaxed = true)
-    private val loadAccounts = mockk<LoadAccounts>(relaxed = true)
+    private val accountsRepository = mockk<AccountsRepository>(relaxed = true)
     private val groupsUiMapper = mockk<GroupsUiMapper>(relaxed = true)
     private val getDefaultAccount = mockk<GetDefaultAccount>(relaxed = true)
 
@@ -60,7 +60,7 @@ internal class GroupsViewModelTest {
     fun setUp() {
         mockkStatic(ContentUris::class)
         every { getGroups(any(), any()) } returns emptyFlow()
-        every { loadAccounts(any()) } returns emptyFlow()
+        every { accountsRepository.observeAccounts(any()) } returns emptyFlow()
         every { getDefaultAccount() } returns DEFAULT_ACCOUNT
         every {
             groupsUiMapper.map(any(), any(), any())
@@ -76,7 +76,7 @@ internal class GroupsViewModelTest {
     fun whenGroupsFailToLoad_close() =
         runTest(context = mainDispatcherRule.testDispatcher) {
             every { getGroups(any(), any()) } returns flowOf(null)
-            every { loadAccounts(any()) } returns flowOf(emptyList())
+            every { accountsRepository.observeAccounts(any()) } returns flowOf(emptyList())
             val viewModel = createViewModel()
 
             viewModel.uiState.test {
@@ -249,7 +249,7 @@ internal class GroupsViewModelTest {
         return GroupsViewModel(
             savedStateHandle = SavedStateHandle(initialState),
             getGroups = getGroups,
-            loadAccounts = loadAccounts,
+            accountsRepository = accountsRepository,
             groupsUiMapper = groupsUiMapper,
             getDefaultAccount = getDefaultAccount,
             ioDispatcher = mainDispatcherRule.testDispatcher,
@@ -264,7 +264,7 @@ internal class GroupsViewModelTest {
     private fun givenInsertableAccounts(
         accounts: List<AccountDisplayModel>,
     ): List<AccountDisplayModel> {
-        every { loadAccounts(any()) } returns flowOf(accounts)
+        every { accountsRepository.observeAccounts(any()) } returns flowOf(accounts)
         return accounts
     }
 

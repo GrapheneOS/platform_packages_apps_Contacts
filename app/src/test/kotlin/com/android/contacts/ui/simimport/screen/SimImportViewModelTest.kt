@@ -3,8 +3,8 @@ package com.android.contacts.ui.simimport.screen
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import com.android.contacts.domain.accounts.model.AccountDisplayModel
+import com.android.contacts.domain.accounts.model.AccountFilter
 import com.android.contacts.domain.accounts.usecase.GetDefaultAccount
-import com.android.contacts.domain.accounts.usecase.LoadAccounts
 import com.android.contacts.domain.sim.model.SimContactsResult
 import com.android.contacts.domain.sim.usecase.LoadSimCards
 import com.android.contacts.domain.sim.usecase.LoadSimContacts
@@ -27,6 +27,7 @@ import io.mockk.verify
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.consumeAsFlow
 import kotlinx.coroutines.flow.emptyFlow
@@ -555,7 +556,7 @@ class SimImportViewModelTest {
         loadSimContacts: LoadSimContacts = {
             flowOf(SimContactsResult(contacts = listOf(SimContactFactory.build())))
         },
-        loadAccounts: LoadAccounts = {
+        loadAccounts: (AccountFilter?) -> Flow<List<AccountDisplayModel>> = {
             flowOf(listOf(AccountDisplayModelFactory.build()))
         },
         startSimImport: StartSimImport = { _, _, _ -> },
@@ -564,7 +565,9 @@ class SimImportViewModelTest {
         getDefaultAccount = getDefaultAccount,
         loadSimCards = loadSimCards,
         loadSimContacts = loadSimContacts,
-        loadAccounts = loadAccounts,
+        accountsRepository = mockk {
+            every { observeAccounts(any()) } answers { loadAccounts(firstArg()) }
+        },
         startSimImport = startSimImport,
         accountUiModelMapper = accountUiModelMapper,
         simContactUiModelMapper = simContactUiModelMapper,

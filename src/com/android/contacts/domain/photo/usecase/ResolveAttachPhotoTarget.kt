@@ -1,10 +1,10 @@
 package com.android.contacts.domain.photo.usecase
 
 import android.net.Uri
+import com.android.contacts.data.accounts.model.AccountModel
+import com.android.contacts.data.accounts.repository.AccountsRepository
 import com.android.contacts.domain.accounts.model.AccountFilter
-import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.domain.accounts.usecase.GetDefaultAccount
-import com.android.contacts.domain.accounts.usecase.LoadAccounts
 import com.android.contacts.domain.accounts.usecase.ShouldPromptForDefaultAccount
 import com.android.contacts.domain.contacts.usecase.LoadRawContacts
 import com.android.contacts.domain.photo.model.AttachPhotoTarget
@@ -17,7 +17,7 @@ internal fun interface ResolveAttachPhotoTarget {
 
 internal class ResolveAttachPhotoTargetImpl @Inject constructor(
     private val loadRawContacts: LoadRawContacts,
-    private val loadAccounts: LoadAccounts,
+    private val accountsRepository: AccountsRepository,
     private val shouldPromptForDefaultAccount: ShouldPromptForDefaultAccount,
     private val getDefaultAccount: GetDefaultAccount,
 ) : ResolveAttachPhotoTarget {
@@ -39,7 +39,7 @@ internal class ResolveAttachPhotoTargetImpl @Inject constructor(
     }
 
     private suspend fun resolveNewRawContactTarget(): AttachPhotoTarget {
-        val accounts = loadAccounts(AccountFilter.CONTACTS_INSERTABLE)
+        val accounts = accountsRepository.observeAccounts(AccountFilter.CONTACTS_INSERTABLE)
             .first()
             .map { it.account }
 

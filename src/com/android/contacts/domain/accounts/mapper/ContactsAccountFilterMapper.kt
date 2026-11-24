@@ -2,7 +2,8 @@ package com.android.contacts.domain.accounts.mapper
 
 import android.content.Context
 import android.graphics.drawable.Drawable
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.mapper.AccountModelMapper
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.domain.accounts.model.ContactsAccountFilter
 import com.android.contacts.list.ContactListFilter
 import com.android.contacts.model.AccountTypeManager

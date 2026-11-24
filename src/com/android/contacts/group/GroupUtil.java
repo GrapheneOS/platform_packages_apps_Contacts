@@ -46,15 +46,6 @@ public final class GroupUtil {
     private GroupUtil() {
     }
 
-    public static long[] convertLongSetToLongArray(Set<Long> set) {
-        final Long[] contactIds = set.toArray(new Long[set.size()]);
-        final long[] result = new long[contactIds.length];
-        for (int i = 0; i < contactIds.length; i++) {
-            result[i] = contactIds[i];
-        }
-        return result;
-    }
-
     public static boolean isSystemIdFFC(String systemId) {
         return systemId != null && !TextUtils.isEmpty(systemId) && FFC_GROUPS.contains(systemId);
     }

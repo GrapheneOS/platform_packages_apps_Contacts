@@ -1,6 +1,6 @@
 package com.android.contacts.ui.interactions.importing.screen.model
 
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.model.AccountModel
 
 internal sealed interface ImportAction {
     data object Dismiss : ImportAction

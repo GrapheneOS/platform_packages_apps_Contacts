@@ -36,7 +36,6 @@
     <string name="menu_splitAggregate" msgid="2062290275288905833">"සබැඳි ඉවත් කරන්න"</string>
     <string name="menu_renameGroup" msgid="2685886609399776475">"ලේබලය නැවත නම් කරන්න"</string>
     <string name="menu_deleteGroup" msgid="1180215594530228294">"ලේබලය මකන්න"</string>
-    <string name="menu_addToGroup" msgid="5034813446697655310">"සම්බන්ධතාව එක් කරන්න"</string>
     <string name="menu_addContactsToGroup" msgid="4549318978482280577">"සම්බන්ධතා එක් කරන්න"</string>
     <string name="menu_removeFromGroup" msgid="8753799091967887958">"ලේබලයෙන් ඉවත් කරන්න"</string>
     <string name="menu_new_group_action_bar" msgid="1670312283925872483">"ලේබලය තනන්න"</string>
@@ -62,8 +61,6 @@
     <string name="contacts_deleted_toast" msgid="3185825083067357305">"{count,plural, =1{සම්බන්ධතාව මැකිණි}one{සම්බන්ධතා මැකිණි}other{සම්බන්ධතා මැකිණි}}"</string>
     <string name="contacts_count" msgid="92227640680327707">"{count,plural, =1{# සම්බන්ධතාවයක්}one{සම්බන්ධතා #ක්}other{සම්බන්ධතා #ක්}}"</string>
     <string name="contacts_count_with_account" msgid="3921405666045433256">"{count,plural, =1{# සම්බන්ධතාවයක් · {account}}one{සම්බන්ධතා #ක් · {account}}other{සම්බන්ධතා #ක් · {account}}}"</string>
-    <string name="title_from_google" msgid="2554633992366572820">"Google වෙතින්"</string>
-    <string name="title_from_other_accounts" msgid="7813596336566711843">"<xliff:g id="ACCOUNT">%s</xliff:g> වෙතින්"</string>
     <string name="menu_set_ring_tone" msgid="8876328286439724181">"රිංග්ටෝනය සකසන්න"</string>
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"මෙම සම්බන්ධතාව කියවීමට-පමණී. එය මැකීමට නොහැකිය, නමුත් ඔබට එය සැඟවීමට හැකිය."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"සම්බන්ධතාව සඟවන්න"</string>
@@ -82,8 +79,6 @@
     <string name="removePhoto" msgid="1190099414600730001">"ඡායාරූපය මකන්න"</string>
     <string name="noContacts" msgid="3030512741779213810">"ඔබගේ සම්බන්ධතා ලැයිස්තුව හිස්ය"</string>
     <string name="emptyGroup" msgid="8598261660865081152">"මෙම ලේබලය සහිත සම්බන්ධතා නැත."</string>
-    <string name="emptyAccount" msgid="7450843210977018582">"මෙම ගිණුමෙහි සම්බන්ධතා නොමැත"</string>
-    <string name="emptyMainList" msgid="3266182207039677163">"ඔබගේ සම්බන්ධතා ලැයිස්තුව හිස්ය"</string>
     <string name="contactSavedNamedToast" msgid="3067050290584834386">"<xliff:g id="DISPLAY_NAME">%s</xliff:g> සුරැකිණි"</string>
     <string name="contactSavedToast" msgid="4370392215196995301">"සම්බන්ධතාවය සුරකින ලදි"</string>
     <string name="contactUnlinkedToast" msgid="6791720274141804377">"සම්බන්ධතා සබැඳි ඉවත් කරන ලදී"</string>
@@ -113,7 +108,6 @@
     <string name="missing_app" msgid="5674389915738964148">"මෙම ක්‍රියාව හැසිරවීමට යෙදුමක් සොයාගත්තේ නැත"</string>
     <string name="menu_share" msgid="6343022811796001773">"බෙදාගන්න"</string>
     <string name="menu_add_contact" msgid="5822356185421997656">"සම්බන්ධතා වලට එක් කරන්න"</string>
-    <string name="menu_add_contacts" msgid="7114262784903366463">"එක් කරන්න"</string>
     <string name="title_share_via" msgid="3300082736229182956">"{count,plural, =1{මේ ඔස්සේ සම්බන්ධතාව බෙදා ගන්න}one{මේ ඔස්සේ සම්බන්ධතා බෙදා ගන්න}other{මේ ඔස්සේ සම්බන්ධතා බෙදා ගන්න}}"</string>
     <string name="group_name_dialog_insert_title" msgid="5495572488613178283">"ලේබලය තනන්න"</string>
     <string name="group_name_dialog_update_title" msgid="3955919589366745101">"ලේබලය නැවත නම් කරන්න"</string>
@@ -131,7 +125,6 @@
     <string name="editor_uneditable_section_title" msgid="4022820593578859556">"මෙම තතු යාවත්කාලීන කළ නොහැක"</string>
     <string name="cancel_button_content_description" msgid="7407595608883650004">"අවලංගු කරන්න"</string>
     <string name="back_arrow_content_description" msgid="6727142616775523605">"ආපසු"</string>
-    <string name="action_menu_back_from_edit_select" msgid="7911226757462657242">"වසන්න"</string>
     <string name="aggregation_suggestion_edit_dialog_message" msgid="4339333746086996062">"තෝරාගෙන ඇති සම්බන්ධතාවය සංස්කරණය කිරීමට මාරු වෙන්නද? ඔබ දැනට ඇතුළු කළ තොරතුරු පිටපත් වනු ඇත."</string>
     <string name="contact_directory_description" msgid="1773630547110881835">"<xliff:g id="TYPE">%1$s</xliff:g> නාමාවලිය"</string>
     <string name="activity_title_settings" msgid="4004290638426915162">"සැකසීම්"</string>
@@ -143,7 +136,6 @@
     <string name="non_phone_add_to_contacts" msgid="5472784294274676663">"සම්බන්ධතා වලට එක් කරන්න"</string>
     <string name="non_phone_close" msgid="2792373584950696532">"වසන්න"</string>
     <string name="date_year_toggle" msgid="8930759990426623823">"වර්ෂය අතුළත් කරන්න"</string>
-    <string name="contacts_unavailable_add_account" msgid="5196453892411710750">"ගිණුම එක් කරන්න"</string>
     <string name="contacts_unavailable_import_contacts" msgid="4914180876114104054">"ආයාත කරන්න"</string>
     <string name="create_group_item_label" msgid="921929508079162463">"අලුත් එකක් තනන්න..."</string>
     <string name="delete_group_dialog_message" msgid="754082019928025404">"\"<xliff:g id="GROUP_LABEL">%1$s</xliff:g>\" ලේබලය මකන්නද? (සම්බන්ධතා ඒවාම නොමැකෙනු ඇත.)"</string>
@@ -155,7 +147,6 @@
     <string name="cancel_confirmation_dialog_message" msgid="7486892574762212762">"වෙනස්කම් ඉවතලන්න ද?"</string>
     <string name="cancel_confirmation_dialog_cancel_editing_button" msgid="8280294641821133477">"ඉවතලන්න"</string>
     <string name="cancel_confirmation_dialog_keep_editing_button" msgid="7117943783437253341">"අවලංගු කරන්න"</string>
-    <string name="enter_contact_name" msgid="521859148893732679">"සම්බන්ධතා සොයන්න"</string>
     <string name="local_profile_title" msgid="1613784248702623410">"මගේ දේශීය පැතිකඩ"</string>
     <string name="external_profile_title" msgid="2706282819025406927">"මගේ <xliff:g id="EXTERNAL_SOURCE">%1$s</xliff:g> පැතිකඩ"</string>
     <string name="contact_editor_title_new_contact" msgid="7534775011591770343">"නව සම්බන්ධතාව තනන්න"</string>
@@ -188,8 +179,6 @@
     <string name="editor_account_selector_read_only_title" msgid="4870485850053962114">"<xliff:g id="ACCOUNT">%s</xliff:g> වෙතින් සම්බන්ධතා තොරතුරු සංස්කරණය කළ නොහැකිය"</string>
     <string name="editor_delete_view_description" msgid="4549610631864383156">"<xliff:g id="DATA_TYPE">%1$s </xliff:g><xliff:g id="DATA_KIND">%2$s</xliff:g> මැකීම"</string>
     <string name="editor_delete_view_description_short" msgid="6471032197042328181">"<xliff:g id="DATA_KIND">%s</xliff:g> මැකීම"</string>
-    <string name="navigation_drawer_open" msgid="3428713515765555712">"සංචාලන ලාච්චුව විවෘත කරන්න"</string>
-    <string name="navigation_drawer_close" msgid="3052989100471689722">"සංචාලන ලාච්චුව වසන්න"</string>
     <string name="menu_title_groups" msgid="3722199658759568221">"ලේබල"</string>
     <string name="undo" msgid="2446931036220975026">"පසුගමනය කරන්න"</string>
     <string name="call_custom" msgid="2844900154492073207">"<xliff:g id="CUSTOM_LABEL">%s</xliff:g> අමතන්න"</string>
@@ -308,7 +297,6 @@
     <string name="collapse_fields_description" msgid="3213872920491992960">"හකුළන්න"</string>
     <string name="announce_expanded_fields" msgid="8410808184164186871">"දිග හරින ලදී"</string>
     <string name="announce_collapsed_fields" msgid="7611318715383228182">"හකුළන ලදී"</string>
-    <string name="listCustomView" msgid="5782275477737032610">"අභිරුචිකරණය කළ දසුන"</string>
     <string name="dialog_new_contact_account" msgid="5652018124788855057">"ආයාත කළ සම්බන්ධතා මෙහි සුරකින්න:"</string>
     <string name="import_from_sim" msgid="7825280799813847991">"SIM කාඩ් පත"</string>
     <string name="import_from_sim_summary_fmt" msgid="4234771828377985321">"<xliff:g id="SIM_NAME">%1$s</xliff:g> SIM"</string>
@@ -378,7 +366,6 @@
     <string name="menu_blocked_numbers" msgid="7064680515202657609">"අවහිර කළ අංක"</string>
     <string name="contact_status_update_attribution" msgid="5051874518046969847">"<xliff:g id="SOURCE">%1$s</xliff:g> හරහා"</string>
     <string name="contact_status_update_attribution_with_date" msgid="2195847657702455703">"<xliff:g id="SOURCE">%2$s</xliff:g> ඔස්සේ <xliff:g id="DATE">%1$s</xliff:g>"</string>
-    <string name="action_menu_back_from_search" msgid="683765774264585732">"සෙවීම අවසන් කරන්න"</string>
     <string name="description_clear_search" msgid="1852934085825794095">"සෙවීම හිස් කරන්න"</string>
     <string name="select_account_dialog_title" msgid="5047523441152129207">"ගිණුම"</string>
     <string name="call_with_a_note" msgid="2463785820399287281">"සටහනක් සමගින් අමතන්න"</string>

@@ -1,8 +1,8 @@
 package com.android.contacts.ui.group.list.screen.mapper
 
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.domain.accounts.mapper.AccountDisplayModelMapper
 import com.android.contacts.domain.accounts.model.AccountDisplayModel
-import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.domain.groups.model.Group
 import com.android.contacts.ui.group.list.screen.model.AccountGroupsItem
 import com.android.contacts.ui.group.list.screen.model.GroupUiItem

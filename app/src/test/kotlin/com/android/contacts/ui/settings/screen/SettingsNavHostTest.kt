@@ -8,10 +8,13 @@ import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.v2.runComposeUiTest
+import com.android.contacts.tests.targetContext
+import com.android.contacts.ui.settings.debug.model.DebugOption
 import com.android.contacts.ui.settings.screen.model.ABOUT_BUILD_VERSION_TEST_TAG
 import com.android.contacts.ui.settings.screen.model.ABOUT_LICENSES_SCREEN_TEST_TAG
 import com.android.contacts.ui.settings.screen.model.ABOUT_LICENSES_TEST_TAG
@@ -34,6 +37,10 @@ internal class SettingsNavHostTest {
 
     private fun ComposeUiTest.openAbout() {
         onNodeWithTag(SETTINGS_ITEM_TEST_TAG_PREFIX + SettingsItemId.ABOUT.name).performClick()
+    }
+
+    private fun ComposeUiTest.openDebug() {
+        onNodeWithTag(SETTINGS_ITEM_TEST_TAG_PREFIX + SettingsItemId.DEBUG.name).performClick()
     }
 
     @Test
@@ -132,6 +139,54 @@ internal class SettingsNavHostTest {
             .assertDoesNotExist()
     }
 
+    @Test
+    fun whenDebugIsClicked_showsTheDebugOptions() = runComposeUiTest {
+        setContent {
+            Content(uiState = DEBUG_UI_STATE)
+        }
+
+        openDebug()
+
+        onNodeWithText(string(DebugOption.SeedTestData.titleId)).assertIsDisplayed()
+        onNodeWithText(string(DebugOption.ExportDatabase.titleId)).assertDoesNotExist()
+        onNodeWithTag(SETTINGS_ITEM_TEST_TAG_PREFIX + SettingsItemId.MY_INFO.name)
+            .assertDoesNotExist()
+    }
+
+    @Test
+    fun whenDebugOptionIsClicked_reportsTheAction() = runComposeUiTest {
+        val actions = mutableListOf<Action>()
+        setContent {
+            Content(onAction = actions::add, uiState = DEBUG_UI_STATE)
+        }
+        openDebug()
+
+        onNodeWithText(string(DebugOption.ClearSeededTestData.titleId)).performClick()
+
+        assertEquals(
+            listOf(Action.DebugOptionClicked(DebugOption.ClearSeededTestData)),
+            actions,
+        )
+    }
+
+    @Test
+    fun whenBackIsPressedOnDebug_returnsToTheMainScreen() = runComposeUiTest {
+        var backClicks = 0
+        setContent {
+            Content(onNavigateBack = { backClicks++ }, uiState = DEBUG_UI_STATE)
+        }
+        openDebug()
+
+        onNodeWithContentDescription(BACK_DESCRIPTION).performClick()
+
+        onNodeWithTag(SETTINGS_ITEM_TEST_TAG_PREFIX + SettingsItemId.MY_INFO.name)
+            .assertIsDisplayed()
+        onNodeWithText(string(DebugOption.SeedTestData.titleId)).assertDoesNotExist()
+        assertEquals(0, backClicks)
+    }
+
+    private fun string(id: Int): String = targetContext.getString(id)
+
     @Composable
     private fun Content(
         onAction: (Action) -> Unit = {},
@@ -170,6 +225,28 @@ internal class SettingsNavHostTest {
                 ),
             ),
             buildVersion = "1.7.40",
+        )
+
+        val DEBUG_UI_STATE = SettingsUiState(
+            groups = persistentListOf(
+                SettingsGroupUiModel(
+                    id = SettingsGroupId.PROFILE,
+                    items = persistentListOf(
+                        SettingsItemUiModel(id = SettingsItemId.MY_INFO, title = "My info"),
+                    ),
+                ),
+                SettingsGroupUiModel(
+                    id = SettingsGroupId.ABOUT,
+                    items = persistentListOf(
+                        SettingsItemUiModel(id = SettingsItemId.ABOUT, title = "About Contacts"),
+                        SettingsItemUiModel(id = SettingsItemId.DEBUG, title = "Debug"),
+                    ),
+                ),
+            ),
+            debugOptions = persistentListOf(
+                DebugOption.SeedTestData,
+                DebugOption.ClearSeededTestData,
+            ),
         )
 
         val SCROLLABLE_UI_STATE = SettingsUiState(

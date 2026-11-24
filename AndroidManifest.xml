@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Copyright (C) 2006 The Android Open Source Project
+<?xml version="1.0" encoding="utf-8"?><!-- Copyright (C) 2006 The Android Open Source Project
 
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -15,203 +14,190 @@
 -->
 
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-          android:versionCode="10734"
-          android:versionName="1.7.34">
+    android:versionCode="10734"
+    android:versionName="1.7.34">
 
-    <original-package android:name="com.android.contacts"/>
+    <original-package android:name="com.android.contacts" />
 
     <!-- Contacts permission listed first because order determines
          order that permissions are requested with some OEMs -->
-    <uses-permission android:name="android.permission.READ_CONTACTS"/>
-    <uses-permission android:name="android.permission.READ_CALL_LOG"/>
-    <uses-permission android:name="android.permission.WRITE_CONTACTS"/>
-    <uses-permission android:name="android.permission.GET_ACCOUNTS"/>
-    <uses-permission android:name="android.permission.GET_ACCOUNTS_PRIVILEGED"/>
-    <uses-permission android:name="android.permission.MANAGE_ACCOUNTS"/>
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
-    <uses-permission android:name="android.permission.CALL_PHONE"/>
-    <uses-permission android:name="android.permission.READ_PROFILE"/>
-    <uses-permission android:name="android.permission.WRITE_PROFILE"/>
-    <uses-permission android:name="android.permission.INTERNET"/>
-    <uses-permission android:name="android.permission.NFC"/>
-    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS"/>
-    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
-    <uses-permission android:name="android.permission.WAKE_LOCK"/>
-    <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
-    <uses-permission android:name="android.permission.USE_CREDENTIALS"/>
-    <uses-permission android:name="android.permission.VIBRATE"/>
-    <uses-permission android:name="android.permission.READ_SYNC_SETTINGS"/>
-    <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT"/>
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+    <uses-permission android:name="android.permission.GET_ACCOUNTS_PRIVILEGED" />
+    <uses-permission android:name="android.permission.MANAGE_ACCOUNTS" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.READ_PROFILE" />
+    <uses-permission android:name="android.permission.WRITE_PROFILE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <uses-permission android:name="android.permission.USE_CREDENTIALS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.READ_SYNC_SETTINGS" />
+    <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT" />
     <!-- Following used for Contact metadata syncing -->
-    <uses-permission android:name="android.permission.WRITE_SYNC_SETTINGS"/>
+    <uses-permission android:name="android.permission.WRITE_SYNC_SETTINGS" />
     <!-- Following used for getting the status of the contacts sync adapter -->
-    <uses-permission android:name="android.permission.READ_SYNC_STATS"/>
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.READ_SYNC_STATS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Required in P to run Service.startForeground() -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Required in U to run Service.startForeground() under DATA_SYNC type -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
 
     <uses-feature
         android:name="android.hardware.telephony"
-        android:required="false"/>
+        android:required="false" />
 
     <application
         android:name="com.android.contacts.ContactsApplication"
+        android:appCategory="social"
         android:hardwareAccelerated="true"
         android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/applicationLabel"
-        android:appCategory="social"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:taskAffinity="android.task.contacts"
         android:usesCleartextTraffic="false">
-        <!-- The main Contacts activity with the contact list, favorites, and groups. -->
+
         <activity
-            android:name=".activities.PeopleActivity"
+            android:name=".ui.home.HomeActivity"
             android:alwaysRetainTaskState="true"
+            android:exported="true"
             android:launchMode="singleTop"
             android:resizeableActivity="true"
-            android:theme="@style/LaunchScreenTheme"
-            android:exported="true"
-            android:visibleToInstantApps="true"
-            >
+            android:theme="@style/Theme.Compose"
+            android:visibleToInstantApps="true">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
+                <action android:name="com.android.contacts.action.LIST_DEFAULT" />
 
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
-                <category android:name="android.intent.category.BROWSABLE"/>
-                <category android:name="android.intent.category.APP_CONTACTS"/>
-            </intent-filter>
-            <intent-filter>
-                <action android:name="com.android.contacts.action.LIST_DEFAULT"/>
-
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.TAB"/>
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.TAB" />
             </intent-filter>
 
             <intent-filter>
-                <action android:name="com.android.contacts.action.LIST_CONTACTS"/>
+                <action android:name="com.android.contacts.action.LIST_CONTACTS" />
 
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.TAB"/>
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.TAB" />
             </intent-filter>
 
             <intent-filter>
-                <action android:name="com.android.contacts.action.LIST_ALL_CONTACTS"/>
+                <action android:name="com.android.contacts.action.LIST_ALL_CONTACTS" />
 
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.TAB"/>
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.TAB" />
             </intent-filter>
 
             <intent-filter>
-                <action android:name="com.android.contacts.action.LIST_CONTACTS_WITH_PHONES"/>
+                <action android:name="com.android.contacts.action.LIST_CONTACTS_WITH_PHONES" />
 
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.TAB"/>
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.TAB" />
             </intent-filter>
 
             <intent-filter>
-                <action android:name="com.android.contacts.action.LIST_STARRED"/>
+                <action android:name="com.android.contacts.action.LIST_STARRED" />
 
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.TAB"/>
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.TAB" />
             </intent-filter>
 
             <intent-filter>
-                <action android:name="com.android.contacts.action.LIST_FREQUENT"/>
+                <action android:name="com.android.contacts.action.LIST_FREQUENT" />
 
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.TAB"/>
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.TAB" />
             </intent-filter>
 
             <intent-filter>
-                <action android:name="com.android.contacts.action.LIST_STREQUENT"/>
+                <action android:name="com.android.contacts.action.LIST_STREQUENT" />
 
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.TAB"/>
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.TAB" />
             </intent-filter>
 
             <intent-filter>
-                <action android:name="android.intent.action.SEARCH"/>
-                <category android:name="android.intent.category.DEFAULT"/>
-                <data android:mimeType="vnd.android.cursor.dir/contact"/>
+                <action android:name="android.intent.action.SEARCH" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="vnd.android.cursor.dir/contact" />
             </intent-filter>
 
             <intent-filter>
-                <action android:name="android.intent.action.SEARCH"/>
-                <category android:name="android.intent.category.DEFAULT"/>
+                <action android:name="android.intent.action.SEARCH" />
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
 
             <intent-filter>
-                <action android:name="android.intent.action.VIEW"/>
-                <category android:name="android.intent.category.DEFAULT"/>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
 
-                <data android:mimeType="vnd.android.cursor.dir/person"/>
-                <data android:mimeType="vnd.android.cursor.dir/contact"/>
+                <data android:mimeType="vnd.android.cursor.dir/person" />
+                <data android:mimeType="vnd.android.cursor.dir/contact" />
             </intent-filter>
 
             <meta-data
                 android:name="android.app.searchable"
-                android:resource="@xml/searchable"
-                />
-
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts"
-                />
+                android:resource="@xml/searchable" />
 
         </activity>
 
         <activity
             android:name=".ui.selection.ContactSelectionActivity"
             android:clearTaskOnLaunch="true"
-            android:theme="@style/Theme.Compose"
             android:exported="true"
+            android:theme="@style/Theme.Compose"
             android:visibleToInstantApps="true">
-            <meta-data android:name="android.app.shortcuts.new_config"
+            <meta-data
+                android:name="android.app.shortcuts.new_config"
                 android:value="true" />
-            <intent-filter>
-                <action android:name="android.intent.action.INSERT_OR_EDIT"/>
-                <category android:name="android.intent.category.DEFAULT"/>
 
-                <data android:mimeType="vnd.android.cursor.item/person"/>
-                <data android:mimeType="vnd.android.cursor.item/contact"/>
-                <data android:mimeType="vnd.android.cursor.item/raw_contact"/>
+            <intent-filter>
+                <action android:name="android.intent.action.INSERT_OR_EDIT" />
+                <category android:name="android.intent.category.DEFAULT" />
+
+                <data android:mimeType="vnd.android.cursor.item/person" />
+                <data android:mimeType="vnd.android.cursor.item/contact" />
+                <data android:mimeType="vnd.android.cursor.item/raw_contact" />
             </intent-filter>
 
             <intent-filter>
-                <action android:name="android.intent.action.PICK"/>
-                <category android:name="android.intent.category.DEFAULT"/>
+                <action android:name="android.intent.action.PICK" />
+                <category android:name="android.intent.category.DEFAULT" />
 
-                <data android:mimeType="vnd.android.cursor.dir/contact"/>
-                <data android:mimeType="vnd.android.cursor.dir/person"/>
-                <data android:mimeType="vnd.android.cursor.dir/phone_v2"/>
-                <data android:mimeType="vnd.android.cursor.dir/phone"/>
-                <data android:mimeType="vnd.android.cursor.dir/postal-address_v2"/>
-                <data android:mimeType="vnd.android.cursor.dir/postal-address"/>
-                <data android:mimeType="vnd.android.cursor.dir/email_v2"/>
-                <data android:mimeType="vnd.android.cursor.dir/group"/>
+                <data android:mimeType="vnd.android.cursor.dir/contact" />
+                <data android:mimeType="vnd.android.cursor.dir/person" />
+                <data android:mimeType="vnd.android.cursor.dir/phone_v2" />
+                <data android:mimeType="vnd.android.cursor.dir/phone" />
+                <data android:mimeType="vnd.android.cursor.dir/postal-address_v2" />
+                <data android:mimeType="vnd.android.cursor.dir/postal-address" />
+                <data android:mimeType="vnd.android.cursor.dir/email_v2" />
+                <data android:mimeType="vnd.android.cursor.dir/group" />
             </intent-filter>
 
             <intent-filter>
-                <action android:name="android.intent.action.GET_CONTENT"/>
-                <category android:name="android.intent.category.DEFAULT"/>
+                <action android:name="android.intent.action.GET_CONTENT" />
+                <category android:name="android.intent.category.DEFAULT" />
 
-                <data android:mimeType="vnd.android.cursor.item/contact"/>
-                <data android:mimeType="vnd.android.cursor.item/person"/>
-                <data android:mimeType="vnd.android.cursor.item/phone_v2"/>
-                <data android:mimeType="vnd.android.cursor.item/phone"/>
-                <data android:mimeType="vnd.android.cursor.item/postal-address_v2"/>
-                <data android:mimeType="vnd.android.cursor.item/postal-address"/>
+                <data android:mimeType="vnd.android.cursor.item/contact" />
+                <data android:mimeType="vnd.android.cursor.item/person" />
+                <data android:mimeType="vnd.android.cursor.item/phone_v2" />
+                <data android:mimeType="vnd.android.cursor.item/phone" />
+                <data android:mimeType="vnd.android.cursor.item/postal-address_v2" />
+                <data android:mimeType="vnd.android.cursor.item/postal-address" />
             </intent-filter>
 
             <intent-filter>
-                <action android:name="com.android.contacts.action.JOIN_CONTACT"/>
-                <category android:name="android.intent.category.DEFAULT"/>
+                <action android:name="com.android.contacts.action.JOIN_CONTACT" />
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
@@ -220,25 +206,41 @@
             android:exported="true"
             android:targetActivity=".ui.selection.ContactSelectionActivity" />
 
+        <!-- Keeping old PeopleActivity name as the launcher entry point so existing pinned icons
+             and shortcuts aren't dropped. -->
+        <activity-alias
+            android:name=".activities.PeopleActivity"
+            android:exported="true"
+            android:targetActivity=".ui.home.HomeActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <category android:name="android.intent.category.APP_CONTACTS" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
         <!-- Backwards compatibility: somebody may have hard coded this activity name -->
         <activity-alias
             android:name="ContactsListActivity"
-            android:targetActivity=".activities.PeopleActivity"
-            />
+            android:targetActivity=".ui.home.HomeActivity" />
 
         <!-- Backwards compatibility: "Contacts" from Honeycomb -->
         <activity-alias
             android:name=".activities.ContactsFrontDoor"
             android:exported="true"
-            android:targetActivity=".activities.PeopleActivity"
-            />
+            android:targetActivity=".ui.home.HomeActivity" />
 
         <!-- Backwards compatibility: "Contacts" from Gingerbread and earlier -->
         <activity-alias
             android:name="DialtactsContactsEntryActivity"
             android:exported="true"
-            android:targetActivity=".activities.PeopleActivity"
-            />
+            android:targetActivity=".ui.home.HomeActivity" />
 
         <!-- Used to set options -->
         <activity
@@ -246,12 +248,12 @@
             android:exported="false"
             android:label="@string/activity_title_settings"
             android:launchMode="singleTop"
-            android:theme="@style/Theme.Compose"/>
+            android:theme="@style/Theme.Compose" />
 
         <activity
             android:name=".activities.RequestPermissionsActivity"
             android:exported="false"
-            android:theme="@style/PeopleActivityTheme"/>
+            android:theme="@style/PeopleActivityTheme" />
 
         <activity
             android:name=".ui.interactions.showorcreate.ShowOrCreateActivity"
@@ -259,11 +261,11 @@
             android:theme="@style/Theme.Compose.Dialog">
 
             <intent-filter>
-                <action android:name="com.android.contacts.action.SHOW_OR_CREATE_CONTACT"/>
-                <category android:name="android.intent.category.DEFAULT"/>
+                <action android:name="com.android.contacts.action.SHOW_OR_CREATE_CONTACT" />
+                <category android:name="android.intent.category.DEFAULT" />
 
-                <data android:scheme="mailto"/>
-                <data android:scheme="tel"/>
+                <data android:scheme="mailto" />
+                <data android:scheme="tel" />
             </intent-filter>
         </activity>
 
@@ -275,29 +277,29 @@
         <activity
             android:name=".ui.contactdetails.ContactDetailsActivity"
             android:excludeFromRecents="true"
+            android:exported="true"
             android:launchMode="singleTop"
             android:taskAffinity=""
             android:theme="@style/Theme.Compose"
-            android:exported="true"
             android:windowSoftInputMode="stateUnchanged">
 
             <intent-filter>
-                <action android:name="com.android.contacts.action.QUICK_CONTACT"/>
-                <action android:name="android.provider.action.QUICK_CONTACT"/>
+                <action android:name="com.android.contacts.action.QUICK_CONTACT" />
+                <action android:name="android.provider.action.QUICK_CONTACT" />
 
-                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.DEFAULT" />
 
-                <data android:mimeType="vnd.android.cursor.item/contact"/>
-                <data android:mimeType="vnd.android.cursor.item/person"/>
+                <data android:mimeType="vnd.android.cursor.item/contact" />
+                <data android:mimeType="vnd.android.cursor.item/person" />
             </intent-filter>
 
             <intent-filter>
-                <action android:name="android.intent.action.VIEW"/>
-                <category android:name="android.intent.category.DEFAULT"/>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
 
-                <data android:mimeType="vnd.android.cursor.item/person"/>
-                <data android:mimeType="vnd.android.cursor.item/contact"/>
-                <data android:mimeType="vnd.android.cursor.item/raw_contact"/>
+                <data android:mimeType="vnd.android.cursor.item/person" />
+                <data android:mimeType="vnd.android.cursor.item/contact" />
+                <data android:mimeType="vnd.android.cursor.item/raw_contact" />
             </intent-filter>
         </activity>
 
@@ -308,11 +310,12 @@
 
         <receiver
             android:name=".quickcontact.QuickContactBroadcastReceiver"
-            android:exported="false"/>
+            android:exported="false" />
 
         <!-- Responsible for creating notification channels when boot is completed or when app is
         re-installed -->
-        <receiver android:name=".interactions.OnBootOrUpgradeReceiver"
+        <receiver
+            android:name=".interactions.OnBootOrUpgradeReceiver"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
@@ -322,44 +325,44 @@
 
         <activity-alias
             android:name="ContactShortcut"
+            android:exported="true"
             android:icon="@drawable/logo_quick_contacts_color_44in48dp"
             android:label="@string/shortcutContact"
-            android:exported="true"
             android:targetActivity=".ui.selection.ContactSelectionActivity">
 
             <intent-filter>
-                <action android:name="android.intent.action.CREATE_SHORTCUT"/>
-                <category android:name="android.intent.category.DEFAULT"/>
+                <action android:name="android.intent.action.CREATE_SHORTCUT" />
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
 
         </activity-alias>
 
         <activity-alias
             android:name="alias.DialShortcut"
+            android:exported="true"
             android:icon="@drawable/logo_quick_contacts_dialer_color_44in48dp"
             android:label="@string/shortcutDialContact"
-            android:exported="true"
             android:targetActivity=".ui.selection.ContactSelectionActivity">
 
             <intent-filter>
-                <action android:name="android.intent.action.CREATE_SHORTCUT"/>
+                <action android:name="android.intent.action.CREATE_SHORTCUT" />
 
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.CAR_MODE"/>
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.CAR_MODE" />
             </intent-filter>
 
         </activity-alias>
 
         <activity-alias
             android:name="alias.MessageShortcut"
+            android:exported="true"
             android:icon="@drawable/logo_quick_contacts_mail_color_44in48dp"
             android:label="@string/shortcutMessageContact"
-            android:exported="true"
             android:targetActivity=".ui.selection.ContactSelectionActivity">
 
             <intent-filter>
-                <action android:name="android.intent.action.CREATE_SHORTCUT"/>
-                <category android:name="android.intent.category.DEFAULT"/>
+                <action android:name="android.intent.action.CREATE_SHORTCUT" />
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
 
         </activity-alias>
@@ -371,12 +374,12 @@
             android:theme="@style/EditorActivityTheme">
 
             <intent-filter>
-                <action android:name="android.intent.action.INSERT"/>
-                <category android:name="android.intent.category.DEFAULT"/>
+                <action android:name="android.intent.action.INSERT" />
+                <category android:name="android.intent.category.DEFAULT" />
 
-                <data android:mimeType="vnd.android.cursor.dir/person"/>
-                <data android:mimeType="vnd.android.cursor.dir/contact"/>
-                <data android:mimeType="vnd.android.cursor.dir/raw_contact"/>
+                <data android:mimeType="vnd.android.cursor.dir/person" />
+                <data android:mimeType="vnd.android.cursor.dir/contact" />
+                <data android:mimeType="vnd.android.cursor.dir/raw_contact" />
             </intent-filter>
         </activity>
 
@@ -386,12 +389,12 @@
             android:exported="true"
             android:targetActivity=".activities.ContactEditorActivity">
             <intent-filter android:priority="-1">
-                <action android:name="android.intent.action.INSERT"/>
-                <category android:name="android.intent.category.DEFAULT"/>
+                <action android:name="android.intent.action.INSERT" />
+                <category android:name="android.intent.category.DEFAULT" />
 
-                <data android:mimeType="vnd.android.cursor.dir/person"/>
-                <data android:mimeType="vnd.android.cursor.dir/contact"/>
-                <data android:mimeType="vnd.android.cursor.dir/raw_contact"/>
+                <data android:mimeType="vnd.android.cursor.dir/person" />
+                <data android:mimeType="vnd.android.cursor.dir/contact" />
+                <data android:mimeType="vnd.android.cursor.dir/raw_contact" />
             </intent-filter>
         </activity-alias>
 
@@ -401,36 +404,36 @@
             android:theme="@style/Theme.Compose.Dialog">
 
             <intent-filter>
-                <action android:name="android.intent.action.EDIT"/>
-                <category android:name="android.intent.category.DEFAULT"/>
+                <action android:name="android.intent.action.EDIT" />
+                <category android:name="android.intent.category.DEFAULT" />
 
-                <data android:mimeType="vnd.android.cursor.item/person"/>
-                <data android:mimeType="vnd.android.cursor.item/contact"/>
-                <data android:mimeType="vnd.android.cursor.item/raw_contact"/>
+                <data android:mimeType="vnd.android.cursor.item/person" />
+                <data android:mimeType="vnd.android.cursor.item/contact" />
+                <data android:mimeType="vnd.android.cursor.item/raw_contact" />
             </intent-filter>
         </activity>
 
         <activity-alias
             android:name=".activities.ContactEditorSpringBoardActivity"
             android:exported="true"
-            android:targetActivity=".ui.editor.springboard.ContactEditorSpringBoardActivity"
-            />
+            android:targetActivity=".ui.editor.springboard.ContactEditorSpringBoardActivity" />
 
         <activity
             android:name=".ui.interactions.account.filter.AccountFilterActivity"
-            android:theme="@style/Theme.Compose.Dialog"/>
+            android:theme="@style/Theme.Compose.Dialog" />
 
-        <activity android:name=".test.FragmentTestActivity"
+        <activity
+            android:name=".test.FragmentTestActivity"
             android:exported="true">
             <intent-filter>
-                <category android:name="android.intent.category.TEST"/>
+                <category android:name="android.intent.category.TEST" />
             </intent-filter>
         </activity>
 
         <!-- Service to save a contact -->
         <service
             android:name=".ContactSaveService"
-            android:exported="false"/>
+            android:exported="false" />
 
         <!-- Service to import contacts from the SIM card -->
         <service
@@ -441,14 +444,14 @@
         <!-- Attaches a photo to a contact. Started from external applications -->
         <activity
             android:name=".ui.interactions.attachphoto.AttachPhotoActivity"
-            android:label="@string/attach_photo_dialog_title"
             android:exported="true"
+            android:label="@string/attach_photo_dialog_title"
             android:taskAffinity=""
             android:theme="@style/Theme.Compose.Dialog">
             <intent-filter>
-                <action android:name="android.intent.action.ATTACH_DATA"/>
-                <data android:mimeType="image/*"/>
-                <category android:name="android.intent.category.DEFAULT"/>
+                <action android:name="android.intent.action.ATTACH_DATA" />
+                <data android:mimeType="image/*" />
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
@@ -458,63 +461,63 @@
             android:exported="true"
             android:theme="@style/Theme.Compose.Dialog">
             <intent-filter>
-                <action android:name="android.intent.action.VIEW"/>
+                <action android:name="android.intent.action.VIEW" />
 
-                <data android:mimeType="text/directory"/>
-                <data android:mimeType="text/vcard"/>
-                <data android:mimeType="text/x-vcard"/>
+                <data android:mimeType="text/directory" />
+                <data android:mimeType="text/vcard" />
+                <data android:mimeType="text/x-vcard" />
 
-                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
         <activity
             android:name=".vcard.NfcImportVCardActivity"
-            android:permission="android.permission.DISPATCH_NFC_MESSAGE"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="true"
+            android:permission="android.permission.DISPATCH_NFC_MESSAGE"
             android:theme="@style/BackgroundOnlyTheme">
             <intent-filter>
-                <action android:name="android.nfc.action.NDEF_DISCOVERED"/>
+                <action android:name="android.nfc.action.NDEF_DISCOVERED" />
 
-                <data android:mimeType="text/vcard"/>
-                <data android:mimeType="text/x-vcard"/>
+                <data android:mimeType="text/vcard" />
+                <data android:mimeType="text/x-vcard" />
 
-                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
         <activity
             android:name=".ui.vcard.export.ExportVCardActivity"
-            android:theme="@style/Theme.Compose.Dialog"/>
+            android:theme="@style/Theme.Compose.Dialog" />
 
         <activity
             android:name=".ui.vcard.cancel.CancelImportExportActivity"
-            android:theme="@style/Theme.Compose.Dialog"/>
+            android:theme="@style/Theme.Compose.Dialog" />
 
         <activity
             android:name=".vcard.SelectAccountActivity"
-            android:theme="@style/BackgroundOnlyTheme"/>
+            android:theme="@style/BackgroundOnlyTheme" />
 
         <activity
             android:name=".ui.interactions.importing.ImportActivity"
             android:label="@string/dialog_import"
-            android:theme="@style/Theme.Compose.Dialog"/>
+            android:theme="@style/Theme.Compose.Dialog" />
 
         <activity
             android:name=".ui.interactions.account.select.SelectAccountActivity"
             android:label="@string/select_account_dialog_title"
-            android:theme="@style/Theme.Compose.Dialog"/>
+            android:theme="@style/Theme.Compose.Dialog" />
 
         <activity
             android:name=".ui.simimport.SimImportActivity"
             android:label="@string/sim_import_title"
-            android:theme="@style/Theme.Compose"/>
+            android:theme="@style/Theme.Compose" />
 
         <service
             android:name=".vcard.VCardService"
             android:exported="false"
-            android:foregroundServiceType="dataSync"/>
+            android:foregroundServiceType="dataSync" />
         <!-- end vCard related -->
 
         <!-- Intercept Dialer Intents for devices without a phone.
@@ -527,60 +530,66 @@
             android:exported="true"
             android:theme="@style/NonPhoneActivityTheme">
             <intent-filter android:priority="-1">
-                <action android:name="android.intent.action.MAIN"/>
+                <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.BROWSABLE"/>
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
             </intent-filter>
             <intent-filter android:priority="-1">
-                <action android:name="android.intent.action.VIEW"/>
+                <action android:name="android.intent.action.VIEW" />
 
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.BROWSABLE"/>
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:scheme="tel"/>
+                <data android:scheme="tel" />
             </intent-filter>
             <intent-filter android:priority="-1">
-                <action android:name="android.intent.action.VIEW"/>
+                <action android:name="android.intent.action.VIEW" />
 
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.BROWSABLE"/>
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:mimeType="vnd.android.cursor.dir/calls"/>
+                <data android:mimeType="vnd.android.cursor.dir/calls" />
             </intent-filter>
         </activity>
 
         <activity
             android:name="com.android.contacts.ui.interactions.callsubject.CallSubjectActivity"
-            android:theme="@style/Theme.Compose.Dialog"
-            android:exported="false"/>
+            android:exported="false"
+            android:theme="@style/Theme.Compose.Dialog" />
 
         <activity
             android:name=".ui.group.list.GroupsActivity"
             android:exported="true"
             android:theme="@style/Theme.Compose.Dialog">
             <intent-filter>
-                <action android:name="android.intent.action.INSERT"/>
-                <category android:name="android.intent.category.DEFAULT"/>
-                <data android:mimeType="vnd.android.cursor.dir/group"/>
+                <action android:name="android.intent.action.INSERT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="vnd.android.cursor.dir/group" />
             </intent-filter>
         </activity>
 
         <activity
             android:name=".ui.group.edit.GroupNameEditActivity"
-            android:theme="@style/Theme.Compose.Dialog"/>
+            android:theme="@style/Theme.Compose.Dialog" />
 
         <activity
             android:name=".ui.group.detail.GroupActivity"
             android:exported="true"
             android:theme="@style/Theme.Compose">
             <intent-filter>
-                <action android:name="android.intent.action.VIEW"/>
-                <action android:name="android.intent.action.EDIT"/>
-                <category android:name="android.intent.category.DEFAULT"/>
-                <data android:mimeType="vnd.android.cursor.item/group"/>
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.EDIT" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="vnd.android.cursor.item/group" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".ui.search.SearchActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Compose" />
 
         <!-- Service that is exclusively for the Phone application that sends out a view
              notification. This service might be removed in future versions of the app.
@@ -594,15 +603,15 @@
             android:exported="true"
             android:permission="android.permission.WRITE_CONTACTS">
             <intent-filter>
-                <action android:name="com.android.contacts.VIEW_NOTIFICATION"/>
-                <data android:mimeType="vnd.android.cursor.item/contact"/>
+                <action android:name="com.android.contacts.VIEW_NOTIFICATION" />
+                <data android:mimeType="vnd.android.cursor.item/contact" />
             </intent-filter>
         </service>
 
         <!-- Service used to run JobScheduler jobs -->
         <service
             android:name="com.android.contacts.ContactsJobService"
-            android:permission="android.permission.BIND_JOB_SERVICE"/>
+            android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -611,12 +620,12 @@
             android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/file_paths"/>
+                android:resource="@xml/file_paths" />
         </provider>
 
         <meta-data
             android:name="android.nfc.disable_beam_default"
-            android:value="true"/>
+            android:value="true" />
 
         <provider
             android:name="com.android.contacts.sdn.SdnProvider"
@@ -635,7 +644,7 @@
         to detect accounts and show actions in QuickContact. -->
     <queries>
         <!-- ContactsProvider2 -->
-        <package android:name="com.android.providers.contacts"/>
+        <package android:name="com.android.providers.contacts" />
 
         <!-- quickcontact actions and verbs -->
         <intent>
@@ -655,36 +664,41 @@
             <data android:scheme="smsto" />
         </intent>
         <intent>
-            <action android:name="android.intent.action.VIEW"/>
-            <data android:scheme="geo"/>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="geo" />
         </intent>
         <intent>
-            <action android:name="android.intent.action.NAVIGATE"/>
-            <data android:scheme="geo"/>
+            <action android:name="android.intent.action.NAVIGATE" />
+            <data android:scheme="geo" />
         </intent>
         <!-- About card -->
         <intent>
             <!-- View CalendarContract Uris -->
-            <action android:name="android.intent.action.VIEW"/>
-            <data android:scheme="content" android:host="com.android.calendar"/>
+            <action android:name="android.intent.action.VIEW" />
+            <data
+                android:host="com.android.calendar"
+                android:scheme="content" />
         </intent>
         <intent>
-            <action android:name="android.intent.action.VIEW"/>
-            <data android:scheme="https"/>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
         </intent>
 
         <!-- Account loading -->
         <intent>
-            <action android:name="android.accounts.AccountAuthenticator"/>
+            <action android:name="android.accounts.AccountAuthenticator" />
         </intent>
         <intent>
             <action android:name="android.intent.action.VIEW" />
-            <data android:scheme="content" android:host="com.android.contacts"
-                android:mimeType="vnd.android.cursor.item/*" />
+            <data
+                android:host="com.android.contacts"
+                android:mimeType="vnd.android.cursor.item/*"
+                android:scheme="content" />
         </intent>
 
         <!-- calling -->
-        <package android:name="com.android.dialer"/>
+        <package android:name="com.android.dialer" />
+
         <intent>
             <action android:name="android.intent.action.CALL" />
             <data android:scheme="tel" />

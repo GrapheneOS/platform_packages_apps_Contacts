@@ -1,13 +1,13 @@
 package com.android.contacts.domain.debug.usecase
 
 import android.util.Log
+import com.android.contacts.data.accounts.model.AccountModel
+import com.android.contacts.data.accounts.repository.AccountsRepository
 import com.android.contacts.di.core.IoDispatcher
 import com.android.contacts.di.debug.SeedTestContactsCount
 import com.android.contacts.di.debug.SeedTestGroupsCount
 import com.android.contacts.domain.accounts.model.AccountFilter
-import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.domain.accounts.usecase.GetDefaultAccount
-import com.android.contacts.domain.accounts.usecase.LoadAccounts
 import com.android.contacts.domain.debug.model.TestContact
 import javax.inject.Inject
 import kotlin.random.Random
@@ -20,7 +20,7 @@ internal fun interface SeedTestData {
 }
 
 internal class SeedTestDataImpl @Inject constructor(
-    private val loadAccounts: LoadAccounts,
+    private val accountsRepository: AccountsRepository,
     private val getDefaultAccount: GetDefaultAccount,
     private val clearSeededTestData: ClearSeededTestData,
     private val generateTestContact: GenerateTestContact,
@@ -48,7 +48,9 @@ internal class SeedTestDataImpl @Inject constructor(
      *  - First account from the accounts list
      */
     private suspend fun getDeviceAccount(): AccountModel? {
-        val accounts = loadAccounts(AccountFilter.CONTACTS_INSERTABLE).first()
+        val accounts = accountsRepository
+            .observeAccounts(AccountFilter.CONTACTS_INSERTABLE)
+            .first()
         return accounts.firstOrNull { it.isDeviceAccount }?.account
             ?: getDefaultAccount()
             ?: accounts.firstOrNull()?.account

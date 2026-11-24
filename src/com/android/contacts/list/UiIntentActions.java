@@ -41,12 +41,6 @@ public class UiIntentActions {
             "com.android.contacts.action.ACTION_SELECT_ITEMS";
 
     /**
-     * The action for the contacts list tab.
-     */
-    public static final String LIST_GROUP_ACTION =
-            "com.android.contacts.action.LIST_GROUP";
-
-    /**
      * The send scheme for multi email/phone picker fragment
      */
     public static final String SELECTION_SEND_SCHEME =
@@ -69,11 +63,6 @@ public class UiIntentActions {
      */
     public static final String SELECTION_DEFAULT_SELECTION =
             "com.android.contacts.extra.SELECTION_DEFAULT_SELECTION";
-
-    /**
-     * When in LIST_GROUP_ACTION mode, this is the group to display.
-     */
-    public static final String GROUP_NAME_EXTRA_KEY = "com.android.contacts.extra.GROUP";
 
     /**
      * The account name used to filter potential new group members.
@@ -112,30 +101,10 @@ public class UiIntentActions {
             "com.android.contacts.action.LIST_CONTACTS_WITH_PHONES";
 
     /**
-     * The action for the starred contacts list tab.
-     */
-    public static final String LIST_STARRED_ACTION =
-            "com.android.contacts.action.LIST_STARRED";
-
-    /**
-     * The action for the frequent contacts list tab.
-     */
-    public static final String LIST_FREQUENT_ACTION =
-            "com.android.contacts.action.LIST_FREQUENT";
-
-    /**
      * The action for the "Join Contact" picker.
      */
     public static final String PICK_JOIN_CONTACT_ACTION =
             "com.android.contacts.action.JOIN_CONTACT";
-
-    /**
-     * The action for the "strequent" contacts list tab. It first lists the starred
-     * contacts in alphabetical order and then the frequent contacts in descending
-     * order of the number of times they have been contacted.
-     */
-    public static final String LIST_STREQUENT_ACTION =
-            "com.android.contacts.action.LIST_STREQUENT";
 
     /**
      * A key for to be used as an intent extra to set the activity

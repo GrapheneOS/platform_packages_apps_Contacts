@@ -15,6 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.android.contacts.ui.settings.about.AboutScreen
 import com.android.contacts.ui.settings.about.LicensesScreen
+import com.android.contacts.ui.settings.debug.DebugScreen
 import com.android.contacts.ui.settings.screen.model.SettingsAction as Action
 import com.android.contacts.ui.settings.screen.model.SettingsNavRoute
 import com.android.contacts.ui.settings.screen.model.SettingsUiState
@@ -35,7 +36,10 @@ internal fun SettingsNavHost(
     BackHandler(enabled = route != SettingsNavRoute.Main) {
         route = when (route) {
             SettingsNavRoute.Licenses -> SettingsNavRoute.About
-            SettingsNavRoute.About, SettingsNavRoute.Main -> SettingsNavRoute.Main
+            SettingsNavRoute.About,
+            SettingsNavRoute.Debug,
+            SettingsNavRoute.Main,
+            -> SettingsNavRoute.Main
         }
     }
 
@@ -53,6 +57,7 @@ internal fun SettingsNavHost(
                         onAction = onAction,
                         onNavigateBack = onNavigateBack,
                         onNavigateToAbout = { route = SettingsNavRoute.About },
+                        onNavigateToDebug = { route = SettingsNavRoute.Debug },
                         snackbarHostState = snackbarHostState,
                     )
                 }
@@ -62,6 +67,15 @@ internal fun SettingsNavHost(
                         buildVersion = uiState.buildVersion,
                         onBuildVersionLongClick = { onAction(Action.BuildVersionLongClicked) },
                         onLicensesClick = { route = SettingsNavRoute.Licenses },
+                        onNavigateBack = { route = SettingsNavRoute.Main },
+                        snackbarHostState = snackbarHostState,
+                    )
+                }
+
+                SettingsNavRoute.Debug -> {
+                    DebugScreen(
+                        options = uiState.debugOptions,
+                        onOptionClick = { option -> onAction(Action.DebugOptionClicked(option)) },
                         onNavigateBack = { route = SettingsNavRoute.Main },
                         snackbarHostState = snackbarHostState,
                     )

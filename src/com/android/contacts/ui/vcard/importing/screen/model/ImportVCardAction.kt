@@ -1,7 +1,7 @@
 package com.android.contacts.ui.vcard.importing.screen.model
 
 import android.net.Uri
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.model.AccountModel
 
 internal sealed interface ImportVCardAction {
     data object PermissionRequestFinished : ImportVCardAction

@@ -5,6 +5,7 @@ import android.database.Cursor
 import android.net.Uri
 import android.provider.ContactsContract
 import android.provider.ContactsContract.Contacts
+import android.provider.ContactsContract.Directory
 import android.util.Log
 import androidx.annotation.VisibleForTesting
 import com.android.contacts.data.contacts.delegate.util.getContactPhoto
@@ -57,7 +58,11 @@ internal class QueryDirectoryContactsRepositoryDelegateImpl @Inject constructor(
     }
 
     private fun buildUri(directoryId: Long, searchQuery: String): Uri {
-        return Contacts.CONTENT_FILTER_URI.buildUpon()
+        val filterUri = when {
+            Directory.isEnterpriseDirectoryId(directoryId) -> Contacts.ENTERPRISE_CONTENT_FILTER_URI
+            else -> Contacts.CONTENT_FILTER_URI
+        }
+        return filterUri.buildUpon()
             .appendPath(searchQuery)
             .appendQueryParameter(ContactsContract.DIRECTORY_PARAM_KEY, directoryId.toString())
             .appendQueryParameter(ContactsContract.LIMIT_PARAM_KEY, RESULT_LIMIT.toString())

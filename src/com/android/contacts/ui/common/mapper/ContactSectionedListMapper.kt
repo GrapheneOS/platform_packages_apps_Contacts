@@ -1,10 +1,5 @@
 package com.android.contacts.ui.common.mapper
 
-import android.content.pm.PackageManager
-import android.content.res.Resources
-import android.util.Log
-import com.android.contacts.R
-import com.android.contacts.domain.contacts.model.ContactDirectory
 import com.android.contacts.domain.contacts.model.ContactDirectoryResult
 import com.android.contacts.domain.contacts.model.ContactItem
 import com.android.contacts.domain.contacts.model.ContactItemKey
@@ -27,9 +22,8 @@ internal interface ContactSectionedListMapper {
 }
 
 internal class ContactSectionedListMapperImpl @Inject constructor(
-    private val resources: Resources,
-    private val packageManager: PackageManager,
     private val contactUiModelMapper: ContactUiModelMapper,
+    private val contactDirectoryNameMapper: ContactDirectoryNameMapper,
 ) : ContactSectionedListMapper {
 
     override fun map(
@@ -65,7 +59,7 @@ internal class ContactSectionedListMapperImpl @Inject constructor(
             .forEach { result ->
                 val section = Section.Directory(
                     directoryId = result.directory.id,
-                    name = directoryName(result.directory),
+                    name = contactDirectoryNameMapper.map(result.directory),
                     isLoading = result.isLoading,
                 )
                 sections[section] = result.contacts.toUiModels(selectedKeys)
@@ -113,29 +107,7 @@ internal class ContactSectionedListMapperImpl @Inject constructor(
         }
     }
 
-    private fun directoryName(directory: ContactDirectory): String {
-        return directory.displayName
-            ?: directoryTypeLabel(directory)
-            ?: resources.getString(R.string.directory_search_label)
-    }
-
-    private fun directoryTypeLabel(directory: ContactDirectory): String? {
-        if (directory.packageName == null || directory.typeResourceId == null) return null
-
-        return try {
-            packageManager.getResourcesForApplication(directory.packageName)
-                .getString(directory.typeResourceId)
-        } catch (e: PackageManager.NameNotFoundException) {
-            Log.w(TAG, "Cannot obtain resources from package: ${directory.packageName}", e)
-            null
-        } catch (e: Resources.NotFoundException) {
-            Log.w(TAG, "Cannot obtain directory type from resources: ${directory.packageName}", e)
-            null
-        }
-    }
-
     private companion object {
-        const val TAG = "ContactSectionedListMapper"
         const val OTHER_SECTION = "#"
     }
 }

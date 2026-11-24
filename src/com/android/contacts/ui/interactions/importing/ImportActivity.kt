@@ -7,7 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.ui.core.AppTheme
 import com.android.contacts.ui.interactions.account.select.SelectAccountActivity
 import com.android.contacts.ui.interactions.importing.screen.ImportDialog

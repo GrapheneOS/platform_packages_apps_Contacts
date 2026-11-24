@@ -1,6 +1,6 @@
 package com.android.contacts.domain.contacts.model
 
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.model.AccountModel
 
 internal sealed interface ContactSelectionFilter {
 
@@ -8,6 +8,7 @@ internal sealed interface ContactSelectionFilter {
         val account: AccountModel? = null,
         val includesDirectories: Boolean = false,
         val excludeIds: Set<Long> = emptySet(),
+        val requiredData: Set<ContactDataRequirement> = emptySet(),
     ) : ContactSelectionFilter
 
     data class JoinCandidates(

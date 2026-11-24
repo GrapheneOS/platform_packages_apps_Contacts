@@ -1,7 +1,7 @@
 package com.android.contacts.domain.groups.mapper
 
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.data.groups.model.GroupColumn
-import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.domain.groups.model.Group
 import javax.inject.Inject
 

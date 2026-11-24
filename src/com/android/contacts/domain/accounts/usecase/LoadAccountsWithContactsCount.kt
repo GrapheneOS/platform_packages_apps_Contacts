@@ -1,5 +1,6 @@
 package com.android.contacts.domain.accounts.usecase
 
+import com.android.contacts.data.accounts.repository.AccountsRepository
 import com.android.contacts.data.contacts.model.ContactsCount
 import com.android.contacts.data.contacts.repository.ContactsRepository
 import com.android.contacts.domain.accounts.model.AccountDisplayModel
@@ -15,7 +16,7 @@ internal fun interface LoadAccountsWithContactsCount {
 }
 
 internal class LoadAccountsWithContactsCountImpl @Inject constructor(
-    private val loadAccounts: LoadAccounts,
+    private val accountsRepository: AccountsRepository,
     private val contactsRepository: ContactsRepository,
 ) : LoadAccountsWithContactsCount {
 
@@ -23,7 +24,7 @@ internal class LoadAccountsWithContactsCountImpl @Inject constructor(
         filter: AccountFilter?,
     ): Flow<ContactsCount<AccountDisplayModel>> {
         return combine(
-            loadAccounts(filter),
+            accountsRepository.observeAccounts(filter),
             contactsRepository.getContactsCount(),
         ) { accounts, counts ->
             ContactsCount(

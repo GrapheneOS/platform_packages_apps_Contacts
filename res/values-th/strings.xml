@@ -36,7 +36,6 @@
     <string name="menu_splitAggregate" msgid="2062290275288905833">"ยกเลิกการลิงก์"</string>
     <string name="menu_renameGroup" msgid="2685886609399776475">"เปลี่ยนชื่อป้ายกำกับ"</string>
     <string name="menu_deleteGroup" msgid="1180215594530228294">"ลบป้ายกำกับ"</string>
-    <string name="menu_addToGroup" msgid="5034813446697655310">"เพิ่มผู้ติดต่อ"</string>
     <string name="menu_addContactsToGroup" msgid="4549318978482280577">"เพิ่มรายชื่อติดต่อ"</string>
     <string name="menu_removeFromGroup" msgid="8753799091967887958">"นำออกจากป้ายกำกับ"</string>
     <string name="menu_new_group_action_bar" msgid="1670312283925872483">"สร้างป้ายกำกับ"</string>
@@ -62,8 +61,6 @@
     <string name="contacts_deleted_toast" msgid="3185825083067357305">"{count,plural, =1{ลบรายชื่อติดต่อแล้ว}other{ลบรายชื่อติดต่อแล้ว}}"</string>
     <string name="contacts_count" msgid="92227640680327707">"{count,plural, =1{รายชื่อติดต่อ # รายการ}other{รายชื่อติดต่อ # รายการ}}"</string>
     <string name="contacts_count_with_account" msgid="3921405666045433256">"{count,plural, =1{รายชื่อติดต่อ # รายการ · {account}}other{รายชื่อติดต่อ # รายการ · {account}}}"</string>
-    <string name="title_from_google" msgid="2554633992366572820">"จาก Google"</string>
-    <string name="title_from_other_accounts" msgid="7813596336566711843">"จาก <xliff:g id="ACCOUNT">%s</xliff:g>"</string>
     <string name="menu_set_ring_tone" msgid="8876328286439724181">"ตั้งเสียงเรียกเข้า"</string>
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"รายชื่อติดต่อนี้สำหรับอ่านอย่างเดียว ไม่สามารถลบออกได้ แต่คุณสามารถซ่อนได้"</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"ซ่อนรายชื่อติดต่อ"</string>
@@ -82,8 +79,6 @@
     <string name="removePhoto" msgid="1190099414600730001">"นำรูปภาพออก"</string>
     <string name="noContacts" msgid="3030512741779213810">"รายชื่อติดต่อของคุณว่างเปล่า"</string>
     <string name="emptyGroup" msgid="8598261660865081152">"ไม่มีรายชื่อติดต่อที่มีป้ายกำกับนี้"</string>
-    <string name="emptyAccount" msgid="7450843210977018582">"ไม่มีรายชื่อติดต่อในบัญชีนี้"</string>
-    <string name="emptyMainList" msgid="3266182207039677163">"รายชื่อติดต่อของคุณว่างเปล่า"</string>
     <string name="contactSavedNamedToast" msgid="3067050290584834386">"บันทึก <xliff:g id="DISPLAY_NAME">%s</xliff:g> แล้ว"</string>
     <string name="contactSavedToast" msgid="4370392215196995301">"บันทึกรายชื่อติดต่อแล้ว"</string>
     <string name="contactUnlinkedToast" msgid="6791720274141804377">"ยกเลิกการลิงก์รายชื่อติดต่อแล้ว"</string>
@@ -113,7 +108,6 @@
     <string name="missing_app" msgid="5674389915738964148">"ไม่พบแอปสำหรับการทำงานนี้"</string>
     <string name="menu_share" msgid="6343022811796001773">"แชร์"</string>
     <string name="menu_add_contact" msgid="5822356185421997656">"เพิ่มในรายชื่อติดต่อ"</string>
-    <string name="menu_add_contacts" msgid="7114262784903366463">"เพิ่ม"</string>
     <string name="title_share_via" msgid="3300082736229182956">"{count,plural, =1{แชร์รายชื่อติดต่อผ่าน}other{แชร์รายชื่อติดต่อผ่าน}}"</string>
     <string name="group_name_dialog_insert_title" msgid="5495572488613178283">"สร้างป้ายกำกับ"</string>
     <string name="group_name_dialog_update_title" msgid="3955919589366745101">"เปลี่ยนชื่อป้ายกำกับ"</string>
@@ -131,7 +125,6 @@
     <string name="editor_uneditable_section_title" msgid="4022820593578859556">"อัปเดตข้อมูลนี้ไม่ได้"</string>
     <string name="cancel_button_content_description" msgid="7407595608883650004">"ยกเลิก"</string>
     <string name="back_arrow_content_description" msgid="6727142616775523605">"กลับ"</string>
-    <string name="action_menu_back_from_edit_select" msgid="7911226757462657242">"ปิด"</string>
     <string name="aggregation_suggestion_edit_dialog_message" msgid="4339333746086996062">"เปลี่ยนไปแก้ไขรายชื่อติดต่อที่เลือกหรือไม่ ข้อมูลที่คุณป้อนไว้จนถึงขณะนี้จะถูกคัดลอก"</string>
     <string name="contact_directory_description" msgid="1773630547110881835">"ไดเรกทอรี <xliff:g id="TYPE">%1$s</xliff:g>"</string>
     <string name="activity_title_settings" msgid="4004290638426915162">"การตั้งค่า"</string>
@@ -143,7 +136,6 @@
     <string name="non_phone_add_to_contacts" msgid="5472784294274676663">"เพิ่มลงในสมุดโทรศัพท์"</string>
     <string name="non_phone_close" msgid="2792373584950696532">"ปิด"</string>
     <string name="date_year_toggle" msgid="8930759990426623823">"รวมปี"</string>
-    <string name="contacts_unavailable_add_account" msgid="5196453892411710750">"เพิ่มบัญชี"</string>
     <string name="contacts_unavailable_import_contacts" msgid="4914180876114104054">"นำเข้า"</string>
     <string name="create_group_item_label" msgid="921929508079162463">"สร้างใหม่…"</string>
     <string name="delete_group_dialog_message" msgid="754082019928025404">"ลบป้ายกำกับ \"<xliff:g id="GROUP_LABEL">%1$s</xliff:g>\" ไหม (รายชื่อติดต่อจะไม่ถูกลบ)"</string>
@@ -155,7 +147,6 @@
     <string name="cancel_confirmation_dialog_message" msgid="7486892574762212762">"ยกเลิกการเปลี่ยนแปลงหรือไม่"</string>
     <string name="cancel_confirmation_dialog_cancel_editing_button" msgid="8280294641821133477">"ทิ้ง"</string>
     <string name="cancel_confirmation_dialog_keep_editing_button" msgid="7117943783437253341">"ยกเลิก"</string>
-    <string name="enter_contact_name" msgid="521859148893732679">"ค้นหารายชื่อติดต่อ"</string>
     <string name="local_profile_title" msgid="1613784248702623410">"โปรไฟล์ในอุปกรณ์ของฉัน"</string>
     <string name="external_profile_title" msgid="2706282819025406927">"โปรไฟล์ <xliff:g id="EXTERNAL_SOURCE">%1$s</xliff:g> ของฉัน"</string>
     <string name="contact_editor_title_new_contact" msgid="7534775011591770343">"สร้างรายชื่อติดต่อใหม่"</string>
@@ -188,8 +179,6 @@
     <string name="editor_account_selector_read_only_title" msgid="4870485850053962114">"ข้อมูลติดต่อจาก <xliff:g id="ACCOUNT">%s</xliff:g> ไม่สามารถแก้ไขได้"</string>
     <string name="editor_delete_view_description" msgid="4549610631864383156">"ลบ<xliff:g id="DATA_TYPE">%1$s </xliff:g><xliff:g id="DATA_KIND">%2$s</xliff:g>"</string>
     <string name="editor_delete_view_description_short" msgid="6471032197042328181">"ลบ <xliff:g id="DATA_KIND">%s</xliff:g>"</string>
-    <string name="navigation_drawer_open" msgid="3428713515765555712">"เปิดลิ้นชักการนำทาง"</string>
-    <string name="navigation_drawer_close" msgid="3052989100471689722">"ปิดลิ้นชักการนำทาง"</string>
     <string name="menu_title_groups" msgid="3722199658759568221">"ป้ายกำกับ"</string>
     <string name="undo" msgid="2446931036220975026">"เลิกทำ"</string>
     <string name="call_custom" msgid="2844900154492073207">"โทร <xliff:g id="CUSTOM_LABEL">%s</xliff:g>"</string>
@@ -308,7 +297,6 @@
     <string name="collapse_fields_description" msgid="3213872920491992960">"ยุบ"</string>
     <string name="announce_expanded_fields" msgid="8410808184164186871">"ขยายแล้ว"</string>
     <string name="announce_collapsed_fields" msgid="7611318715383228182">"ยุบแล้ว"</string>
-    <string name="listCustomView" msgid="5782275477737032610">"มุมมองที่กำหนดเอง"</string>
     <string name="dialog_new_contact_account" msgid="5652018124788855057">"บันทึกรายชื่อติดต่อที่นำเข้าลงใน:"</string>
     <string name="import_from_sim" msgid="7825280799813847991">"ซิมการ์ด"</string>
     <string name="import_from_sim_summary_fmt" msgid="4234771828377985321">"ซิม <xliff:g id="SIM_NAME">%1$s</xliff:g>"</string>
@@ -378,7 +366,6 @@
     <string name="menu_blocked_numbers" msgid="7064680515202657609">"หมายเลขที่บล็อก"</string>
     <string name="contact_status_update_attribution" msgid="5051874518046969847">"ผ่านทาง <xliff:g id="SOURCE">%1$s</xliff:g>"</string>
     <string name="contact_status_update_attribution_with_date" msgid="2195847657702455703">"<xliff:g id="DATE">%1$s</xliff:g> ผ่านทาง <xliff:g id="SOURCE">%2$s</xliff:g>"</string>
-    <string name="action_menu_back_from_search" msgid="683765774264585732">"หยุดการค้นหา"</string>
     <string name="description_clear_search" msgid="1852934085825794095">"ล้างการค้นหา"</string>
     <string name="select_account_dialog_title" msgid="5047523441152129207">"บัญชี"</string>
     <string name="call_with_a_note" msgid="2463785820399287281">"โทรพร้อมโน้ต"</string>
@@ -405,7 +392,7 @@
     <string name="dismiss_sync_alert" msgid="4057176963960104786">"ปิด"</string>
     <string name="account_sync_off" msgid="6187683798342006021">"ซิงค์บัญชีปิดอยู่ แตะเพื่อเปิด"</string>
     <string name="turn_auto_sync_on_dialog_title" msgid="3812155064863594938">"เปิดซิงค์อัตโนมัติไหม"</string>
-    <string name="turn_auto_sync_on_dialog_body" msgid="5386810641905184682">"ระบบจะอัปเดตข้อมูลการเปลี่ยนแปลงต่างๆ ทั้ง Google Contacts รวมถึงแอปและบัญชีทั้งหมดให้เป็นปัจจุบันระหว่างเว็บและอุปกรณ์ของคุณ"</string>
+    <string name="turn_auto_sync_on_dialog_body" msgid="5386810641905184682">"ระบบจะอัปเดตข้อมูลการเปลี่ยนแปลงต่างๆ ทั้ง Contacts รวมถึงแอปและบัญชีทั้งหมดให้เป็นปัจจุบันระหว่างเว็บและอุปกรณ์ของคุณ"</string>
     <string name="turn_auto_sync_on_dialog_confirm_btn" msgid="5575717918836806519">"เปิด"</string>
     <string name="connection_error_message" msgid="7446131881946138093">"ไม่มีการเชื่อมต่อ"</string>
     <string name="show_more_content_description" msgid="6298277298495491712">"แสดงเพิ่มเติม"</string>

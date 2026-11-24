@@ -385,10 +385,6 @@ public abstract class AccountTypeManager {
                 || input.getType() instanceof SimAccountType;
     }
 
-    public static Predicate<AccountInfo> drawerDisplayableFilter() {
-        return AccountFilter.DRAWER_DISPLAYABLE;
-    }
-
     public static Predicate<AccountInfo> groupWritableFilter() {
         return AccountFilter.GROUPS_WRITABLE;
     }

@@ -14,15 +14,10 @@
      limitations under the License.
 -->
 <resources>
-    <color name="text_color">#DDFFFFFF</color>
     <color name="text_color_secondary">#D9FFFFFF</color>
     <color name="hint_text_color">#61FFFFFF</color>
 
     <color name="actionbar_background_color">@color/primary_color</color>
-
-    <color name="contextual_selection_bar_color">#060606</color>
-    <!-- Color of the status bar above the contextual selection bar. -->
-    <color name="contextual_selection_bar_status_bar_color">#5B5B5B</color>
 
     <color name="primary_color_dark">#265AB6</color>
     <color name="primary_color">#3872D7</color>
@@ -38,12 +33,6 @@
 
     <!-- Color of text of people names in contact list when item is disabled. 30% black -->
     <color name="disabled_contact_list_name_text">#4DC6C6C6</color>
-
-    <!-- Colors of swipeRefreshLayout's spinning circle. -->
-    <color name="swipe_refresh_color1">#0f9d58</color>
-    <color name="swipe_refresh_color2">#dd4b37</color>
-    <color name="swipe_refresh_color3">#4285f4</color>
-    <color name="swipe_refresh_color4">#f4b400</color>
 
     <!-- Divider color for header separator -->
     <color name="primary_text_color">#CBCACA</color>
@@ -117,36 +106,12 @@
 
     <!-- 54% black for icons -->
     <color name="actionbar_icon_color_grey">#8CFFFFFF</color>
-    <!-- 87% black for actionbar text -->
-    <color name="actionbar_text_color_black">#DFFFFFFF</color>
-    <!-- Solid grey for status bar overlay-->
-    <color name="actionbar_color_grey_solid">#C8C7C7</color>
-
-    <!-- Text color of the search box text as entered by user  -->
-    <color name="searchbox_text_color">#FFFFFF</color>
-    <!-- Background color of the search box -->
-    <color name="searchbox_background_color">#000000</color>
-
-    <color name="searchbox_hint_text_color">#66FFFFFF</color>
 
     <!-- Color of the background of the contact detail and editor pages -->
     <color name="background_primary">#181717</color>
-    <color name="contact_all_list_background_color">#2C2C2C</color>
-
-    <!-- Text color for an action in a snackbar. -->
-    <color name="snackbar_action_text">#000000</color>
 
     <!-- Primary text color in Contacts app -->
     <color name="contacts_text_color">#EAEAEA</color>
-
-    <!-- Background color for sync-off alert. -->
-    <color name="alert_background">#585858</color>
-
-    <!-- Divider color in navigation drawer -->
-    <color name="drawer_divider_color">#252424</color>
-
-    <!-- Background color for the navigation drawer -->
-    <color name="navigation_drawer_background_color">#181717</color>
 
     <!-- Background color for the current selected item in the navigation drawer -->
     <color name="drawer_selected_color">#1F1F1F</color>

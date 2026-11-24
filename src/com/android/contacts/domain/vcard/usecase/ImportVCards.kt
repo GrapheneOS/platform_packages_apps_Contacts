@@ -1,8 +1,8 @@
 package com.android.contacts.domain.vcard.usecase
 
 import android.util.Log
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.di.core.IoDispatcher
-import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.domain.vcard.model.ImportVCardError as Error
 import com.android.contacts.domain.vcard.model.ImportVCardSource as Source
 import com.android.contacts.model.account.AccountWithDataSet

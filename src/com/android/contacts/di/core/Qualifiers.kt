@@ -25,3 +25,7 @@ annotation class SimReadDispatcher
 @Retention(AnnotationRetention.BINARY)
 @Qualifier
 annotation class CacheDir
+
+@Retention(AnnotationRetention.BINARY)
+@Qualifier
+annotation class PackagePreferences

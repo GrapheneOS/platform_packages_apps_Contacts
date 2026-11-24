@@ -2,8 +2,8 @@ package com.android.contacts.domain.sim.usecase
 
 import android.content.Context
 import com.android.contacts.SimImportService
-import com.android.contacts.domain.accounts.mapper.AccountModelMapper
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.mapper.AccountModelMapper
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.model.SimContact
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject

@@ -5,7 +5,7 @@ import android.database.ContentObserver
 import android.database.MatrixCursor
 import android.provider.ContactsContract
 import app.cash.turbine.test
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.tests.factory.AccountModelFactory
 import io.mockk.CapturingSlot
 import io.mockk.every

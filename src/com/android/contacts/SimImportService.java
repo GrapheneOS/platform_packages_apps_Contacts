@@ -33,11 +33,11 @@ import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 
-import com.android.contacts.activities.PeopleActivity;
 import com.android.contacts.database.SimContactDao;
 import com.android.contacts.model.SimCard;
 import com.android.contacts.model.SimContact;
 import com.android.contacts.model.account.AccountWithDataSet;
+import com.android.contacts.ui.home.HomeActivity;
 import com.android.contacts.util.ContactsNotificationChannelsUtil;
 import com.android.contactsbind.FeedbackHelper;
 
@@ -191,7 +191,7 @@ public class SimImportService extends Service {
     }
 
     private Notification getCompletedNotification() {
-        final Intent intent = new Intent(this, PeopleActivity.class);
+        final Intent intent = new Intent(this, HomeActivity.class);
         final NotificationCompat.Builder builder = new NotificationCompat.Builder(
                 this, ContactsNotificationChannelsUtil.DEFAULT_CHANNEL);
         builder.setOngoing(false)
@@ -204,7 +204,7 @@ public class SimImportService extends Service {
     }
 
     private Notification getFailedNotification() {
-        final Intent intent = new Intent(this, PeopleActivity.class);
+        final Intent intent = new Intent(this, HomeActivity.class);
         final NotificationCompat.Builder builder = new NotificationCompat.Builder(
                 this, ContactsNotificationChannelsUtil.DEFAULT_CHANNEL);
         builder.setOngoing(false)
