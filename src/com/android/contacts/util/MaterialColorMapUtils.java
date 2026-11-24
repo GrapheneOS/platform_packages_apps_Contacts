@@ -16,13 +16,11 @@
 
 package com.android.contacts.util;
 
-import android.app.Activity;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.os.Parcel;
 import android.os.Parcelable;
 import android.os.Trace;
-import androidx.core.content.ContextCompat;
 
 import com.android.contacts.R;
 
@@ -178,19 +176,5 @@ public class MaterialColorMapUtils {
         }
 
         return H;
-    }
-
-    /**
-     * Returns the status bar color.
-     */
-    public static int getStatusBarColor(Activity activity) {
-        return ContextCompat.getColor(activity, R.color.primary_color_dark);
-    }
-
-    /**
-     * Returns the toolbar color.
-     */
-    public static int getToolBarColor(Activity activity) {
-        return ContextCompat.getColor(activity, R.color.primary_color);
     }
 }

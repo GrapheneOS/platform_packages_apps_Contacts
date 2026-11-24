@@ -4,9 +4,9 @@ import androidx.annotation.VisibleForTesting
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.android.contacts.data.accounts.model.AccountModel
+import com.android.contacts.data.accounts.repository.AccountsRepository
 import com.android.contacts.domain.accounts.model.AccountFilter
-import com.android.contacts.domain.accounts.model.AccountModel
-import com.android.contacts.domain.accounts.usecase.LoadAccounts
 import com.android.contacts.domain.vcard.model.ImportNfcVCardResult
 import com.android.contacts.domain.vcard.model.ImportVCardError
 import com.android.contacts.domain.vcard.usecase.ImportNfcVCards
@@ -33,7 +33,7 @@ internal interface NfcImportVCardScreenModel {
 @HiltViewModel
 internal class NfcImportVCardViewModel @Inject constructor(
     private val savedStateHandle: SavedStateHandle,
-    private val loadAccounts: LoadAccounts,
+    private val accountsRepository: AccountsRepository,
     private val importNfcVCards: ImportNfcVCards,
 ) : ViewModel(),
     NfcImportVCardScreenModel {
@@ -84,7 +84,7 @@ internal class NfcImportVCardViewModel @Inject constructor(
 
     private fun resolveAccount() {
         viewModelScope.launch {
-            val accounts = loadAccounts(AccountFilter.CONTACTS_INSERTABLE)
+            val accounts = accountsRepository.observeAccounts(AccountFilter.CONTACTS_INSERTABLE)
                 .first()
                 ?.map { it.account }
 

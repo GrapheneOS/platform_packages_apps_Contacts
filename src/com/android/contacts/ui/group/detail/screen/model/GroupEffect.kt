@@ -2,7 +2,7 @@ package com.android.contacts.ui.group.detail.screen.model
 
 import android.net.Uri
 import androidx.annotation.StringRes
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.domain.groups.model.Group
 import com.android.contacts.ui.selection.screen.model.SendToGroupTarget
 

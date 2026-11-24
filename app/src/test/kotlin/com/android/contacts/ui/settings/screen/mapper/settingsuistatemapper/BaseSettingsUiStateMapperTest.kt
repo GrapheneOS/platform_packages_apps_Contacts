@@ -32,6 +32,8 @@ internal abstract class BaseSettingsUiStateMapperTest {
         defaultAccountLabel: String? = null,
         buildVersion: String? = null,
         isCallLogPermissionGranted: Boolean = true,
+        isDebugEnabled: Boolean = false,
+        isExportDatabaseAvailable: Boolean = false,
     ): SettingsData {
         return SettingsData(
             availability = availability,
@@ -39,6 +41,8 @@ internal abstract class BaseSettingsUiStateMapperTest {
             defaultAccountLabel = defaultAccountLabel,
             buildVersion = buildVersion,
             isCallLogPermissionGranted = isCallLogPermissionGranted,
+            isDebugEnabled = isDebugEnabled,
+            isExportDatabaseAvailable = isExportDatabaseAvailable,
         )
     }
 

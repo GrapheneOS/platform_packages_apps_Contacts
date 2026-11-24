@@ -9,4 +9,6 @@ internal data class SettingsData(
     val defaultAccountLabel: String?,
     val buildVersion: String?,
     val isCallLogPermissionGranted: Boolean,
+    val isDebugEnabled: Boolean,
+    val isExportDatabaseAvailable: Boolean,
 )

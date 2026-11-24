@@ -51,35 +51,6 @@ public abstract class Logger {
     }
 
     /**
-     * Logs the results of a user search for a particular contact.
-     */
-    public static void logSearchEvent(SearchState searchState) {
-        final Logger logger = getInstance();
-        if (logger != null) {
-            logger.logSearchEventImpl(searchState);
-        }
-    }
-
-    /**
-     * Logs how users view and use a contacts list. See {@link ListEvent} for definition of
-     * parameters.
-     */
-    public static void logListEvent(int actionType, int listType, int count, int clickedIndex,
-            int numSelected) {
-        final ListEvent event = new ListEvent();
-        event.actionType = actionType;
-        event.listType = listType;
-        event.count = count;
-        event.clickedIndex = clickedIndex;
-        event.numSelected = numSelected;
-
-        final Logger logger = getInstance();
-        if (logger != null) {
-            logger.logListEventImpl(event);
-        }
-    }
-
-    /**
      * Logs an event on QuickContact. See {@link QuickContactEvent} for definition of parameters.
      */
     public static void logQuickContactEvent(String referrer, int contactType, int cardType,
@@ -107,8 +78,6 @@ public abstract class Logger {
     }
 
     public abstract void logScreenViewImpl(int screenType, int previousScreenType);
-    public abstract void logSearchEventImpl(SearchState searchState);
-    public abstract void logListEventImpl(ListEvent event);
     public abstract void logQuickContactEventImpl(QuickContactEvent event);
     public abstract void logEditorEventImpl(EditorEvent event);
 }

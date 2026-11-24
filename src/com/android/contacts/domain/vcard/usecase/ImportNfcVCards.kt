@@ -5,10 +5,10 @@ import android.content.Context
 import android.net.Uri
 import android.util.Log
 import com.android.contacts.R
+import com.android.contacts.data.accounts.mapper.AccountModelMapper
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.data.rawcontacts.repository.RawContactsRepository
 import com.android.contacts.di.core.IoDispatcher
-import com.android.contacts.domain.accounts.mapper.AccountModelMapper
-import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.domain.vcard.model.ImportNfcVCardResult as Result
 import com.android.contacts.domain.vcard.model.ImportVCardError as Error
 import com.android.contacts.vcard.CancelRequest

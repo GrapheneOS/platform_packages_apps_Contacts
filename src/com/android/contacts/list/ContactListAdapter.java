@@ -139,12 +139,6 @@ public abstract class ContactListAdapter extends MultiSelectEntryContactListAdap
         return mSelectedContactId;
     }
 
-    public void setSelectedContact(long selectedDirectoryId, String lookupKey, long contactId) {
-        mSelectedContactDirectoryId = selectedDirectoryId;
-        mSelectedContactLookupKey = lookupKey;
-        mSelectedContactId = contactId;
-    }
-
     protected static Uri buildSectionIndexerUri(Uri uri) {
         return uri.buildUpon()
                 .appendQueryParameter(Contacts.EXTRA_ADDRESS_BOOK_INDEX, "true").build();
@@ -183,15 +177,6 @@ public abstract class ContactListAdapter extends MultiSelectEntryContactListAdap
     public long getContactId(int position) {
         final Cursor cursor = (Cursor) getItem(position);
         return cursor == null ? -1 : cursor.getLong(ContactQuery.CONTACT_ID);
-    }
-
-    public boolean isEnterpriseContact(int position) {
-        final Cursor cursor = (Cursor) getItem(position);
-        if (cursor != null) {
-            final long contactId = cursor.getLong(ContactQuery.CONTACT_ID);
-            return Contacts.isEnterpriseContactId(contactId);
-        }
-        return false;
     }
 
     /**
@@ -342,29 +327,6 @@ public abstract class ContactListAdapter extends MultiSelectEntryContactListAdap
 
     public boolean hasValidSelection() {
         return getSelectedContactPosition() != -1;
-    }
-
-    public Uri getFirstContactUri() {
-        int partitionCount = getPartitionCount();
-        for (int i = 0; i < partitionCount; i++) {
-            DirectoryPartition partition = (DirectoryPartition) getPartition(i);
-            if (partition.isLoading()) {
-                continue;
-            }
-
-            Cursor cursor = getCursor(i);
-            if (cursor == null) {
-                continue;
-            }
-
-            if (!cursor.moveToFirst()) {
-                continue;
-            }
-
-            return getContactUri(i, cursor);
-        }
-
-        return null;
     }
 
     @Override

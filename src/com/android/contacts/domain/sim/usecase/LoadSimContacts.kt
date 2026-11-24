@@ -2,9 +2,9 @@ package com.android.contacts.domain.sim.usecase
 
 import android.content.IntentFilter
 import android.util.Log
+import com.android.contacts.data.accounts.mapper.AccountModelMapper
 import com.android.contacts.database.SimContactDao
 import com.android.contacts.di.core.SimReadDispatcher
-import com.android.contacts.domain.accounts.mapper.AccountModelMapper
 import com.android.contacts.domain.sim.model.SimContactsResult
 import com.android.contacts.model.AccountTypeManager
 import com.android.contacts.util.core.BuildBroadcastReceiverFlow

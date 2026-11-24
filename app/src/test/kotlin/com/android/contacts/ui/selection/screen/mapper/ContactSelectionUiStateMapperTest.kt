@@ -2,8 +2,8 @@ package com.android.contacts.ui.selection.screen.mapper
 
 import android.content.pm.PackageManager
 import com.android.contacts.R
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.domain.accounts.mapper.AccountDisplayModelMapper
-import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.domain.contacts.model.ContactDirectory
 import com.android.contacts.domain.contacts.model.ContactDirectoryResult
 import com.android.contacts.domain.contacts.model.ContactItem
@@ -12,6 +12,7 @@ import com.android.contacts.domain.contacts.model.GetContactsForSelectionResult
 import com.android.contacts.tests.factory.AccountDisplayModelFactory
 import com.android.contacts.tests.factory.AccountModelFactory
 import com.android.contacts.tests.targetContext
+import com.android.contacts.ui.common.mapper.ContactDirectoryNameMapperImpl
 import com.android.contacts.ui.common.mapper.ContactSectionedListMapperImpl
 import com.android.contacts.ui.common.mapper.ContactUiModelMapperImpl
 import com.android.contacts.ui.common.model.ContactListSection as Section
@@ -46,9 +47,11 @@ internal class ContactSelectionUiStateMapperTest {
         accountDisplayModelMapper = accountDisplayModelMapper,
         contactUiModelMapper = contactUiModelMapper,
         contactSectionedListMapper = ContactSectionedListMapperImpl(
-            resources = targetContext.resources,
-            packageManager = packageManager,
             contactUiModelMapper = contactUiModelMapper,
+            contactDirectoryNameMapper = ContactDirectoryNameMapperImpl(
+                resources = targetContext.resources,
+                packageManager = packageManager,
+            ),
         ),
     )
 

@@ -10,7 +10,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.android.contacts.ContactSaveService
 import com.android.contacts.activities.RequestPermissionsActivity
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.group.GroupUtil
 import com.android.contacts.ui.core.AppTheme
 import com.android.contacts.ui.group.list.screen.GroupsEffectHandler
@@ -79,7 +79,7 @@ class GroupsActivity :
     }
 
     companion object {
-        const val EXTRA_ACCOUNT = "account"
+        internal const val EXTRA_ACCOUNT = "account"
 
         @JvmStatic
         internal fun buildIntent(

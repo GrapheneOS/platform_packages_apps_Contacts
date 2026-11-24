@@ -1,8 +1,8 @@
 package com.android.contacts.tests.factory
 
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.domain.accounts.model.AccountDisplayModel
 import com.android.contacts.domain.accounts.model.AccountIconData
-import com.android.contacts.domain.accounts.model.AccountModel
 
 internal object AccountDisplayModelFactory {
     fun build(

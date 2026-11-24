@@ -5,7 +5,7 @@ import android.content.ContentUris
 import android.content.ContentValues
 import android.net.Uri
 import android.provider.ContactsContract
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.domain.debug.model.DebugDataConstants
 import javax.inject.Inject
 

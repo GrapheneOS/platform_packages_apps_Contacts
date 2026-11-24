@@ -16,6 +16,7 @@ internal class ContactDirectoryMapperImpl @Inject constructor() : ContactDirecto
             displayName = column.displayName,
             packageName = column.packageName,
             typeResourceId = column.typeResourceId,
+            isEnterprise = column.isEnterprise,
         )
     }
 }

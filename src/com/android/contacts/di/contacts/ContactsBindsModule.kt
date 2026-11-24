@@ -4,6 +4,8 @@ import com.android.contacts.data.contacts.repository.ContactsRepository
 import com.android.contacts.data.contacts.repository.ContactsRepositoryImpl
 import com.android.contacts.data.contacts.repository.DirectoriesRepository
 import com.android.contacts.data.contacts.repository.DirectoriesRepositoryImpl
+import com.android.contacts.data.contacts.repository.ProviderStatusRepository
+import com.android.contacts.data.contacts.repository.ProviderStatusRepositoryImpl
 import com.android.contacts.data.rawcontacts.repository.RawContactsRepository
 import com.android.contacts.data.rawcontacts.repository.RawContactsRepositoryImpl
 import com.android.contacts.domain.accounts.mapper.ContactsAccountFilterMapper
@@ -12,16 +14,24 @@ import com.android.contacts.domain.contacts.mapper.ContactDirectoryMapper
 import com.android.contacts.domain.contacts.mapper.ContactDirectoryMapperImpl
 import com.android.contacts.domain.contacts.mapper.ContactItemMapper
 import com.android.contacts.domain.contacts.mapper.ContactItemMapperImpl
+import com.android.contacts.domain.contacts.mapper.ContactSnippetMapper
+import com.android.contacts.domain.contacts.mapper.ContactSnippetMapperImpl
 import com.android.contacts.domain.contacts.mapper.RawContactWithAccountMapper
 import com.android.contacts.domain.contacts.mapper.RawContactWithAccountMapperImpl
 import com.android.contacts.domain.contacts.usecase.GetContact
 import com.android.contacts.domain.contacts.usecase.GetContactDeletionInfo
 import com.android.contacts.domain.contacts.usecase.GetContactDeletionInfoImpl
 import com.android.contacts.domain.contacts.usecase.GetContactImpl
-import com.android.contacts.domain.contacts.usecase.GetContactsForSelection
-import com.android.contacts.domain.contacts.usecase.GetContactsForSelectionImpl
+import com.android.contacts.domain.contacts.usecase.GetContacts
+import com.android.contacts.domain.contacts.usecase.GetContactsImpl
 import com.android.contacts.domain.contacts.usecase.LoadRawContacts
 import com.android.contacts.domain.contacts.usecase.LoadRawContactsImpl
+import com.android.contacts.domain.contacts.usecase.SearchContacts
+import com.android.contacts.domain.contacts.usecase.SearchContactsImpl
+import com.android.contacts.domain.contacts.usecase.SearchDirectoryContacts
+import com.android.contacts.domain.contacts.usecase.SearchDirectoryContactsImpl
+import com.android.contacts.ui.common.mapper.ContactDirectoryNameMapper
+import com.android.contacts.ui.common.mapper.ContactDirectoryNameMapperImpl
 import com.android.contacts.ui.common.mapper.ContactSectionedListMapper
 import com.android.contacts.ui.common.mapper.ContactSectionedListMapperImpl
 import com.android.contacts.ui.common.mapper.ContactUiModelMapper
@@ -108,6 +118,12 @@ internal abstract class ContactsBindsModule {
 
     @Binds
     @Reusable
+    abstract fun bindProviderStatusRepository(
+        impl: ProviderStatusRepositoryImpl,
+    ): ProviderStatusRepository
+
+    @Binds
+    @Reusable
     abstract fun bindGetContact(
         impl: GetContactImpl,
     ): GetContact
@@ -115,8 +131,8 @@ internal abstract class ContactsBindsModule {
     @Binds
     @Reusable
     abstract fun bindGetContactsForSelection(
-        impl: GetContactsForSelectionImpl,
-    ): GetContactsForSelection
+        impl: GetContactsImpl,
+    ): GetContacts
 
     @Binds
     @Reusable
@@ -153,4 +169,28 @@ internal abstract class ContactsBindsModule {
     abstract fun bindContactDirectoryMapper(
         impl: ContactDirectoryMapperImpl,
     ): ContactDirectoryMapper
+
+    @Binds
+    @Reusable
+    abstract fun bindContactSnippetMapper(
+        impl: ContactSnippetMapperImpl,
+    ): ContactSnippetMapper
+
+    @Binds
+    @Reusable
+    abstract fun bindSearchContacts(
+        impl: SearchContactsImpl,
+    ): SearchContacts
+
+    @Binds
+    @Reusable
+    abstract fun bindSearchDirectoryContacts(
+        impl: SearchDirectoryContactsImpl,
+    ): SearchDirectoryContacts
+
+    @Binds
+    @Reusable
+    abstract fun bindContactDirectoryNameMapper(
+        impl: ContactDirectoryNameMapperImpl,
+    ): ContactDirectoryNameMapper
 }

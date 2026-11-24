@@ -25,6 +25,7 @@ internal class ContactItemMapperTest {
     fun mapContact_mapsAllFields() {
         val column = ContactColumn(
             id = 1L,
+            lookupKey = "lookup",
             displayNamePrimary = "John Smith",
             displayNameAlternative = "Smith, John",
             photo = PHOTO,
@@ -38,6 +39,7 @@ internal class ContactItemMapperTest {
             ContactItem(
                 key = ContactItemKey.Local(1L),
                 name = "John Smith",
+                lookupKey = "lookup",
                 contactPhoto = PHOTO,
                 sectionLabel = "J",
                 isFavorite = true,

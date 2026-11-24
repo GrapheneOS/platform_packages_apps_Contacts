@@ -4,7 +4,7 @@ import androidx.annotation.VisibleForTesting
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.domain.groups.usecase.CheckIfGroupNameExists
 import com.android.contacts.ui.group.edit.GroupNameEditActivity
 import com.android.contacts.ui.group.edit.screen.model.GroupNameEditAction as Action

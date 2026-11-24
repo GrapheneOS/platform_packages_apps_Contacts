@@ -11,6 +11,8 @@ import com.android.contacts.data.settings.model.SettingsAvailability
 import com.android.contacts.data.settings.model.SortOrder
 import com.android.contacts.data.settings.repository.DisplaySettingsRepository
 import com.android.contacts.data.settings.repository.SettingsAvailabilityRepository
+import com.android.contacts.domain.debug.usecase.IsDebugEnabled
+import com.android.contacts.domain.debug.usecase.IsExportDatabaseAvailable
 import com.android.contacts.domain.settings.model.SettingsData
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -26,6 +28,7 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
@@ -37,6 +40,8 @@ class GetSettingsDataImplTest {
     private val accountsRepository = mockk<AccountsRepository>()
     private val appInfoRepository = mockk<AppInfoRepository>()
     private val permissionsRepository = mockk<PermissionsRepository>()
+    private val isDebugEnabled = mockk<IsDebugEnabled>()
+    private val isExportDatabaseAvailable = mockk<IsExportDatabaseAvailable>()
 
     private val useCase = GetSettingsDataImpl(
         settingsAvailabilityRepository = settingsAvailabilityRepository,
@@ -44,6 +49,8 @@ class GetSettingsDataImplTest {
         accountsRepository = accountsRepository,
         appInfoRepository = appInfoRepository,
         permissionsRepository = permissionsRepository,
+        isDebugEnabled = isDebugEnabled,
+        isExportDatabaseAvailable = isExportDatabaseAvailable,
     )
 
     @Before
@@ -54,6 +61,8 @@ class GetSettingsDataImplTest {
         coEvery { accountsRepository.getDefaultAccountLabel() } returns "Device"
         coEvery { appInfoRepository.getBuildVersion() } returns BUILD_VERSION
         coEvery { permissionsRepository.isCallLogGranted() } returns true
+        every { isDebugEnabled() } returns false
+        every { isExportDatabaseAvailable() } returns false
     }
 
     @Test
@@ -66,9 +75,25 @@ class GetSettingsDataImplTest {
                     defaultAccountLabel = "Device",
                     buildVersion = BUILD_VERSION,
                     isCallLogPermissionGranted = true,
+                    isDebugEnabled = false,
+                    isExportDatabaseAvailable = false,
                 ),
                 awaitItem(),
             )
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun invoke_includesDebugFlags() = runTest {
+        every { isDebugEnabled() } returns true
+        every { isExportDatabaseAvailable() } returns true
+
+        useCase().test {
+            val settingsData = awaitItem()
+
+            assertTrue(settingsData.isDebugEnabled)
+            assertTrue(settingsData.isExportDatabaseAvailable)
             cancelAndIgnoreRemainingEvents()
         }
     }

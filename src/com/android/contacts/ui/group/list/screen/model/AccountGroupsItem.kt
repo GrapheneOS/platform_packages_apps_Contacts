@@ -1,7 +1,7 @@
 package com.android.contacts.ui.group.list.screen.model
 
 import androidx.compose.runtime.Immutable
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.model.AccountModel
 import kotlinx.collections.immutable.ImmutableList
 
 @Immutable

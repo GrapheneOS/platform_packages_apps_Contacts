@@ -3,6 +3,7 @@ package com.android.contacts.data.contacts.delegate
 import android.content.ContentResolver
 import android.provider.ContactsContract
 import android.provider.ContactsContract.Contacts
+import android.provider.ContactsContract.Directory
 import com.android.contacts.data.contactdetails.model.ContactPhoto
 import com.android.contacts.data.contacts.delegate.QueryDirectoryContactsRepositoryDelegateImpl.Companion.PROJECTION
 import com.android.contacts.data.contacts.delegate.QueryDirectoryContactsRepositoryDelegateImpl.Companion.RESULT_LIMIT
@@ -52,6 +53,23 @@ class QueryDirectoryContactsRepositoryDelegateTest {
         assertNull(query.selection)
         assertNull(query.selectionArgs)
         assertNull(query.sortOrder)
+    }
+
+    @Test
+    fun queryDirectoryContacts_withEnterpriseDirectory_queriesEnterpriseFilterUri() = runTest {
+        val queries = contentResolver.givenQueryRows()
+        val directoryId = Directory.ENTERPRISE_DEFAULT + 7L
+
+        subject.queryDirectoryContacts(directoryId = directoryId, searchQuery = "alice").first()
+
+        assertEquals(
+            Contacts.ENTERPRISE_CONTENT_FILTER_URI.buildUpon()
+                .appendPath("alice")
+                .appendQueryParameter(ContactsContract.DIRECTORY_PARAM_KEY, directoryId.toString())
+                .appendQueryParameter(ContactsContract.LIMIT_PARAM_KEY, RESULT_LIMIT.toString())
+                .build(),
+            queries.single().uri,
+        )
     }
 
     @Test

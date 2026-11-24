@@ -6,6 +6,8 @@ import com.android.contacts.data.permissions.repository.PermissionsRepository
 import com.android.contacts.data.settings.model.DisplaySettings
 import com.android.contacts.data.settings.repository.DisplaySettingsRepository
 import com.android.contacts.data.settings.repository.SettingsAvailabilityRepository
+import com.android.contacts.domain.debug.usecase.IsDebugEnabled
+import com.android.contacts.domain.debug.usecase.IsExportDatabaseAvailable
 import com.android.contacts.domain.settings.model.SettingsData
 import javax.inject.Inject
 import kotlinx.coroutines.async
@@ -23,6 +25,8 @@ internal class GetSettingsDataImpl @Inject constructor(
     private val accountsRepository: AccountsRepository,
     private val appInfoRepository: AppInfoRepository,
     private val permissionsRepository: PermissionsRepository,
+    private val isDebugEnabled: IsDebugEnabled,
+    private val isExportDatabaseAvailable: IsExportDatabaseAvailable,
 ) : GetSettingsData {
 
     override fun invoke(): Flow<SettingsData> {
@@ -53,6 +57,8 @@ internal class GetSettingsDataImpl @Inject constructor(
                 defaultAccountLabel = defaultAccountLabel.await(),
                 buildVersion = buildVersion.await(),
                 isCallLogPermissionGranted = isCallLogPermissionGranted.await(),
+                isDebugEnabled = isDebugEnabled(),
+                isExportDatabaseAvailable = isExportDatabaseAvailable(),
             )
         }
     }

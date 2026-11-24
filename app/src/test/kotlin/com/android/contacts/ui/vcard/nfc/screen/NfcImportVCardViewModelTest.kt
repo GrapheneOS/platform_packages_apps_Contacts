@@ -3,10 +3,10 @@ package com.android.contacts.ui.vcard.nfc.screen
 import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
+import com.android.contacts.data.accounts.model.AccountModel
+import com.android.contacts.data.accounts.repository.AccountsRepository
 import com.android.contacts.domain.accounts.model.AccountDisplayModel
 import com.android.contacts.domain.accounts.model.AccountFilter
-import com.android.contacts.domain.accounts.model.AccountModel
-import com.android.contacts.domain.accounts.usecase.LoadAccounts
 import com.android.contacts.domain.vcard.model.ImportNfcVCardResult as Result
 import com.android.contacts.domain.vcard.model.ImportVCardError
 import com.android.contacts.domain.vcard.usecase.ImportNfcVCards
@@ -19,6 +19,7 @@ import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -42,13 +43,13 @@ internal class NfcImportVCardViewModelTest {
     fun screenResumed_whenThereIsASingleAccount_importIntoItAndClose() =
         runTest(context = mainDispatcherRule.testDispatcher) {
             val account = AccountModelFactory.build()
-            val loadAccounts = mockk<LoadAccounts> {
-                every { this@mockk.invoke(any()) } returns
+            val accountsRepository = mockk<AccountsRepository> {
+                every { observeAccounts(any()) } returns
                     flowOf(listOf(AccountDisplayModelFactory.build(account = account)))
             }
             val importNfcVCards = buildImportNfcVCards()
             val viewModel = createViewModel(
-                loadAccounts = loadAccounts,
+                accountsRepository = accountsRepository,
                 importNfcVCards = importNfcVCards,
             )
 
@@ -58,7 +59,7 @@ internal class NfcImportVCardViewModelTest {
                 assertEquals(Effect.Close, awaitItem())
             }
 
-            verify { loadAccounts(AccountFilter.CONTACTS_INSERTABLE) }
+            verify { accountsRepository.observeAccounts(AccountFilter.CONTACTS_INSERTABLE) }
             verify { importNfcVCards(account, payload) }
         }
 
@@ -67,7 +68,7 @@ internal class NfcImportVCardViewModelTest {
         runTest(context = mainDispatcherRule.testDispatcher) {
             val importNfcVCards = buildImportNfcVCards()
             val viewModel = createViewModel(
-                loadAccounts = { flowOf(emptyList()) },
+                accountsRepository = buildAccountsRepository(flowOf(emptyList())),
                 importNfcVCards = importNfcVCards,
             )
 
@@ -87,7 +88,7 @@ internal class NfcImportVCardViewModelTest {
             val importNfcVCards = buildImportNfcVCards()
             val viewModel = createViewModel(
                 savedStateHandle = savedStateHandle,
-                loadAccounts = { flowOf(buildAccounts(count = 2)) },
+                accountsRepository = buildAccountsRepository(flowOf(buildAccounts(count = 2))),
                 importNfcVCards = importNfcVCards,
             )
 
@@ -109,7 +110,7 @@ internal class NfcImportVCardViewModelTest {
         runTest(context = mainDispatcherRule.testDispatcher) {
             val importNfcVCards = buildImportNfcVCards()
             val viewModel = createViewModel(
-                loadAccounts = { flowOf(null) },
+                accountsRepository = buildAccountsRepository(flowOf(null)),
                 importNfcVCards = importNfcVCards,
             )
 
@@ -126,10 +127,10 @@ internal class NfcImportVCardViewModelTest {
     @Test
     fun screenResumed_whenResumedAgain_doNothing() =
         runTest(context = mainDispatcherRule.testDispatcher) {
-            val loadAccounts = mockk<LoadAccounts> {
-                every { this@mockk.invoke(any()) } returns flowOf(buildAccounts(count = 2))
+            val accountsRepository = mockk<AccountsRepository> {
+                every { observeAccounts(any()) } returns flowOf(buildAccounts(count = 2))
             }
-            val viewModel = createViewModel(loadAccounts = loadAccounts)
+            val viewModel = createViewModel(accountsRepository = accountsRepository)
 
             viewModel.effects.test {
                 viewModel.onAction(Action.ScreenResumed)
@@ -141,18 +142,18 @@ internal class NfcImportVCardViewModelTest {
                 expectNoEvents()
             }
 
-            verify(exactly = 1) { loadAccounts(any()) }
+            verify(exactly = 1) { accountsRepository.observeAccounts(any()) }
         }
 
     @Test
     fun screenResumed_whenRecreatedWhileSelectingAnAccount_waitForTheSelection() =
         runTest(context = mainDispatcherRule.testDispatcher) {
-            val loadAccounts = mockk<LoadAccounts>()
+            val accountsRepository = mockk<AccountsRepository>()
             val viewModel = createViewModel(
                 savedStateHandle = buildSavedStateHandle(
                     NfcImportVCardViewModel.KEY_SELECTING_ACCOUNT to true,
                 ),
-                loadAccounts = loadAccounts,
+                accountsRepository = accountsRepository,
             )
 
             viewModel.effects.test {
@@ -161,7 +162,7 @@ internal class NfcImportVCardViewModelTest {
                 expectNoEvents()
             }
 
-            verify(exactly = 0) { loadAccounts(any()) }
+            verify(exactly = 0) { accountsRepository.observeAccounts(any()) }
         }
 
     @Test
@@ -230,13 +231,13 @@ internal class NfcImportVCardViewModelTest {
     @Test
     fun accountSelected_whenAccountIsNullBeforeResumeAfterRecreation_closeWithoutResolvingAgain() =
         runTest(context = mainDispatcherRule.testDispatcher) {
-            val loadAccounts = mockk<LoadAccounts>()
+            val accountsRepository = mockk<AccountsRepository>()
             val importNfcVCards = buildImportNfcVCards()
             val viewModel = createViewModel(
                 savedStateHandle = buildSavedStateHandle(
                     NfcImportVCardViewModel.KEY_SELECTING_ACCOUNT to true,
                 ),
-                loadAccounts = loadAccounts,
+                accountsRepository = accountsRepository,
                 importNfcVCards = importNfcVCards,
             )
 
@@ -248,7 +249,7 @@ internal class NfcImportVCardViewModelTest {
                 expectNoEvents()
             }
 
-            verify(exactly = 0) { loadAccounts(any()) }
+            verify(exactly = 0) { accountsRepository.observeAccounts(any()) }
             verify(exactly = 0) { importNfcVCards(any(), any()) }
         }
 
@@ -350,6 +351,14 @@ internal class NfcImportVCardViewModelTest {
         }
     }
 
+    private fun buildAccountsRepository(
+        accounts: Flow<List<AccountDisplayModel>?>,
+    ): AccountsRepository {
+        return mockk {
+            every { observeAccounts(any()) } returns accounts
+        }
+    }
+
     private fun buildImportNfcVCards(): ImportNfcVCards {
         return mockk<ImportNfcVCards> {
             every { this@mockk.invoke(any(), any()) } returns emptyFlow()
@@ -358,12 +367,13 @@ internal class NfcImportVCardViewModelTest {
 
     private fun createViewModel(
         savedStateHandle: SavedStateHandle = buildSavedStateHandle(),
-        loadAccounts: LoadAccounts = { flowOf(buildAccounts(count = 1)) },
+        accountsRepository: AccountsRepository =
+            buildAccountsRepository(flowOf(buildAccounts(count = 1))),
         importNfcVCards: ImportNfcVCards = { _, _ -> emptyFlow() },
     ): NfcImportVCardViewModel {
         return NfcImportVCardViewModel(
             savedStateHandle = savedStateHandle,
-            loadAccounts = loadAccounts,
+            accountsRepository = accountsRepository,
             importNfcVCards = importNfcVCards,
         )
     }

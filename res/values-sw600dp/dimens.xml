@@ -15,8 +15,6 @@
 -->
 <resources>
     <!-- Copied from java/com/google/android/assets/launchscreens/res/values-sw600dp-port-v21/dimens.xml -->
-    <!-- Values adjusted for nav bar size due to windowDrawsSystemBarBackgrounds -->
-    <dimen name="launchscreens_product_logo_bottom">72dp</dimen>
 
     <dimen name="editor_type_label_width">122dip</dimen>
     <dimen name="shortcut_icon_size">64dip</dimen>
@@ -24,30 +22,4 @@
     <dimen name="contact_browser_list_item_gap_between_image_and_text">25dp</dimen>
     <dimen name="contact_browser_list_item_gap_between_indexer_and_image">25dp</dimen>
     <dimen name="directory_header_extra_top_padding">0dp</dimen>
-
-    <!-- End margin of edit group title -->
-    <dimen name="edit_group_end_margin">80dp</dimen>
-
-    <!-- Top and bottom padding for the text for empty account view -->
-    <dimen name="empty_account_view_text_padding_top">32dp</dimen>
-
-    <!-- Gap b/w image view and top of the screen in empty main view -->
-    <dimen name="empty_home_view_image_offset">218dp</dimen>
-
-    <!-- Margin offset b/w the image top and app bar bottom for no account empty view -->
-    <dimen name="contacts_no_account_empty_image_offset">238dp</dimen>
-
-    <dimen name="contact_browser_list_header_right_margin">24dip</dimen>
-
-    <!-- End margin of the account filter header icon -->
-    <dimen name="contact_browser_list_header_icon_right_margin">22dp</dimen>
-    <dimen name="contact_browser_list_header_icon_right_margin_alt">24dp</dimen>
-
-    <!-- Right margin of the floating action button -->
-    <dimen name="floating_action_button_margin_right">32dp</dimen>
-    <!-- Bottom margin of the floating action button -->
-    <dimen name="floating_action_button_margin_bottom">32dp</dimen>
-
-    <!-- Side padding within the navigation drawer -->
-    <dimen name="drawer_side_padding">24dp</dimen>
 </resources>

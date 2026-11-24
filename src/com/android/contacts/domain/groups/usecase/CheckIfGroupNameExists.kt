@@ -1,6 +1,6 @@
 package com.android.contacts.domain.groups.usecase
 
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.domain.groups.model.GroupFilter
 import javax.inject.Inject
 import kotlinx.coroutines.flow.first

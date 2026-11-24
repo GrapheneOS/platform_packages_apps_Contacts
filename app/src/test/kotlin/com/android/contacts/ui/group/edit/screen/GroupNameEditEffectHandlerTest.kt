@@ -3,12 +3,12 @@ package com.android.contacts.ui.group.edit.screen
 import android.app.Activity
 import android.content.Intent
 import com.android.contacts.ContactSaveService
-import com.android.contacts.activities.PeopleActivity
-import com.android.contacts.domain.accounts.mapper.AccountModelMapper
-import com.android.contacts.domain.accounts.mapper.AccountModelMapperImpl
+import com.android.contacts.data.accounts.mapper.AccountModelMapper
+import com.android.contacts.data.accounts.mapper.AccountModelMapperImpl
 import com.android.contacts.group.GroupUtil
 import com.android.contacts.tests.factory.AccountModelFactory
 import com.android.contacts.ui.group.edit.screen.model.GroupNameEditEffect as Effect
+import com.android.contacts.ui.home.HomeActivity
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkStatic
@@ -112,7 +112,7 @@ internal class GroupNameEditEffectHandlerTest {
     }
 
     private companion object {
-        private val CALLBACK_ACTIVITY = PeopleActivity::class.java
+        private val CALLBACK_ACTIVITY = HomeActivity::class.java
         private const val CALLBACK_ACTION = GroupUtil.ACTION_UPDATE_GROUP
     }
 }

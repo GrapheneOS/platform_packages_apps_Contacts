@@ -26,7 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.android.contacts.R
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.ui.common.components.AccountIcon
 import com.android.contacts.ui.core.ContactsPreviewColumn
 import com.android.contacts.ui.simimport.screen.model.AccountUiModel

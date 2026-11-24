@@ -6,12 +6,12 @@ import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.android.contacts.data.accounts.model.AccountModel
+import com.android.contacts.data.accounts.repository.AccountsRepository
 import com.android.contacts.di.core.IoDispatcher
 import com.android.contacts.domain.accounts.model.AccountDisplayModel
 import com.android.contacts.domain.accounts.model.AccountFilter
-import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.domain.accounts.usecase.GetDefaultAccount
-import com.android.contacts.domain.accounts.usecase.LoadAccounts
 import com.android.contacts.domain.groups.model.Group
 import com.android.contacts.domain.groups.model.GroupFilter
 import com.android.contacts.domain.groups.model.GroupSort
@@ -46,7 +46,7 @@ internal interface GroupsScreenModel {
 internal class GroupsViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     getGroups: GetGroups,
-    loadAccounts: LoadAccounts,
+    accountsRepository: AccountsRepository,
     private val groupsUiMapper: GroupsUiMapper,
     getDefaultAccount: GetDefaultAccount,
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
@@ -65,7 +65,7 @@ internal class GroupsViewModel @Inject constructor(
                 filters = groupFilters(),
                 sort = GroupSort.BY_TITLE,
             ),
-            loadAccounts(AccountFilter.GROUPS_INSERTABLE),
+            accountsRepository.observeAccounts(AccountFilter.GROUPS_INSERTABLE),
             flow { emit(account ?: getDefaultAccount()) },
             ::buildState,
         )

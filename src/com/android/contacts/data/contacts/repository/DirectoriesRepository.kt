@@ -2,10 +2,12 @@ package com.android.contacts.data.contacts.repository
 
 import android.content.ContentResolver
 import android.database.Cursor
+import android.net.Uri
 import android.provider.ContactsContract.Directory
 import android.util.Log
 import androidx.annotation.VisibleForTesting
 import com.android.contacts.data.contacts.model.DirectoryColumn
+import com.android.contacts.data.contacts.model.DirectoryFilter
 import com.android.contacts.di.core.IoDispatcher
 import com.android.contacts.util.core.observeContentUri
 import javax.inject.Inject
@@ -15,7 +17,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 
 internal interface DirectoriesRepository {
-    fun observeRemote(): Flow<List<DirectoryColumn>>
+    fun observe(filter: DirectoryFilter): Flow<List<DirectoryColumn>>
 }
 
 internal class DirectoriesRepositoryImpl @Inject constructor(
@@ -23,22 +25,47 @@ internal class DirectoriesRepositoryImpl @Inject constructor(
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
 ) : DirectoriesRepository {
 
-    override fun observeRemote(): Flow<List<DirectoryColumn>> {
-        return observeContentUri(contentResolver, Directory.CONTENT_URI)
-            .map { queryRemoteDirectories() }
+    override fun observe(filter: DirectoryFilter): Flow<List<DirectoryColumn>> {
+        return when (filter) {
+            DirectoryFilter.SHORTCUT_CAPABLE -> observeDirectories(
+                uri = Directory.CONTENT_URI,
+                selection = SELECTION_FOR_SHORTCUT,
+                filterById = Directory::isRemoteDirectoryId,
+            )
+            DirectoryFilter.ALL -> observeDirectories(
+                uri = Directory.ENTERPRISE_CONTENT_URI,
+                selection = null,
+                filterById = { id ->
+                    Directory.isRemoteDirectoryId(id) || id == Directory.ENTERPRISE_DEFAULT
+                },
+            )
+        }
+    }
+
+    private fun observeDirectories(
+        uri: Uri,
+        selection: String?,
+        filterById: (Long) -> Boolean,
+    ): Flow<List<DirectoryColumn>> {
+        return observeContentUri(contentResolver, uri)
+            .map { queryDirectories(uri, selection, filterById) }
             .flowOn(ioDispatcher)
     }
 
-    private fun queryRemoteDirectories(): List<DirectoryColumn> {
+    private fun queryDirectories(
+        uri: Uri,
+        selection: String?,
+        filterById: (Long) -> Boolean,
+    ): List<DirectoryColumn> {
         @Suppress("TooGenericExceptionCaught")
         return try {
             contentResolver.query(
-                Directory.CONTENT_URI,
+                uri,
                 PROJECTION,
-                SELECTION,
+                selection,
                 null,
                 Directory._ID,
-            )?.use { it.toDirectories() }
+            )?.use { it.toDirectories(filterById) }
                 .orEmpty()
         } catch (e: RuntimeException) {
             Log.w(TAG, "Failed to query directories", e)
@@ -46,17 +73,18 @@ internal class DirectoriesRepositoryImpl @Inject constructor(
         }
     }
 
-    private fun Cursor.toDirectories(): List<DirectoryColumn> {
+    private fun Cursor.toDirectories(filterById: (Long) -> Boolean): List<DirectoryColumn> {
         return buildList {
             while (moveToNext()) {
                 val id = getLong(ID)
-                if (!Directory.isRemoteDirectoryId(id)) continue
+                if (!filterById(id)) continue
                 add(
                     DirectoryColumn(
                         id = id,
                         displayName = getString(DISPLAY_NAME)?.takeIf { it.isNotBlank() },
                         packageName = getString(PACKAGE_NAME)?.takeIf { it.isNotEmpty() },
                         typeResourceId = getInt(TYPE_RESOURCE_ID).takeIf { it != 0 },
+                        isEnterprise = Directory.isEnterpriseDirectoryId(id),
                     ),
                 )
             }
@@ -79,6 +107,7 @@ internal class DirectoriesRepositoryImpl @Inject constructor(
         private const val DISPLAY_NAME = 3
 
         @VisibleForTesting
-        const val SELECTION = Directory.SHORTCUT_SUPPORT + "=" + Directory.SHORTCUT_SUPPORT_FULL
+        const val SELECTION_FOR_SHORTCUT =
+            Directory.SHORTCUT_SUPPORT + "=" + Directory.SHORTCUT_SUPPORT_FULL
     }
 }

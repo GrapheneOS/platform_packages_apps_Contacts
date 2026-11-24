@@ -3,8 +3,10 @@ package com.android.contacts.data.contacts.delegate
 import android.content.ContentResolver
 import android.net.Uri
 import android.provider.ContactsContract
+import android.provider.ContactsContract.CommonDataKinds.Email
 import android.provider.ContactsContract.Contacts
 import app.cash.turbine.test
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.data.contactdetails.model.ContactPhoto
 import com.android.contacts.data.contacts.delegate.QueryContactsRepositoryDelegateImpl.Companion.EXCLUDE_CONTACT_SELECTION
 import com.android.contacts.data.contacts.delegate.QueryContactsRepositoryDelegateImpl.Companion.PROJECTION
@@ -14,7 +16,7 @@ import com.android.contacts.data.tests.addressBookIndexExtras
 import com.android.contacts.data.tests.givenQueryResult
 import com.android.contacts.data.tests.givenQueryRows
 import com.android.contacts.data.tests.givenRegisteredContentObserver
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.domain.contacts.model.ContactDataRequirement
 import com.android.contacts.tests.factory.AccountModelFactory
 import io.mockk.mockk
 import io.mockk.slot
@@ -220,11 +222,66 @@ class QueryContactsRepositoryDelegateTest {
     }
 
     @Test
+    fun queryContacts_requiringPhoneNumber_selectsContactsWithPhoneNumber() = runTest {
+        val queries = contentResolver.givenQueryRows()
+
+        subject.queryContacts(
+            searchQuery = null,
+            sortOrder = SortOrder.GIVEN_NAME_FIRST,
+            requiredData = setOf(ContactDataRequirement.PHONE_NUMBER),
+        ).first()
+
+        val query = queries.single()
+        assertEquals("($HAS_PHONE_NUMBER_SELECTION)", query.selection)
+        assertNull(query.selectionArgs)
+    }
+
+    @Test
+    fun queryContacts_requiringEmail_selectsContactsWithEmail() = runTest {
+        val queries = contentResolver.givenQueryRows()
+
+        subject.queryContacts(
+            searchQuery = null,
+            sortOrder = SortOrder.GIVEN_NAME_FIRST,
+            requiredData = setOf(ContactDataRequirement.EMAIL),
+        ).first()
+
+        val query = queries.single()
+        assertEquals("($HAS_EMAIL_SELECTION)", query.selection)
+        assertArrayEquals(arrayOf(Email.CONTENT_ITEM_TYPE), query.selectionArgs)
+    }
+
+    @Test
+    fun queryContacts_withAllFilters_combinesSelectionsAndArgsInOrder() = runTest {
+        val queries = contentResolver.givenQueryRows()
+        val account = AccountModelFactory.build(name = "user@example.org", type = "com.example")
+
+        subject.queryContacts(
+            searchQuery = null,
+            sortOrder = SortOrder.GIVEN_NAME_FIRST,
+            account = account,
+            excludedContactId = 42L,
+            requiredData = setOf(ContactDataRequirement.EMAIL, ContactDataRequirement.PHONE_NUMBER),
+        ).first()
+
+        val query = queries.single()
+        assertEquals(
+            "($ACCOUNT_WITHOUT_DATA_SET_SELECTION) AND ($EXCLUDE_CONTACT_SELECTION) AND " +
+                "($HAS_PHONE_NUMBER_SELECTION) AND ($HAS_EMAIL_SELECTION)",
+            query.selection,
+        )
+        assertArrayEquals(
+            arrayOf("user@example.org", "com.example", "42", Email.CONTENT_ITEM_TYPE),
+            query.selectionArgs,
+        )
+    }
+
+    @Test
     fun queryContacts_mapsRows() = runTest {
         contentResolver.givenQueryRows(
-            arrayOf(1L, "Alice Smith", "Smith, Alice", "content://photo/1", 1),
-            arrayOf(2L, null, null, null, 0),
-            arrayOf(3L, "Bob", "Bob", " ", 0),
+            arrayOf(1L, "Alice Smith", "Smith, Alice", "content://photo/1", 1, "lookup-1"),
+            arrayOf(2L, null, null, null, 0, null),
+            arrayOf(3L, "Bob", "Bob", " ", 0, null),
         )
 
         val result = subject.queryContacts(null, SortOrder.GIVEN_NAME_FIRST).first()
@@ -233,6 +290,7 @@ class QueryContactsRepositoryDelegateTest {
             listOf(
                 ContactColumn(
                     id = 1L,
+                    lookupKey = "lookup-1",
                     displayNamePrimary = "Alice Smith",
                     displayNameAlternative = "Smith, Alice",
                     photo = ContactPhoto.Uri("content://photo/1"),
@@ -252,9 +310,9 @@ class QueryContactsRepositoryDelegateTest {
     @Test
     fun queryContacts_withAddressBookIndex_mapsSectionLabels() = runTest {
         contentResolver.givenQueryRows(
-            arrayOf(1L, "Alice", null, null, 0),
-            arrayOf(2L, "Amy", null, null, 0),
-            arrayOf(3L, "Bob", null, null, 0),
+            arrayOf(1L, "Alice", null, null, 0, null),
+            arrayOf(2L, "Amy", null, null, 0, null),
+            arrayOf(3L, "Bob", null, null, 0, null),
             extras = addressBookIndexExtras(arrayOf("A", "B"), intArrayOf(2, 1)),
         )
 
@@ -266,7 +324,7 @@ class QueryContactsRepositoryDelegateTest {
     @Test
     fun queryContacts_withMismatchedAddressBookIndex_ignoresSectionLabels() = runTest {
         contentResolver.givenQueryRows(
-            arrayOf(1L, "Alice", null, null, 0),
+            arrayOf(1L, "Alice", null, null, 0, null),
             extras = addressBookIndexExtras(arrayOf("A", "B"), intArrayOf(1)),
         )
 
@@ -298,12 +356,12 @@ class QueryContactsRepositoryDelegateTest {
     @Test
     fun queryContacts_whenContactsChange_emitsAgain() = runTest {
         val observerSlot = contentResolver.givenRegisteredContentObserver()
-        contentResolver.givenQueryRows(arrayOf(1L, "Alice", null, null, 0))
+        contentResolver.givenQueryRows(arrayOf(1L, "Alice", null, null, 0, null))
 
         subject.queryContacts(null, SortOrder.GIVEN_NAME_FIRST).test {
             assertEquals(1L, awaitItem().single().id)
 
-            contentResolver.givenQueryRows(arrayOf(2L, "Bob", null, null, 0))
+            contentResolver.givenQueryRows(arrayOf(2L, "Bob", null, null, 0, null))
             observerSlot.captured.onChange(false)
 
             assertEquals(2L, awaitItem().single().id)
@@ -331,6 +389,11 @@ class QueryContactsRepositoryDelegateTest {
     }
 
     private companion object {
+        const val HAS_PHONE_NUMBER_SELECTION = "has_phone_number=1"
+
+        const val HAS_EMAIL_SELECTION =
+            "_id IN (SELECT contact_id FROM view_data WHERE mimetype=?)"
+
         const val LOCAL_ACCOUNT_SELECTION =
             "_id IN (SELECT contact_id FROM view_raw_contacts WHERE " +
                 "account_type IS NULL AND account_name IS NULL AND data_set IS NULL)"

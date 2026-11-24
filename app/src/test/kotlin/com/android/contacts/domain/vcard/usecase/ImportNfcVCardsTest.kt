@@ -3,8 +3,8 @@ package com.android.contacts.domain.vcard.usecase
 import android.net.Uri
 import app.cash.turbine.test
 import com.android.contacts.R
+import com.android.contacts.data.accounts.mapper.AccountModelMapperImpl
 import com.android.contacts.data.rawcontacts.repository.RawContactsRepository
-import com.android.contacts.domain.accounts.mapper.AccountModelMapperImpl
 import com.android.contacts.domain.vcard.model.ImportNfcVCardResult as Result
 import com.android.contacts.domain.vcard.model.ImportVCardError as Error
 import com.android.contacts.domain.vcard.model.VCardDetails

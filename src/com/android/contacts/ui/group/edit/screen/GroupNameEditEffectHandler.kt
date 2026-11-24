@@ -3,8 +3,8 @@ package com.android.contacts.ui.group.edit.screen
 import android.app.Activity
 import android.content.Intent
 import com.android.contacts.ContactSaveService
-import com.android.contacts.domain.accounts.mapper.AccountModelMapper
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.mapper.AccountModelMapper
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.ui.group.edit.screen.model.GroupNameEditEffect as Effect
 
 internal interface GroupNameEditEffectHandler {

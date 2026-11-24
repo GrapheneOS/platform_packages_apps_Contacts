@@ -8,7 +8,7 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.domain.accounts.model.ContactsAccountFilter
 import com.android.contacts.ui.common.model.SelectableItem
 import com.android.contacts.ui.interactions.account.filter.screen.model.ACCOUNT_FILTER_ITEM_ACCOUNT_TEST_TAG_PREFIX

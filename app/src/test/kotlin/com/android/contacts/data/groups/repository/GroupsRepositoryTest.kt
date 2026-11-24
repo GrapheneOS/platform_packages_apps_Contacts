@@ -9,8 +9,8 @@ import android.os.Bundle
 import android.provider.ContactsContract
 import app.cash.turbine.test
 import com.android.contacts.ContactSaveService
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.data.groups.model.GroupColumn
-import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.domain.groups.model.GroupDeletion
 import com.android.contacts.domain.groups.model.GroupFilter
 import com.android.contacts.domain.groups.model.GroupSort

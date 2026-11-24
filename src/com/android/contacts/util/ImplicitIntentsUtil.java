@@ -30,7 +30,6 @@ import android.provider.ContactsContract.QuickContact;
 import android.provider.Settings;
 import android.text.TextUtils;
 
-import com.android.contacts.model.account.GoogleAccountType;
 import com.android.contacts.ui.contactdetails.ContactDetailsActivity;
 
 import java.util.List;
@@ -127,17 +126,6 @@ public class ImplicitIntentsUtil {
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT);
         intent.putExtra(Settings.EXTRA_AUTHORITIES,
                 new String[]{ContactsContract.AUTHORITY});
-        return intent;
-    }
-
-    /**
-     * Returns an Intent to add a google account.
-     */
-    public static Intent getIntentForAddingGoogleAccount() {
-        final Intent intent = new Intent(Settings.ACTION_ADD_ACCOUNT);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT);
-        intent.putExtra(Settings.EXTRA_ACCOUNT_TYPES,
-                new String[]{GoogleAccountType.ACCOUNT_TYPE});
         return intent;
     }
 

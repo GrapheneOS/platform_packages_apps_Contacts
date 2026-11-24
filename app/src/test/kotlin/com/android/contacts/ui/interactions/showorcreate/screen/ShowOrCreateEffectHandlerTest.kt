@@ -6,8 +6,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.provider.ContactsContract
 import androidx.core.net.toUri
-import com.android.contacts.activities.PeopleActivity
 import com.android.contacts.data.contacts.model.ContactLookupQuery
+import com.android.contacts.ui.home.HomeActivity
 import com.android.contacts.ui.interactions.showorcreate.screen.model.ShowOrCreateEffect as Effect
 import com.android.contacts.util.ImplicitIntentsUtil
 import io.mockk.mockk
@@ -68,7 +68,7 @@ class ShowOrCreateEffectHandlerTest {
         verify { activity.startActivity(capture(intentSlot)) }
         val intent = intentSlot.captured
         assertEquals(Intent.ACTION_SEARCH, intent.action)
-        assertEquals(ComponentName(activity, PeopleActivity::class.java), intent.component)
+        assertEquals(ComponentName(activity, HomeActivity::class.java), intent.component)
         val sentExtras = intent.extras!!
         assertEquals(2, sentExtras.size())
         assertEquals("value", sentExtras.getString("key"))

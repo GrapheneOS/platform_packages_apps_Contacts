@@ -8,8 +8,8 @@ import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.android.contacts.domain.accounts.mapper.AccountModelMapper
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.mapper.AccountModelMapper
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.ui.core.AppTheme
 import com.android.contacts.ui.group.edit.screen.GroupNameEditEffectHandlerImpl
 import com.android.contacts.ui.group.edit.screen.GroupNameEditScreen

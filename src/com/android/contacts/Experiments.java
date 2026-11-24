@@ -44,12 +44,6 @@ public final class Experiments {
     public static final String QUICK_CONTACT_VIDEO_CALL =
             "QuickContact__video_call_integration";
 
-    /**
-     * Flags for maximum time to show spinner for a contacts sync.
-     */
-    public static final String PULL_TO_REFRESH_CANCEL_REFRESH_MILLIS =
-            "PullToRefresh__cancel_refresh_millis";
-
     private Experiments() {
     }
 }
