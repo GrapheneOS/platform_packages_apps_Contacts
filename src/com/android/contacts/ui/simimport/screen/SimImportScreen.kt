@@ -28,12 +28,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -47,6 +45,7 @@ import com.android.contacts.R
 import com.android.contacts.domain.accounts.model.AccountIconData
 import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.ui.common.model.SelectableItem
+import com.android.contacts.ui.core.CollectEvents
 import com.android.contacts.ui.core.ContactsPreviewTheme
 import com.android.contacts.ui.core.scrollingScreenPadding
 import com.android.contacts.ui.simimport.common.SimContactCell
@@ -71,9 +70,7 @@ internal fun SimImportScreen(
 ) {
     val uiState by screenModel.uiState.collectAsStateWithLifecycle()
 
-    LaunchedEffect(screenModel) {
-        screenModel.effects.collect(effectHandler::handle)
-    }
+    CollectEvents(screenModel.effects, effectHandler::handle)
 
     SimImportContent(
         uiState = uiState,
@@ -88,8 +85,6 @@ internal fun SimImportContent(
     onAction: (Action) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val layoutDirection = LocalLayoutDirection.current
-
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
         topBar = {

@@ -1,12 +1,12 @@
 package com.android.contacts.ui.editor.springboard.screen
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.android.contacts.ui.core.CollectEvents
 import com.android.contacts.ui.core.ContactsPreviewDialog
 import com.android.contacts.ui.editor.springboard.common.LinkedContactsDialog
 import com.android.contacts.ui.editor.springboard.common.PickRawContactToEditDialog
@@ -25,9 +25,7 @@ internal fun ContactEditorSpringBoardScreen(
 ) {
     val uiState by screenModel.uiState.collectAsStateWithLifecycle()
 
-    LaunchedEffect(screenModel) {
-        screenModel.effects.collect(effectHandler::handle)
-    }
+    CollectEvents(screenModel.effects, effectHandler::handle)
 
     ContactEditorSpringBoardContent(
         uiState = uiState,

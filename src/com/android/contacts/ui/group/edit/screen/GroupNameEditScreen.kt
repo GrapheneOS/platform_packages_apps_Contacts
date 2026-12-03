@@ -18,6 +18,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.android.contacts.R
 import com.android.contacts.domain.groups.model.GROUP_NAME_MAX_LENGTH
+import com.android.contacts.ui.core.CollectEvents
 import com.android.contacts.ui.core.ContactsPreviewDialog
 import com.android.contacts.ui.group.edit.screen.model.GROUP_NAME_EDIT_CANCEL_TEST_TAG
 import com.android.contacts.ui.group.edit.screen.model.GROUP_NAME_EDIT_DIALOG_TEST_TAG
@@ -35,9 +36,7 @@ internal fun GroupNameEditScreen(
 ) {
     val uiState by screenModel.uiState.collectAsStateWithLifecycle()
 
-    LaunchedEffect(screenModel) {
-        screenModel.effects.collect(effectHandler::handle)
-    }
+    CollectEvents(screenModel.effects, effectHandler::handle)
 
     GroupNameEditContent(
         uiState = uiState,

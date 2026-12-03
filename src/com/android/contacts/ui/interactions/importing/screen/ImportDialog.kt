@@ -46,6 +46,7 @@ import com.android.contacts.R
 import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.ui.common.components.delayedIndicator
 import com.android.contacts.ui.common.util.messageFormatResource
+import com.android.contacts.ui.core.CollectEvents
 import com.android.contacts.ui.core.ContactsPreviewTheme
 import com.android.contacts.ui.core.itemClipShape
 import com.android.contacts.ui.interactions.importing.screen.model.IMPORT_EMPTY_MESSAGE_TEST_TAG
@@ -67,9 +68,7 @@ internal fun ImportDialog(
 ) {
     val uiState by screenModel.uiState.collectAsStateWithLifecycle()
 
-    LaunchedEffect(screenModel) {
-        screenModel.effects.collect(effectHandler::handle)
-    }
+    CollectEvents(screenModel.effects, effectHandler::handle)
 
     LaunchedEffect(screenModel, accountChosen) {
         accountChosen?.let { screenModel.onAction(Action.AccountChosen(it)) }

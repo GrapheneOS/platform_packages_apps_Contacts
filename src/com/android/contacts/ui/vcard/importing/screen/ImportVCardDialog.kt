@@ -18,6 +18,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.android.contacts.R
+import com.android.contacts.ui.core.CollectEvents
 import com.android.contacts.ui.core.ContactsPreviewTheme
 import com.android.contacts.ui.vcard.importing.screen.model.IMPORT_VCARD_CANCEL_TEST_TAG
 import com.android.contacts.ui.vcard.importing.screen.model.IMPORT_VCARD_DIALOG_TEST_TAG
@@ -31,10 +32,7 @@ internal fun ImportVCardDialog(
 ) {
     val uiState by screenModel.uiState.collectAsStateWithLifecycle()
 
-    ImportVCardEffects(
-        screenModel = screenModel,
-        effectHandler = effectHandler,
-    )
+    CollectEvents(screenModel.effects, effectHandler::handle)
 
     ImportVCardContent(
         uiState = uiState,

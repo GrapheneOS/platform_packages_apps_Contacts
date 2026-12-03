@@ -22,7 +22,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,6 +35,7 @@ import com.android.contacts.R
 import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.ui.common.components.AccountIcon
 import com.android.contacts.ui.common.components.delayedIndicator
+import com.android.contacts.ui.core.CollectEvents
 import com.android.contacts.ui.core.ContactsPreviewTheme
 import com.android.contacts.ui.core.itemClipShape
 import com.android.contacts.ui.interactions.account.select.screen.model.SelectAccountAction as Action
@@ -53,9 +53,7 @@ internal fun SelectAccountDialog(
 ) {
     val uiState by screenModel.uiState.collectAsStateWithLifecycle()
 
-    LaunchedEffect(screenModel) {
-        screenModel.effects.collect(effectHandler::handle)
-    }
+    CollectEvents(screenModel.effects, effectHandler::handle)
 
     SelectAccountDialogContent(
         uiState = uiState,

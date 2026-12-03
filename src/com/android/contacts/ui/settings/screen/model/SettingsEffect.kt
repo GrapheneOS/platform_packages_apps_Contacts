@@ -2,27 +2,24 @@ package com.android.contacts.ui.settings.screen.model
 
 internal sealed interface SettingsEffect {
 
-    sealed interface Host : SettingsEffect
-    sealed interface Message : SettingsEffect
-
-    data object CreateProfile : Host
-    data object OpenAddAccount : Host
-    data object OpenDefaultAccountPicker : Host
-    data object ShowImportDialog : Host
-    data object ShowExportDialog : Host
-    data object OpenBlockedNumbers : Host
-    data object OpenAppPermissions : Host
-    data object ShowSimImportFailure : Message
+    data object CreateProfile : SettingsEffect
+    data object OpenAddAccount : SettingsEffect
+    data object OpenDefaultAccountPicker : SettingsEffect
+    data object ShowImportDialog : SettingsEffect
+    data object ShowExportDialog : SettingsEffect
+    data object OpenBlockedNumbers : SettingsEffect
+    data object OpenAppPermissions : SettingsEffect
+    data object ShowSimImportFailure : SettingsEffect
 
     data class OpenProfile(
         val contactId: Long,
-    ) : Host
+    ) : SettingsEffect
 
     data class CopyBuildVersion(
         val buildVersion: String,
-    ) : Host
+    ) : SettingsEffect
 
     data class ShowSimImportSuccess(
         val importedCount: Int,
-    ) : Message
+    ) : SettingsEffect
 }

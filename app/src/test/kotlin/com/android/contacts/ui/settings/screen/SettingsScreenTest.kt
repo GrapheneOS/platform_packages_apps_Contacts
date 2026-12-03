@@ -1,9 +1,8 @@
 package com.android.contacts.ui.settings.screen
 
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.android.contacts.ui.settings.screen.model.SettingsEffect as Effect
 import com.android.contacts.ui.settings.screen.model.SettingsUiState
@@ -32,51 +31,9 @@ internal class SettingsScreenTest {
     }
 
     @Test
-    fun whenSimImportSucceeds_showsHowManyContactsWereImported() = runComposeUiTest {
+    fun effects_arePassedToTheEffectHandler() = runComposeUiTest {
         setScreenContent()
 
-        effects.tryEmit(Effect.ShowSimImportSuccess(importedCount = 3))
-        waitForIdle()
-
-        onNodeWithText("3 SIM contacts imported").assertIsDisplayed()
-    }
-
-    @Test
-    fun whenASingleContactIsImported_showsTheSingularMessage() = runComposeUiTest {
-        setScreenContent()
-
-        effects.tryEmit(Effect.ShowSimImportSuccess(importedCount = 1))
-        waitForIdle()
-
-        onNodeWithText("1 SIM contact imported").assertIsDisplayed()
-    }
-
-    @Test
-    fun whenSimImportFails_showsTheFailureMessage() = runComposeUiTest {
-        setScreenContent()
-
-        effects.tryEmit(Effect.ShowSimImportFailure)
-        waitForIdle()
-
-        onNodeWithText("Failed to import SIM contacts").assertIsDisplayed()
-    }
-
-    @Test
-    fun otherEffects_arePassedToTheEffectHandler() = runComposeUiTest {
-        setScreenContent()
-
-        effects.tryEmit(Effect.OpenAddAccount)
-        waitForIdle()
-
-        verify(exactly = 1) { effectHandler.handle(Effect.OpenAddAccount) }
-    }
-
-    @Test
-    fun whileASnackbarIsShown_laterEffectsAreStillHandled() = runComposeUiTest {
-        setScreenContent()
-
-        effects.tryEmit(Effect.ShowSimImportFailure)
-        waitForIdle()
         effects.tryEmit(Effect.OpenAddAccount)
         waitForIdle()
 
@@ -94,6 +51,7 @@ internal class SettingsScreenTest {
         setContent {
             SettingsScreen(
                 effectHandler = effectHandler,
+                snackbarHostState = SnackbarHostState(),
                 onNavigateBack = {},
                 screenModel = screenModel,
             )
