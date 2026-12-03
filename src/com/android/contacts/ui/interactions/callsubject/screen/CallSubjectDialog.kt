@@ -30,7 +30,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,6 +49,7 @@ import com.android.contacts.ui.common.components.ContactAvatar
 import com.android.contacts.ui.common.components.ContactAvatarImage
 import com.android.contacts.ui.common.components.contactAvatarColorSeed
 import com.android.contacts.ui.common.components.contactAvatarLabel
+import com.android.contacts.ui.core.CollectEvents
 import com.android.contacts.ui.core.ContactsPreviewTheme
 import com.android.contacts.ui.interactions.callsubject.screen.model.CALL_SUBJECT_CALL_BUTTON
 import com.android.contacts.ui.interactions.callsubject.screen.model.CALL_SUBJECT_HISTORY_BUTTON
@@ -73,9 +73,7 @@ internal fun CallSubjectDialog(
 ) {
     val uiState by screenModel.uiState.collectAsStateWithLifecycle()
 
-    LaunchedEffect(screenModel) {
-        screenModel.effects.collect(effectHandler::handle)
-    }
+    CollectEvents(screenModel.effects, effectHandler::handle)
 
     CallSubjectContent(
         state = uiState,

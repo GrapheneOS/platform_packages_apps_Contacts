@@ -6,6 +6,8 @@ import android.telecom.TelecomManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.material3.SnackbarHostState
+import androidx.lifecycle.lifecycleScope
 import com.android.contacts.ui.core.AppTheme
 import com.android.contacts.ui.settings.screen.SettingsEffectHandlerImpl
 import com.android.contacts.ui.settings.screen.SettingsScreen
@@ -26,17 +28,21 @@ class SettingsActivity : ComponentActivity() {
 
         enableEdgeToEdge()
 
+        val snackbarHostState = SnackbarHostState()
         val effectHandler = SettingsEffectHandlerImpl(
             activity = this,
             newLocalProfileExtra = intent.getStringExtra(EXTRA_NEW_LOCAL_PROFILE),
             telecomManager = telecomManager,
             clipboardManager = clipboardManager,
+            snackbarHostState = snackbarHostState,
+            coroutineScope = lifecycleScope,
         )
 
         setContent {
             AppTheme {
                 SettingsScreen(
                     effectHandler = effectHandler,
+                    snackbarHostState = snackbarHostState,
                     onNavigateBack = ::finish,
                 )
             }

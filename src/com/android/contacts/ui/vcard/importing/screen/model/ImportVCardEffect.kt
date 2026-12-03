@@ -5,20 +5,17 @@ import kotlinx.collections.immutable.ImmutableSet
 
 internal sealed interface ImportVCardEffect {
 
-    sealed interface ActionRequired : ImportVCardEffect
-    sealed interface OneOff : ImportVCardEffect
-
     data class RequestPermissions(
         val permissions: ImmutableSet<String>,
-    ) : ActionRequired
+    ) : ImportVCardEffect
 
-    data object SelectFiles : ActionRequired
+    data object SelectFiles : ImportVCardEffect
 
-    data object SelectAccount : ActionRequired
+    data object SelectAccount : ImportVCardEffect
 
     data class ShowImportError(
         val error: ImportVCardError,
-    ) : OneOff
+    ) : ImportVCardEffect
 
-    data object Close : OneOff
+    data object Close : ImportVCardEffect
 }

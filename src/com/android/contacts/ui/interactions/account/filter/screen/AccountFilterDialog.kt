@@ -28,7 +28,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.rememberStandardBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,6 +44,7 @@ import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.domain.accounts.model.ContactsAccountFilter
 import com.android.contacts.ui.common.components.AccountIcon
 import com.android.contacts.ui.common.model.SelectableItem
+import com.android.contacts.ui.core.CollectEvents
 import com.android.contacts.ui.core.ContactsPreviewTheme
 import com.android.contacts.ui.interactions.account.filter.screen.model.ACCOUNT_FILTER_ITEM_ACCOUNT_TEST_TAG_PREFIX
 import com.android.contacts.ui.interactions.account.filter.screen.model.ACCOUNT_FILTER_ITEM_ALL_TEST_TAG
@@ -64,9 +64,7 @@ internal fun AccountFilterDialog(
 ) {
     val uiState by screenModel.uiState.collectAsStateWithLifecycle()
 
-    LaunchedEffect(screenModel) {
-        screenModel.effects.collect(effectHandler::handle)
-    }
+    CollectEvents(screenModel.effects, effectHandler::handle)
 
     AccountFilterDialogContent(
         uiState = uiState,

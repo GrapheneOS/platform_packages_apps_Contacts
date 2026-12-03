@@ -17,7 +17,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -39,6 +38,7 @@ import com.android.contacts.domain.contacts.model.ContactItemKey
 import com.android.contacts.ui.common.components.delayedIndicator
 import com.android.contacts.ui.common.model.ContactListSection
 import com.android.contacts.ui.common.model.ContactUiModel
+import com.android.contacts.ui.core.CollectEvents
 import com.android.contacts.ui.core.ContactsPreviewTheme
 import com.android.contacts.ui.core.scrollingScreenPadding
 import com.android.contacts.ui.selection.screen.model.CONTACT_SELECTION_DESCRIPTION_TEST_TAG
@@ -60,9 +60,7 @@ internal fun ContactSelectionScreen(
 ) {
     val state by screenModel.uiState.collectAsStateWithLifecycle()
 
-    LaunchedEffect(screenModel) {
-        screenModel.effects.collect(effectHandler::handle)
-    }
+    CollectEvents(screenModel.effects, effectHandler::handle)
 
     ContactSelectionContent(
         state = state,

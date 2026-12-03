@@ -10,6 +10,9 @@ import android.provider.ContactsContract.Contacts
 import android.provider.ContactsContract.Settings as ContactsContractSettings
 import android.provider.Settings
 import android.telecom.TelecomManager
+import androidx.compose.material3.SnackbarHostState
+import com.android.contacts.R
+import com.android.contacts.tests.targetContext
 import com.android.contacts.ui.interactions.importing.ImportActivity
 import com.android.contacts.ui.settings.screen.model.SettingsEffect as Effect
 import com.android.contacts.ui.vcard.export.ExportVCardActivity
@@ -20,6 +23,9 @@ import io.mockk.mockkStatic
 import io.mockk.slot
 import io.mockk.unmockkAll
 import io.mockk.verify
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -28,6 +34,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
 internal class SettingsEffectHandlerImplTest {
 
@@ -35,18 +42,24 @@ internal class SettingsEffectHandlerImplTest {
     private val telecomManager = mockk<TelecomManager>()
     private val clipboardManager = mockk<ClipboardManager>(relaxed = true)
     private val fragmentManager = mockk<FragmentManager>(relaxed = true)
+    private val snackbarHostState = SnackbarHostState()
 
     private val effectHandler = SettingsEffectHandlerImpl(
         activity = activity,
         newLocalProfileExtra = NEW_LOCAL_PROFILE_EXTRA,
         telecomManager = telecomManager,
         clipboardManager = clipboardManager,
+        snackbarHostState = snackbarHostState,
+        coroutineScope = TestScope(UnconfinedTestDispatcher()),
     )
 
     @Before
     fun setUp() {
         mockkStatic(ImplicitIntentsUtil::class)
         every { activity.fragmentManager } returns fragmentManager
+        every { activity.getString(any()) } answers {
+            targetContext.getString(firstArg())
+        }
     }
 
     @After
@@ -155,6 +168,34 @@ internal class SettingsEffectHandlerImplTest {
         val intent = startedIntent()
         assertEquals(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, intent.action)
         assertEquals("package:com.android.contacts", intent.data.toString())
+    }
+
+    @Test
+    fun showSimImportSuccess_showsHowManyContactsWereImported() {
+        effectHandler.handle(Effect.ShowSimImportSuccess(importedCount = 3))
+
+        assertEquals("3 SIM contacts imported", currentSnackbarMessage())
+    }
+
+    @Test
+    fun showSimImportSuccess_whenASingleContactIsImported_showsTheSingularMessage() {
+        effectHandler.handle(Effect.ShowSimImportSuccess(importedCount = 1))
+
+        assertEquals("1 SIM contact imported", currentSnackbarMessage())
+    }
+
+    @Test
+    fun showSimImportFailure_showsTheFailureMessage() {
+        effectHandler.handle(Effect.ShowSimImportFailure)
+
+        assertEquals(
+            targetContext.getString(R.string.sim_import_failed_toast),
+            currentSnackbarMessage(),
+        )
+    }
+
+    private fun currentSnackbarMessage(): String? {
+        return snackbarHostState.currentSnackbarData?.visuals?.message
     }
 
     private fun startedIntent(): Intent {

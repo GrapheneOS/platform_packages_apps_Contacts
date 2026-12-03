@@ -6,18 +6,25 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.ContentUris
 import android.content.Intent
+import android.icu.text.MessageFormat
 import android.net.Uri
 import android.provider.ContactsContract.Contacts
 import android.provider.ContactsContract.Settings as ContactsContractSettings
 import android.provider.Settings
 import android.telecom.TelecomManager
 import android.util.Log
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
+import com.android.contacts.R
 import com.android.contacts.ui.UIIntents
 import com.android.contacts.ui.settings.screen.model.SettingsEffect as Effect
 import com.android.contacts.util.ImplicitIntentsUtil
+import java.util.Locale
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 
 internal interface SettingsEffectHandler {
-    fun handle(effect: Effect.Host)
+    fun handle(effect: Effect)
 }
 
 internal class SettingsEffectHandlerImpl(
@@ -25,9 +32,11 @@ internal class SettingsEffectHandlerImpl(
     private val newLocalProfileExtra: String?,
     private val telecomManager: TelecomManager,
     private val clipboardManager: ClipboardManager,
+    private val snackbarHostState: SnackbarHostState,
+    private val coroutineScope: CoroutineScope,
 ) : SettingsEffectHandler {
 
-    override fun handle(effect: Effect.Host) {
+    override fun handle(effect: Effect) {
         when (effect) {
             is Effect.OpenProfile -> openProfile(effect.contactId)
             is Effect.CopyBuildVersion -> copyBuildVersion(effect.buildVersion)
@@ -38,6 +47,10 @@ internal class SettingsEffectHandlerImpl(
             is Effect.ShowExportDialog -> showExportDialog()
             is Effect.OpenBlockedNumbers -> openBlockedNumbers()
             is Effect.OpenAppPermissions -> openAppPermissions()
+            is Effect.ShowSimImportSuccess -> showSimImportSuccess(effect.importedCount)
+            is Effect.ShowSimImportFailure -> showMessage(
+                activity.getString(R.string.sim_import_failed_toast),
+            )
         }
     }
 
@@ -88,6 +101,24 @@ internal class SettingsEffectHandlerImpl(
             .setData(Uri.fromParts("package", activity.packageName, null))
 
         startActivity(intent)
+    }
+
+    private fun showSimImportSuccess(importedCount: Int) {
+        val format = MessageFormat(
+            activity.getString(R.string.sim_import_success_toast_fmt),
+            Locale.getDefault(),
+        )
+
+        showMessage(format.format(mapOf("count" to importedCount)))
+    }
+
+    private fun showMessage(message: String) {
+        coroutineScope.launch {
+            snackbarHostState.showSnackbar(
+                message = message,
+                duration = SnackbarDuration.Long,
+            )
+        }
     }
 
     private fun startActivity(intent: Intent) {
