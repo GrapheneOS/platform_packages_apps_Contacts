@@ -101,28 +101,6 @@
     </issue>
 
     <issue
-        id="ResourceCycle"
-        message="Invalid parent reference: expected a @style"
-        errorLine1="    &lt;style name=&quot;NonPhoneActivityTheme&quot; parent=&quot;@android:Theme.Translucent.NoTitleBar&quot;>"
-        errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="${:app*debug*MAIN*sourceProvider*0*resDir*1}/values/styles.xml"
-            line="187"
-            column="41"/>
-    </issue>
-
-    <issue
-        id="ResourceCycle"
-        message="Invalid parent reference: expected a @style"
-        errorLine1="    &lt;style name=&quot;NonPhoneDialogTheme&quot; parent=&quot;@android:Theme.Material.Light.Dialog&quot;>"
-        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="${:app*debug*MAIN*sourceProvider*0*resDir*1}/values/styles.xml"
-            line="190"
-            column="39"/>
-    </issue>
-
-    <issue
         id="GestureBackNavigation"
         message="`onBackPressed` is no longer called for back gestures; migrate to AndroidX&apos;s backward compatible `OnBackPressedDispatcher`"
         errorLine1="    public void onBackPressed() {"
