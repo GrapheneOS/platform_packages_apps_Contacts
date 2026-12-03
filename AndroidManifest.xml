@@ -519,13 +519,13 @@
 
         <!-- Intercept Dialer Intents for devices without a phone.
              This activity should have the same intent filters as the DialtactsActivity,
-             so that its capturing the same events. Omit android.intent.category.LAUNCHER, because
+             so that it's capturing the same events. Omit android.intent.category.LAUNCHER, because
              we don't want this to show up in the Launcher. The priorities of the intent-filters
-             are set lower, so that the user does not see a disambig dialog -->
+             are set lower, so that the user does not see a disambiguation dialog -->
         <activity
-            android:name="com.android.contacts.NonPhoneActivity"
+            android:name=".ui.interactions.nonphone.NonPhoneActivity"
             android:exported="true"
-            android:theme="@style/NonPhoneActivityTheme">
+            android:theme="@style/Theme.Compose.Dialog">
             <intent-filter android:priority="-1">
                 <action android:name="android.intent.action.MAIN"/>
 
@@ -549,6 +549,11 @@
                 <data android:mimeType="vnd.android.cursor.dir/calls"/>
             </intent-filter>
         </activity>
+
+        <activity-alias
+            android:name=".NonPhoneActivity"
+            android:exported="true"
+            android:targetActivity=".ui.interactions.nonphone.NonPhoneActivity" />
 
         <activity
             android:name="com.android.contacts.ui.interactions.callsubject.CallSubjectActivity"
