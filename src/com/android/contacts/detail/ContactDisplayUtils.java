@@ -40,7 +40,6 @@ import com.android.contacts.model.RawContact;
 import com.android.contacts.model.dataitem.DataItem;
 import com.android.contacts.model.dataitem.OrganizationDataItem;
 import com.android.contacts.preference.ContactsPreferences;
-import com.android.contacts.util.MoreMath;
 import com.google.common.collect.Iterables;
 import com.google.common.collect.Lists;
 
@@ -340,17 +339,6 @@ public class ContactDisplayUtils {
                 }
                 return null;
             }
-        }
-    }
-
-    /**
-     * Sets an alpha value on the view.
-     */
-    public static void setAlphaOnViewBackground(View view, float alpha) {
-        if (view != null) {
-            // Convert alpha layer to a black background HEX color with an alpha value for better
-            // performance (i.e. use setBackgroundColor() instead of setAlpha())
-            view.setBackgroundColor((int) (MoreMath.clamp(alpha, 0.0f, 1.0f) * 255) << 24);
         }
     }
 

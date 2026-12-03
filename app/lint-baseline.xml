@@ -90,17 +90,6 @@
     </issue>
 
     <issue
-        id="MissingSuperCall"
-        message="Overriding method should call `super.requestLayout`"
-        errorLine1="    public void requestLayout() {"
-        errorLine2="                ~~~~~~~~~~~~~">
-        <location
-            file="${:app*debug*MAIN*sourceProvider*0*javaDir*1}/com/android/contacts/widget/LayoutSuppressingImageView.java"
-            line="36"
-            column="17"/>
-    </issue>
-
-    <issue
         id="MissingClass"
         message="Class referenced in the manifest, `com.android.contacts.test.FragmentTestActivity`, was not found in the project or the libraries"
         errorLine1="        &lt;activity android:name=&quot;.test.FragmentTestActivity&quot;"
@@ -692,17 +681,6 @@
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*1}/com/android/contacts/list/ContactListPinnedHeaderView.java"
             line="33"
             column="50"/>
-    </issue>
-
-    <issue
-        id="AppCompatCustomView"
-        message="This custom view should extend `androidx.appcompat.widget.AppCompatImageView` instead"
-        errorLine1="public class LayoutSuppressingImageView extends ImageView {"
-        errorLine2="                                                ~~~~~~~~~">
-        <location
-            file="${:app*debug*MAIN*sourceProvider*0*javaDir*1}/com/android/contacts/widget/LayoutSuppressingImageView.java"
-            line="29"
-            column="49"/>
     </issue>
 
     <issue
