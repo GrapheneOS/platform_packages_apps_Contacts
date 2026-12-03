@@ -1,10 +1,10 @@
 package com.android.contacts.domain.photo.usecase
 
 import androidx.core.net.toUri
+import com.android.contacts.data.accounts.model.AccountModel
+import com.android.contacts.data.accounts.repository.AccountsRepository
 import com.android.contacts.domain.accounts.model.AccountFilter
-import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.domain.accounts.usecase.GetDefaultAccount
-import com.android.contacts.domain.accounts.usecase.LoadAccounts
 import com.android.contacts.domain.accounts.usecase.ShouldPromptForDefaultAccount
 import com.android.contacts.domain.contacts.model.RawContactWithAccount
 import com.android.contacts.domain.contacts.model.RawContactsResult
@@ -27,13 +27,13 @@ import org.robolectric.RobolectricTestRunner
 internal class ResolveAttachPhotoTargetTest {
 
     private val loadRawContacts = mockk<LoadRawContacts>()
-    private val loadAccounts = mockk<LoadAccounts>()
+    private val accountsRepository = mockk<AccountsRepository>()
     private val shouldPromptForDefaultAccount = mockk<ShouldPromptForDefaultAccount>()
     private val getDefaultAccount = mockk<GetDefaultAccount>()
 
     private val subject: ResolveAttachPhotoTarget = ResolveAttachPhotoTargetImpl(
         loadRawContacts = loadRawContacts,
-        loadAccounts = loadAccounts,
+        accountsRepository = accountsRepository,
         shouldPromptForDefaultAccount = shouldPromptForDefaultAccount,
         getDefaultAccount = getDefaultAccount,
     )
@@ -57,7 +57,7 @@ internal class ResolveAttachPhotoTargetTest {
             subject(CONTACT_URI),
         )
         verify { loadRawContacts(CONTACT_URI, onlyWritable = true) }
-        verify(exactly = 0) { loadAccounts(any()) }
+        verify(exactly = 0) { accountsRepository.observeAccounts(any()) }
     }
 
     @Test
@@ -67,7 +67,7 @@ internal class ResolveAttachPhotoTargetTest {
         every { shouldPromptForDefaultAccount(listOf(ACCOUNT, OTHER_ACCOUNT)) } returns true
 
         assertEquals(AttachPhotoTarget.NeedsAccountSelection, subject(CONTACT_URI))
-        verify { loadAccounts(AccountFilter.CONTACTS_INSERTABLE) }
+        verify { accountsRepository.observeAccounts(AccountFilter.CONTACTS_INSERTABLE) }
     }
 
     @Test
@@ -115,9 +115,10 @@ internal class ResolveAttachPhotoTargetTest {
     }
 
     private fun givenInsertableAccounts(vararg accounts: AccountModel) {
-        every { loadAccounts(AccountFilter.CONTACTS_INSERTABLE) } returns flowOf(
-            accounts.map { AccountDisplayModelFactory.build(account = it) },
-        )
+        every { accountsRepository.observeAccounts(AccountFilter.CONTACTS_INSERTABLE) } returns
+            flowOf(
+                accounts.map { AccountDisplayModelFactory.build(account = it) },
+            )
     }
 
     private companion object {

@@ -4,11 +4,11 @@ import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.android.contacts.data.accounts.model.AccountModel
+import com.android.contacts.data.accounts.repository.AccountsRepository
 import com.android.contacts.domain.accounts.model.AccountDisplayModel
 import com.android.contacts.domain.accounts.model.AccountFilter
-import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.domain.accounts.usecase.GetDefaultAccount
-import com.android.contacts.domain.accounts.usecase.LoadAccounts
 import com.android.contacts.domain.sim.usecase.LoadSimCards
 import com.android.contacts.domain.sim.usecase.LoadSimContacts
 import com.android.contacts.domain.sim.usecase.StartSimImport
@@ -55,7 +55,7 @@ internal class SimImportViewModel @Inject constructor(
     loadSimCards: LoadSimCards,
     private val getDefaultAccount: GetDefaultAccount,
     loadSimContacts: LoadSimContacts,
-    loadAccounts: LoadAccounts,
+    accountsRepository: AccountsRepository,
     private val accountUiModelMapper: AccountUiModelMapper,
     private val simContactUiModelMapper: SimContactUiModelMapper,
     private val startSimImport: StartSimImport,
@@ -116,7 +116,7 @@ internal class SimImportViewModel @Inject constructor(
             }
             .launchIn(viewModelScope)
 
-        loadAccounts(AccountFilter.CONTACTS_INSERTABLE)
+        accountsRepository.observeAccounts(AccountFilter.CONTACTS_INSERTABLE)
             .onEach { newAccounts ->
                 accounts.value = newAccounts
                 currentAccount.value = findCurrentAccount(newAccounts)

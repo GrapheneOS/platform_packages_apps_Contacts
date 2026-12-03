@@ -2,7 +2,7 @@ package com.android.contacts.ui.group.list.screen
 
 import android.app.Activity
 import android.net.Uri
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.group.GroupUtil
 import com.android.contacts.ui.group.detail.GroupActivity
 import com.android.contacts.ui.group.edit.GroupNameEditActivity

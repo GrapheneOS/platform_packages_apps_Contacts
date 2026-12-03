@@ -91,9 +91,6 @@
     <!-- Menu item that deletes the currently selected label [CHAR LIMIT=30] -->
     <string name="menu_deleteGroup">Delete label</string>
 
-    <!-- Menu item to search for contacts to add to the currently selected label. CHAR LIMIT=30] -->
-    <string name="menu_addToGroup">Add contact</string>
-
     <!-- Menu item to add selected contacts to the currently selected label. CHAR LIMIT=30] -->
     <string name="menu_addContactsToGroup">Add contacts</string>
 
@@ -180,12 +177,6 @@
         other {# contacts · {account}}
     }</string>
 
-    <!-- Activity title indicating contacts are from a Google account [CHAR LIMIT=30] -->
-    <string name="title_from_google">From Google</string>
-
-    <!-- Activity title indicating contacts are from a specific account [CHAR LIMIT=15] -->
-    <string name="title_from_other_accounts">From <xliff:g id="account">%s</xliff:g></string>
-
     <!-- Menu item to set ring tone for a given contact [CHAR LIMIT=15] -->
     <string name="menu_set_ring_tone">Set ringtone</string>
 
@@ -249,12 +240,6 @@
 
     <!-- The text displayed when there are no members that have this label while displaying the label detail page [CHAR LIMIT=70] -->
     <string name="emptyGroup">No contacts with this label</string>
-
-    <!-- The text displayed when there's no contacts in this account [CHAR LIMIT=70] -->
-    <string name="emptyAccount">No contacts in this account</string>
-
-    <!-- The text displayed when there's no contacts in the main contacts list [CHAR LIMIT=70] -->
-    <string name="emptyMainList">Your contacts list is empty</string>
 
     <!-- Toast displayed when a contact is saved [CHAR LIMIT=30] -->
     <string name="contactSavedNamedToast"><xliff:g id="display_name">%s</xliff:g> saved</string>
@@ -421,9 +406,6 @@
     <!-- The menu item to add the the currently viewed contact to your contacts [CHAR LIMIT=30] -->
     <string name="menu_add_contact">Add to contacts</string>
 
-    <!-- The menu item to add the the currently selected contacts to a label [CHAR LIMIT=10] -->
-    <string name="menu_add_contacts">Add</string>
-
     <!-- Dialog title when picking the application to share one or multiple contacts with. [CHAR LIMIT=40] -->
     <string name="title_share_via"> {count, plural,
         =1    {Share contact via}
@@ -487,10 +469,6 @@
     <!-- Content description for an overflow menu button. [CHAR LIMIT=NONE] -->
     <string name="more_options">More options</string>
 
-    <!-- Content description for the fake action menu up button as used
-         inside edit or select. [CHAR LIMIT=NONE] -->
-    <string name="action_menu_back_from_edit_select">close</string>
-
     <!-- The message in a confirmation dialog shown when the user selects a
         contact aggregation suggestion in Contact editor. [CHAR LIMIT=512]-->
     <string name="aggregation_suggestion_edit_dialog_message">Switch to editing
@@ -539,10 +517,6 @@
     <string name="date_year_toggle">Include year</string>
 
     <!-- Button shown on the main contacts screen when there are no contacts on the device.
-    Navigates to account setup [CHAR LIMIT=128] -->
-    <string name="contacts_unavailable_add_account">Add account</string>
-
-    <!-- Button shown on the main contacts screen when there are no contacts on the device.
     Initiates a contact import dialog [CHAR LIMIT=128] -->
     <string name="contacts_unavailable_import_contacts">Import</string>
 
@@ -585,9 +559,6 @@
       Pushing this button indicates that the user wishes to continue editing
       and return to the editor [CHAR LIMIT=30] -->
     <string name="cancel_confirmation_dialog_keep_editing_button">Cancel</string>
-
-    <!-- Label to instruct the user to type in a contact's name to add the contact as a member of the current group. [CHAR LIMIT=64] -->
-    <string name="enter_contact_name">Search contacts</string>
 
     <!-- Header label in the contact editor for a profile that is local to the device only (and not associated with any account) [CHAR LIMIT=25] -->
     <string name="local_profile_title">My local profile</string>
@@ -685,14 +656,23 @@
     type. For example: Delete Website, Delete SIP, etc [CHAR LIMIT=30]-->
     <string name="editor_delete_view_description_short">Delete <xliff:g id="data_kind">%s</xliff:g></string>
 
-    <!-- Open drawer content descriptions [CHAR LIMIT=40] -->
-    <string name="navigation_drawer_open">Open navigation drawer</string>
-
-    <!-- Close drawer content descriptions [CHAR LIMIT=40] -->
-    <string name="navigation_drawer_close">Close navigation drawer</string>
-
     <!-- Menu section title of "labels" [CHAR LIMIT=20] -->
     <string name="menu_title_groups">Labels</string>
+
+    <!-- Content description of the button that shows or hides the contact list filters [CHAR LIMIT=NONE] -->
+    <string name="home_filters">Filters</string>
+
+    <!-- Content description of the filters button when some filters are active [CHAR LIMIT=NONE] -->
+    <plurals name="home_filters_active">
+        <item quantity="one">Filters, <xliff:g id="count">%d</xliff:g> active</item>
+        <item quantity="other">Filters, <xliff:g id="count">%d</xliff:g> active</item>
+    </plurals>
+
+    <!-- Filter chip that shows only contacts with phone numbers [CHAR LIMIT=30] -->
+    <string name="home_filter_phone_contacts">Phone contacts</string>
+
+    <!-- Filter chip that shows only contacts with email addresses [CHAR LIMIT=30] -->
+    <string name="home_filter_email_contacts">Email contacts</string>
 
     <!-- The label for the action shown in a snackbar after an operation that modifies some data is performed.
          The user can click on the action to rollback the modification-->
@@ -1022,9 +1002,6 @@
     <!-- A11y announcement text for when a collapse fields button is actioned. [CHAR LIMIT=NONE] -->
     <string name="announce_collapsed_fields">Collapsed</string>
 
-    <!-- Displayed at the top of the contacts showing single contact. [CHAR LIMIT=50] -->
-    <string name="listCustomView">Customized view</string>
-
     <!-- Message asking user to select an account to save contacts imported from vcard or SIM card [CHAR LIMIT=64] -->
     <string name="dialog_new_contact_account">Save imported contacts to:</string>
 
@@ -1300,16 +1277,8 @@
          Do not translate. -->
     <string name="letter_tile_letter_font_family">sans-serif-medium</string>
 
-    <!-- Content description for the fake action menu up button as used
-     inside search. [CHAR LIMIT=NONE] -->
-    <string name="action_menu_back_from_search">stop searching</string>
-
     <!--  String describing the icon used to clear the search field -->
     <string name="description_clear_search">Clear search</string>
-
-    <!-- The font-family to use for the text inside the searchbox.
-         Do not translate. -->
-    <string name="search_font_family">sans-serif</string>
 
     <!-- Title for Select Account Dialog [CHAR LIMIT=30] -->
     <string name="select_account_dialog_title">Account</string>
@@ -1426,7 +1395,7 @@
     <string name="turn_auto_sync_on_dialog_title">Turn on auto-sync?</string>
 
     <!-- Text of dialog to turn auto-sync on [CHAR LIMIT=500] -->
-    <string name="turn_auto_sync_on_dialog_body">Changes you make to all apps and accounts, not just Google Contacts, will be kept up to date between the web and your devices.</string>
+    <string name="turn_auto_sync_on_dialog_body">Changes you make to all apps and accounts, not just Contacts, will be kept up to date between the web and your devices.</string>
 
     <!-- Confirm button text for dialog to turn auto-sync on [CHAR LIMIT=30] -->
     <string name="turn_auto_sync_on_dialog_confirm_btn">Turn on</string>

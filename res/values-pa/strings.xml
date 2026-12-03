@@ -36,7 +36,6 @@
     <string name="menu_splitAggregate" msgid="2062290275288905833">"ਅਣਲਿੰਕ ਕਰੋ"</string>
     <string name="menu_renameGroup" msgid="2685886609399776475">"ਲੇਬਲ ਦਾ ਨਾਮ ਬਦਲੋ"</string>
     <string name="menu_deleteGroup" msgid="1180215594530228294">"ਲੇਬਲ ਮਿਟਾਓ"</string>
-    <string name="menu_addToGroup" msgid="5034813446697655310">"ਸੰਪਰਕ ਸ਼ਾਮਲ ਕਰੋ"</string>
     <string name="menu_addContactsToGroup" msgid="4549318978482280577">"ਸੰਪਰਕ ਸ਼ਾਮਲ ਕਰੋ"</string>
     <string name="menu_removeFromGroup" msgid="8753799091967887958">"ਲੇਬਲ ਤੋਂ ਹਟਾਓ"</string>
     <string name="menu_new_group_action_bar" msgid="1670312283925872483">"ਲੇਬਲ ਬਣਾਓ"</string>
@@ -62,8 +61,6 @@
     <string name="contacts_deleted_toast" msgid="3185825083067357305">"{count,plural, =1{ਸੰਪਰਕ ਮਿਟਾਇਆ ਗਿਆ}one{ਸੰਪਰਕ ਮਿਟਾਇਆ ਗਿਆ}other{ਸੰਪਰਕ ਮਿਟਾਏ ਗਏ}}"</string>
     <string name="contacts_count" msgid="92227640680327707">"{count,plural, =1{# ਸੰਪਰਕ}one{# ਸੰਪਰਕ}other{# ਸੰਪਰਕ}}"</string>
     <string name="contacts_count_with_account" msgid="3921405666045433256">"{count,plural, =1{# ਸੰਪਰਕ · {account}}one{# ਸੰਪਰਕ · {account}}other{# ਸੰਪਰਕ · {account}}}"</string>
-    <string name="title_from_google" msgid="2554633992366572820">"Google ਤੋਂ"</string>
-    <string name="title_from_other_accounts" msgid="7813596336566711843">"<xliff:g id="ACCOUNT">%s</xliff:g> ਤੋਂ"</string>
     <string name="menu_set_ring_tone" msgid="8876328286439724181">"ਰਿੰਗਟੋਨ ਸੈੱਟ ਕਰੋ"</string>
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"ਇਹ ਸੰਪਰਕ ਸਿਰਫ਼-ਪੜ੍ਹਨਯੋਗ ਹੈ। ਇਸ ਨੂੰ ਮਿਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਦਾ, ਪਰ ਤੁਸੀਂ ਇਸ ਨੂੰ ਲੁਕਾ ਸਕਦੇ ਹੋ।"</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"ਸੰਪਰਕ ਲੁਕਾਓ"</string>
@@ -82,8 +79,6 @@
     <string name="removePhoto" msgid="1190099414600730001">"ਫ਼ੋਟੋ ਹਟਾਓ"</string>
     <string name="noContacts" msgid="3030512741779213810">"ਤੁਹਾਡੇ ਸੰਪਰਕਾਂ ਦੀ ਸੂਚੀ ਖਾਲੀ ਹੈ"</string>
     <string name="emptyGroup" msgid="8598261660865081152">"ਇਸ ਲੇਬਲ ਨਾਲ ਕੋਈ ਸੰਪਰਕ ਨਹੀਂ"</string>
-    <string name="emptyAccount" msgid="7450843210977018582">"ਇਸ ਖਾਤੇ ਵਿੱਚ ਕੋਈ ਸੰਪਰਕ ਨਹੀਂ ਹਨ"</string>
-    <string name="emptyMainList" msgid="3266182207039677163">"ਤੁਹਾਡੇ ਸੰਪਰਕਾਂ ਦੀ ਸੂਚੀ ਖਾਲੀ ਹੈ"</string>
     <string name="contactSavedNamedToast" msgid="3067050290584834386">"<xliff:g id="DISPLAY_NAME">%s</xliff:g> ਨੂੰ ਰੱਖਿਅਤ ਕੀਤਾ ਗਿਆ"</string>
     <string name="contactSavedToast" msgid="4370392215196995301">"ਸੰਪਰਕ ਸਹੇਜਿਆ"</string>
     <string name="contactUnlinkedToast" msgid="6791720274141804377">"ਸੰਪਰਕ ਅਣਲਿੰਕ ਕੀਤੇ"</string>
@@ -113,7 +108,6 @@
     <string name="missing_app" msgid="5674389915738964148">"ਇਸ ਕਿਰਿਆ ਨੂੰ ਸੰਭਾਲਣ ਲਈ ਕੋਈ ਐਪ ਨਹੀਂ ਮਿਲਿਆ।"</string>
     <string name="menu_share" msgid="6343022811796001773">"ਸਾਂਝਾ ਕਰੋ"</string>
     <string name="menu_add_contact" msgid="5822356185421997656">"ਸੰਪਰਕਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ"</string>
-    <string name="menu_add_contacts" msgid="7114262784903366463">"ਸ਼ਾਮਲ ਕਰੋ"</string>
     <string name="title_share_via" msgid="3300082736229182956">"{count,plural, =1{ਇਸ ਰਾਹੀਂ ਸੰਪਰਕ ਸਾਂਝਾ ਕਰੋ}one{ਇਸ ਰਾਹੀਂ ਸੰਪਰਕ ਸਾਂਝਾ ਕਰੋ}other{ਇਸ ਰਾਹੀਂ ਸੰਪਰਕ ਸਾਂਝੇ ਕਰੋ}}"</string>
     <string name="group_name_dialog_insert_title" msgid="5495572488613178283">"ਲੇਬਲ ਬਣਾਓ"</string>
     <string name="group_name_dialog_update_title" msgid="3955919589366745101">"ਲੇਬਲ ਦਾ ਨਾਮ ਬਦਲੋ"</string>
@@ -131,7 +125,6 @@
     <string name="editor_uneditable_section_title" msgid="4022820593578859556">"ਇਸ ਜਾਣਕਾਰੀ ਨੂੰ ਅੱਪਡੇਟ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ"</string>
     <string name="cancel_button_content_description" msgid="7407595608883650004">"ਰੱਦ ਕਰੋ"</string>
     <string name="back_arrow_content_description" msgid="6727142616775523605">"ਪਿੱਛੇ"</string>
-    <string name="action_menu_back_from_edit_select" msgid="7911226757462657242">"ਬੰਦ ਕਰੋ"</string>
     <string name="aggregation_suggestion_edit_dialog_message" msgid="4339333746086996062">"ਕੀ ਚੁਣੇ ਗਏ ਸੰਪਰਕ ਨੂੰ ਸੰਪਾਦਿਤ ਕਰਨ ਲਈ ਸਵਿਚ ਕਰਨਾ ਹੈ? ਹੁਣ ਤੱਕ ਤੁਸੀਂ ਜੋ ਜਾਣਕਾਰੀ ਦਰਜ ਕੀਤੀ, ੁਹ ਕਾਪੀ ਕੀਤੀ ਜਾਏਗੀ।"</string>
     <string name="contact_directory_description" msgid="1773630547110881835">"ਡਾਇਰੈਕਟਰੀ <xliff:g id="TYPE">%1$s</xliff:g>"</string>
     <string name="activity_title_settings" msgid="4004290638426915162">"ਸੈਟਿੰਗਾਂ"</string>
@@ -143,7 +136,6 @@
     <string name="non_phone_add_to_contacts" msgid="5472784294274676663">"ਸੰਪਰਕਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ"</string>
     <string name="non_phone_close" msgid="2792373584950696532">"ਬੰਦ ਕਰੋ"</string>
     <string name="date_year_toggle" msgid="8930759990426623823">"ਸਾਲ ਸ਼ਾਮਲ ਕਰੋ"</string>
-    <string name="contacts_unavailable_add_account" msgid="5196453892411710750">"ਖਾਤਾ ਸ਼ਾਮਲ ਕਰੋ"</string>
     <string name="contacts_unavailable_import_contacts" msgid="4914180876114104054">"ਆਯਾਤ ਕਰੋ"</string>
     <string name="create_group_item_label" msgid="921929508079162463">"ਨਵਾਂ ਬਣਾਓ…"</string>
     <string name="delete_group_dialog_message" msgid="754082019928025404">"ਕੀ ਲੇਬਲ \"<xliff:g id="GROUP_LABEL">%1$s</xliff:g>\" ਮਿਟਾਉਣਾ ਹੈ? (\'ਸੰਪਰਕ ਆਪਣੇ ਆਪ ਨਹੀਂ ਮਿਟਾਏ ਜਾਣਗੇ।)"</string>
@@ -155,7 +147,6 @@
     <string name="cancel_confirmation_dialog_message" msgid="7486892574762212762">"ਕੀ ਤਬਦੀਲੀਆਂ ਖਾਰਜ ਕਰਨੀਆਂ ਹਨ?"</string>
     <string name="cancel_confirmation_dialog_cancel_editing_button" msgid="8280294641821133477">"ਛੱਡੋ"</string>
     <string name="cancel_confirmation_dialog_keep_editing_button" msgid="7117943783437253341">"ਰੱਦ ਕਰੋ"</string>
-    <string name="enter_contact_name" msgid="521859148893732679">"ਸੰਪਰਕ ਖੋਜੋ"</string>
     <string name="local_profile_title" msgid="1613784248702623410">"ਮੇਰੀ ਸਥਾਨਕ ਪ੍ਰੋਫਾਈਲ"</string>
     <string name="external_profile_title" msgid="2706282819025406927">"ਮੇਰੀ <xliff:g id="EXTERNAL_SOURCE">%1$s</xliff:g> ਪ੍ਰੋਫਾਈਲ"</string>
     <string name="contact_editor_title_new_contact" msgid="7534775011591770343">"ਨਵਾਂ ਸੰਪਰਕ ਬਣਾਓ"</string>
@@ -188,8 +179,6 @@
     <string name="editor_account_selector_read_only_title" msgid="4870485850053962114">"<xliff:g id="ACCOUNT">%s</xliff:g> ਤੋਂ ਪ੍ਰਾਪਤ ਸੰਪਰਕ ਜਾਣਕਾਰੀ ਸੰਪਾਦਿਤ ਕਰਨਯੋਗ ਨਹੀਂ ਹੈ"</string>
     <string name="editor_delete_view_description" msgid="4549610631864383156">"<xliff:g id="DATA_TYPE">%1$s </xliff:g><xliff:g id="DATA_KIND">%2$s</xliff:g> ਹਟਾਓ"</string>
     <string name="editor_delete_view_description_short" msgid="6471032197042328181">"<xliff:g id="DATA_KIND">%s</xliff:g> ਹਟਾਓ"</string>
-    <string name="navigation_drawer_open" msgid="3428713515765555712">"ਨੈਵੀਗੇਸ਼ਨ ਡ੍ਰਾਅਰ ਖੋਲ੍ਹੋ"</string>
-    <string name="navigation_drawer_close" msgid="3052989100471689722">"ਨੈਵੀਗੇਸ਼ਨ ਡ੍ਰਾਅਰ ਬੰਦ ਕਰੋ"</string>
     <string name="menu_title_groups" msgid="3722199658759568221">"ਲੇਬਲ"</string>
     <string name="undo" msgid="2446931036220975026">"ਅਣਕੀਤਾ ਕਰੋ"</string>
     <string name="call_custom" msgid="2844900154492073207">"<xliff:g id="CUSTOM_LABEL">%s</xliff:g> ਨੂੰ ਕਾਲ ਕਰੋ"</string>
@@ -308,7 +297,6 @@
     <string name="collapse_fields_description" msgid="3213872920491992960">"ਸਮੇਟੋ"</string>
     <string name="announce_expanded_fields" msgid="8410808184164186871">"ਵਿਸਤਾਰ ਕੀਤਾ ਗਿਆ"</string>
     <string name="announce_collapsed_fields" msgid="7611318715383228182">"ਸੁੰਗੇੜਿਆ ਗਿਆ"</string>
-    <string name="listCustomView" msgid="5782275477737032610">"ਵਿਸ਼ੇਸ਼-ਵਿਉਂਤਬੱਧ ਕੀਤਾ ਦ੍ਰਿਸ਼"</string>
     <string name="dialog_new_contact_account" msgid="5652018124788855057">"ਆਯਾਤ ਕੀਤੇ ਸੰਪਰਕਾਂ ਨੂੰ ਇਸ ਵਿੱਚ ਰੱਖਿਅਤ ਕਰੋ:"</string>
     <string name="import_from_sim" msgid="7825280799813847991">"SIM ਕਾਰਡ"</string>
     <string name="import_from_sim_summary_fmt" msgid="4234771828377985321">"SIM <xliff:g id="SIM_NAME">%1$s</xliff:g>"</string>
@@ -378,7 +366,6 @@
     <string name="menu_blocked_numbers" msgid="7064680515202657609">"ਬਲਾਕ ਕੀਤੇ ਨੰਬਰ"</string>
     <string name="contact_status_update_attribution" msgid="5051874518046969847">"<xliff:g id="SOURCE">%1$s</xliff:g> ਦੇ ਰਾਹੀਂ"</string>
     <string name="contact_status_update_attribution_with_date" msgid="2195847657702455703">"<xliff:g id="SOURCE">%2$s</xliff:g> ਦੇ ਰਾਹੀਂ <xliff:g id="DATE">%1$s</xliff:g>"</string>
-    <string name="action_menu_back_from_search" msgid="683765774264585732">"ਖੋਜ ਕਰਨਾ ਬੰਦ ਕਰੋ"</string>
     <string name="description_clear_search" msgid="1852934085825794095">"ਖੋਜ ਕਲੀਅਰ ਕਰੋ"</string>
     <string name="select_account_dialog_title" msgid="5047523441152129207">"ਖਾਤਾ"</string>
     <string name="call_with_a_note" msgid="2463785820399287281">"ਕਿਸੇ ਨੋਟ-ਕਥਨ ਦੇ ਨਾਲ ਕਾਲ ਕਰੋ"</string>

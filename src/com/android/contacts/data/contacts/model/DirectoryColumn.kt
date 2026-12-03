@@ -5,4 +5,5 @@ internal data class DirectoryColumn(
     val displayName: String? = null,
     val packageName: String? = null,
     val typeResourceId: Int? = null,
+    val isEnterprise: Boolean = false,
 )

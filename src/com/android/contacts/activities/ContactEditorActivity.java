@@ -34,7 +34,7 @@ import com.android.contacts.MoreContactUtils;
 import com.android.contacts.MoreContactUtils.EdgeToEdgeInsetHandler;
 import com.android.contacts.R;
 import com.android.contacts.detail.PhotoSelectionHandler;
-import com.android.contacts.domain.accounts.model.AccountModel;
+import com.android.contacts.data.accounts.model.AccountModel;
 import com.android.contacts.editor.ContactEditorFragment;
 import com.android.contacts.editor.EditorIntents;
 import com.android.contacts.editor.PhotoSourceDialogFragment;

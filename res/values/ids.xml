@@ -47,27 +47,6 @@
     <!-- An ID to be used for tagging text for copy in legacy fields. -->
     <item name="text_to_copy" type="id"/>
 
-    <!-- Menu group ID for settings and help & feedback  -->
-    <item type="id" name="nav_misc" />
-
-    <!-- Menu ID for Contacts menu -->
-    <item type="id" name="nav_all_contacts" />
-
-    <!-- Menu ID for Labels menu -->
-    <item type="id" name="nav_groups" />
-
-    <!-- Menu ID for Accounts menu -->
-    <item type="id" name="nav_accounts" />
-
-    <!-- Menu ID for Settings menu -->
-    <item type="id" name="nav_settings" />
-
-    <!-- Menu ID for help & feedback  menu -->
-    <item type="id" name="nav_help" />
-
-    <!-- Menu ID for Debug menu -->
-    <item type="id" name="nav_debug" />
-
     <!-- For Debug Purpose -->
     <item type="id" name="cliv_name_textview"/>
     <item type="id" name="cliv_phoneticname_textview"/>

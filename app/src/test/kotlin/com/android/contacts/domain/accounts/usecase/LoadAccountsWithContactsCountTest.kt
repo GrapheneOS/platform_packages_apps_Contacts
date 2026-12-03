@@ -1,10 +1,11 @@
 package com.android.contacts.domain.accounts.usecase
 
+import com.android.contacts.data.accounts.model.AccountModel
+import com.android.contacts.data.accounts.repository.AccountsRepository
 import com.android.contacts.data.contacts.model.ContactsCount
 import com.android.contacts.data.contacts.repository.ContactsRepository
 import com.android.contacts.domain.accounts.model.AccountDisplayModel
 import com.android.contacts.domain.accounts.model.AccountFilter
-import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.tests.factory.AccountDisplayModelFactory
 import io.mockk.every
 import io.mockk.mockk
@@ -18,11 +19,11 @@ import org.junit.Test
 @OptIn(ExperimentalCoroutinesApi::class)
 class LoadAccountsWithContactsCountTest {
 
-    private val loadAccounts = mockk<LoadAccounts>(relaxed = true)
+    private val accountsRepository = mockk<AccountsRepository>(relaxed = true)
     private val contactsRepository = mockk<ContactsRepository>(relaxed = true)
 
     private val subject: LoadAccountsWithContactsCount = LoadAccountsWithContactsCountImpl(
-        loadAccounts = loadAccounts,
+        accountsRepository = accountsRepository,
         contactsRepository = contactsRepository,
     )
 
@@ -59,7 +60,7 @@ class LoadAccountsWithContactsCountTest {
     }
 
     private fun onAccounts(vararg accounts: AccountDisplayModel) {
-        every { loadAccounts(any()) } returns flowOf(accounts.toList())
+        every { accountsRepository.observeAccounts(any()) } returns flowOf(accounts.toList())
     }
 
     private fun onContactsCount(

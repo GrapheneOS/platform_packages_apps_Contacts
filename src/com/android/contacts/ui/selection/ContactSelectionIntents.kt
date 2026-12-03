@@ -5,7 +5,7 @@ import android.content.Intent
 import android.provider.ContactsContract.CommonDataKinds.Email
 import android.provider.ContactsContract.CommonDataKinds.Phone
 import android.provider.ContactsContract.Groups
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.list.UiIntentActions
 import com.android.contacts.ui.selection.screen.model.SendToGroupTarget
 

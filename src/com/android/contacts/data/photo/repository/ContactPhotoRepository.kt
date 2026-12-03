@@ -10,11 +10,11 @@ import android.provider.ContactsContract.DisplayPhoto
 import android.provider.ContactsContract.RawContacts
 import android.util.Log
 import com.android.contacts.ContactSaveService
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.data.photo.delegate.ContactPhotoManipulationRepositoryDelegate
 import com.android.contacts.data.photo.delegate.ContactPhotoManipulationRepositoryDelegateImpl
 import com.android.contacts.data.photo.model.TempPhotoUris
 import com.android.contacts.di.core.IoDispatcher
-import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.model.AccountTypeManager
 import com.android.contacts.model.Contact
 import com.android.contacts.model.ContactLoader

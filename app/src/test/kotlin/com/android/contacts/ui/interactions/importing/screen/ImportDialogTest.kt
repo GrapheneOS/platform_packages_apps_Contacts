@@ -14,7 +14,7 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.intl.Locale
 import com.android.contacts.R
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.tests.factory.AccountModelFactory
 import com.android.contacts.tests.factory.SimCardOptionFactory
 import com.android.contacts.tests.resources

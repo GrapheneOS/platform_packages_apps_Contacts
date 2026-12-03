@@ -10,8 +10,12 @@ import com.android.contacts.data.settings.model.SortOrder
 import com.android.contacts.data.settings.repository.DisplaySettingsRepository
 import com.android.contacts.data.simimport.model.SimImportResult
 import com.android.contacts.data.simimport.repository.SimImportResultRepository
+import com.android.contacts.domain.debug.usecase.ClearSeededTestData
+import com.android.contacts.domain.debug.usecase.ExportDatabase
+import com.android.contacts.domain.debug.usecase.SeedTestData
 import com.android.contacts.domain.settings.model.SettingsData
 import com.android.contacts.domain.settings.usecase.GetSettingsData
+import com.android.contacts.ui.settings.debug.model.DebugOption
 import com.android.contacts.ui.settings.screen.mapper.SettingsUiStateMapper
 import com.android.contacts.ui.settings.screen.model.SettingsAction as Action
 import com.android.contacts.ui.settings.screen.model.SettingsEffect as Effect
@@ -49,6 +53,9 @@ internal class SettingsViewModel @Inject constructor(
     private val getSettingsData: GetSettingsData,
     private val displaySettingsRepository: DisplaySettingsRepository,
     private val settingsUiStateMapper: SettingsUiStateMapper,
+    private val exportDatabase: ExportDatabase,
+    private val seedTestData: SeedTestData,
+    private val clearSeededTestData: ClearSeededTestData,
     simImportResultRepository: SimImportResultRepository,
     profileRepository: ProfileRepository,
 ) : ViewModel(),
@@ -115,6 +122,10 @@ internal class SettingsViewModel @Inject constructor(
             is Action.PhoneticNameDisplaySelected -> {
                 selectPhoneticNameDisplay(action.phoneticNameDisplay)
             }
+
+            is Action.DebugOptionClicked -> {
+                runDebugOption(action.option)
+            }
         }
     }
 
@@ -132,6 +143,7 @@ internal class SettingsViewModel @Inject constructor(
             SettingsItemId.DISPLAY_ORDER,
             SettingsItemId.PHONETIC_NAME_DISPLAY,
             SettingsItemId.ABOUT,
+            SettingsItemId.DEBUG,
             -> Unit
         }
     }
@@ -172,6 +184,16 @@ internal class SettingsViewModel @Inject constructor(
     private fun selectPhoneticNameDisplay(phoneticNameDisplay: PhoneticNameDisplay) {
         viewModelScope.launch {
             displaySettingsRepository.setPhoneticNameDisplay(phoneticNameDisplay)
+        }
+    }
+
+    private fun runDebugOption(option: DebugOption) {
+        viewModelScope.launch {
+            when (option) {
+                DebugOption.ExportDatabase -> exportDatabase()
+                DebugOption.SeedTestData -> seedTestData()
+                DebugOption.ClearSeededTestData -> clearSeededTestData()
+            }
         }
     }
 

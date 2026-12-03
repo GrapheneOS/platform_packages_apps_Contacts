@@ -25,9 +25,11 @@ internal class ContactSectionedListMapperTest {
     private val packageManager = mockk<PackageManager>()
 
     private val subject: ContactSectionedListMapper = ContactSectionedListMapperImpl(
-        resources = targetContext.resources,
-        packageManager = packageManager,
         contactUiModelMapper = ContactUiModelMapperImpl(targetContext.resources),
+        contactDirectoryNameMapper = ContactDirectoryNameMapperImpl(
+            resources = targetContext.resources,
+            packageManager = packageManager,
+        ),
     )
 
     // Letters

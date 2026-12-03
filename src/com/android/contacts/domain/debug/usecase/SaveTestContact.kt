@@ -9,7 +9,7 @@ import android.content.OperationApplicationException
 import android.os.RemoteException
 import android.provider.ContactsContract
 import android.util.Log
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.domain.debug.model.TestContact
 import javax.inject.Inject
 

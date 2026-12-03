@@ -1,7 +1,7 @@
 package com.android.contacts.domain.accounts.usecase
 
-import com.android.contacts.domain.accounts.mapper.AccountModelMapper
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.mapper.AccountModelMapper
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.preference.ContactsPreferences
 import javax.inject.Inject
 

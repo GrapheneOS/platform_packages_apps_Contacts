@@ -1,8 +1,8 @@
 package com.android.contacts.ui.simimport.screen.model
 
 import androidx.compose.runtime.Immutable
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.domain.accounts.model.AccountIconData
-import com.android.contacts.domain.accounts.model.AccountModel
 
 @Immutable
 internal data class AccountUiModel(

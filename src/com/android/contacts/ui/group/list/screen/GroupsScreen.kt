@@ -43,7 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.android.contacts.R
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.ui.core.ContactsPreviewDialog
 import com.android.contacts.ui.group.list.screen.model.AccountGroupsItem
 import com.android.contacts.ui.group.list.screen.model.GROUPS_ACCOUNT_TEST_TAG_PREFIX

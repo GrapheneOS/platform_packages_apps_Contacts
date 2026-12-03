@@ -1,6 +1,6 @@
 package com.android.contacts.domain.groups.model
 
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.model.AccountModel
 
 internal sealed interface GroupFilter {
 

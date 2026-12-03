@@ -1,7 +1,7 @@
 package com.android.contacts.data.contacts.model
 
 import android.provider.ContactsContract.RawContacts
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.model.AccountModel
 
 internal sealed interface AccountQuerySelection {
 

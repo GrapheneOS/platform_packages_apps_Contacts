@@ -12,4 +12,5 @@ internal enum class SettingsItemId {
     BLOCKED_NUMBERS,
     CALL_LOG_PERMISSION,
     ABOUT,
+    DEBUG,
 }

@@ -8,12 +8,12 @@ import android.provider.Contacts.Phones as LegacyPhones
 import android.provider.ContactsContract.CommonDataKinds.Email
 import android.provider.ContactsContract.CommonDataKinds.Phone
 import android.provider.ContactsContract.Contacts
-import android.provider.ContactsContract.DIRECTORY_PARAM_KEY
 import android.provider.ContactsContract.Data
 import com.android.contacts.data.contacts.model.ContactDataKind
 import com.android.contacts.data.contacts.model.ContactLookupQuery
 import com.android.contacts.data.contacts.repository.ContactsRepository
 import com.android.contacts.domain.contacts.model.ContactItemKey
+import com.android.contacts.ui.common.util.toLookupUri
 import com.android.contacts.ui.selection.screen.model.ContactSelectionEffect as Effect
 import com.android.contacts.ui.selection.screen.model.ContactSelectionMode as Mode
 import com.android.contacts.ui.selection.screen.model.ContactSelectionResult as Result
@@ -54,10 +54,7 @@ internal class ContactSelectionEffectMapperImpl @Inject constructor(
         mode: Mode,
         key: ContactItemKey.Directory,
     ): Effect {
-        val uri = Contacts.getLookupUri(key.id, key.lookupKey)
-            .buildUpon()
-            .appendQueryParameter(DIRECTORY_PARAM_KEY, key.directoryId.toString())
-            .build()
+        val uri = key.toLookupUri()
         return close(
             when {
                 mode is Mode.Pick ->

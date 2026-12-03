@@ -833,16 +833,6 @@ public class ContactSaveService extends IntentService {
         deliverCallback(callbackIntent);
     }
 
-    /**
-     * Creates an intent that can be sent to this service to restore a deleted group.
-     */
-    public static Intent createGroupRestoreIntent(Context context, Bundle undoData) {
-        final Intent serviceIntent = new Intent(context, ContactSaveService.class);
-        serviceIntent.setAction(ContactSaveService.ACTION_RESTORE_GROUP);
-        serviceIntent.putExtra(ContactSaveService.EXTRA_UNDO_DATA, undoData);
-        return serviceIntent;
-    }
-
     private void restoreGroup(Intent intent) {
         mGroupsDao.undoDeletion(intent.getBundleExtra(EXTRA_UNDO_DATA));
     }

@@ -1,28 +1,22 @@
 package com.android.contacts.domain.groups
 
 import android.os.Bundle
-import androidx.lifecycle.Lifecycle
 import app.cash.turbine.test
 import com.android.contacts.domain.groups.model.GroupDeletion
-import com.android.contacts.tests.MainDispatcherRule
-import com.android.contacts.tests.TestLifecycleOwner
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TestTimeSource
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
-import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-@OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
 internal class GroupEventsTest {
 
-    private val subject = GroupEvents()
-
-    @get:Rule
-    val mainDispatcherRule = MainDispatcherRule(UnconfinedTestDispatcher())
+    private val timeSource = TestTimeSource()
+    private val subject = GroupEvents(timeSource)
 
     @Test
     fun notifyDeleted_deliversTheDeletionToTheCollector() = runTest {
@@ -63,60 +57,39 @@ internal class GroupEventsTest {
     }
 
     @Test
-    fun observeDeleted_beforeStarted_buffersUntilStarted() {
-        val owner = TestLifecycleOwner(Lifecycle.State.CREATED)
-        val received = mutableListOf<GroupDeletion>()
+    fun deleted_deliversDeletionsUpToTheMaximumAge() = runTest {
         val deletion = groupDeletion()
-        subject.observeDeleted(owner) { received += it }
-
         subject.notifyDeleted(deletion)
 
-        assertEquals(emptyList<GroupDeletion>(), received)
+        timeSource += 5.seconds
 
-        owner.registry.currentState = Lifecycle.State.STARTED
-
-        assertEquals(listOf(deletion), received)
+        subject.deleted.test {
+            assertEquals(deletion, awaitItem())
+        }
     }
 
     @Test
-    fun observeDeleted_whileStarted_deliversDeletions() {
-        val owner = TestLifecycleOwner(Lifecycle.State.RESUMED)
-        val received = mutableListOf<GroupDeletion>()
-        val deletion = groupDeletion()
-        subject.observeDeleted(owner) { received += it }
-
-        subject.notifyDeleted(deletion)
-
-        assertEquals(listOf(deletion), received)
-    }
-
-    @Test
-    fun observeDeleted_whenStopped_holdsDeletionsUntilStartedAgain() {
-        val owner = TestLifecycleOwner(Lifecycle.State.STARTED)
-        val received = mutableListOf<GroupDeletion>()
-        val deletion = groupDeletion()
-        subject.observeDeleted(owner) { received += it }
-        owner.registry.currentState = Lifecycle.State.CREATED
-
-        subject.notifyDeleted(deletion)
-
-        assertEquals(emptyList<GroupDeletion>(), received)
-
-        owner.registry.currentState = Lifecycle.State.STARTED
-
-        assertEquals(listOf(deletion), received)
-    }
-
-    @Test
-    fun observeDeleted_whenDestroyed_stopsDelivering() {
-        val owner = TestLifecycleOwner(Lifecycle.State.STARTED)
-        val received = mutableListOf<GroupDeletion>()
-        subject.observeDeleted(owner) { received += it }
-        owner.registry.currentState = Lifecycle.State.DESTROYED
-
+    fun deleted_dropsDeletionsOlderThanTheMaximumAge() = runTest {
         subject.notifyDeleted(groupDeletion())
 
-        assertEquals(emptyList<GroupDeletion>(), received)
+        timeSource += 5.seconds + 1.milliseconds
+
+        subject.deleted.test {
+            expectNoEvents()
+        }
+    }
+
+    @Test
+    fun deleted_afterDroppingAStaleDeletion_deliversTheFreshOnes() = runTest {
+        subject.notifyDeleted(groupDeletion())
+        timeSource += 10.seconds
+        val fresh = groupDeletion()
+        subject.notifyDeleted(fresh)
+
+        subject.deleted.test {
+            assertEquals(fresh, awaitItem())
+            expectNoEvents()
+        }
     }
 
     private fun groupDeletion() = GroupDeletion(undoData = Bundle())

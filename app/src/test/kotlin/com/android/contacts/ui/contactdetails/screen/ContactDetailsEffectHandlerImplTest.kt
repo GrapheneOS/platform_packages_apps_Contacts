@@ -158,6 +158,25 @@ internal class ContactDetailsEffectHandlerImplTest {
     }
 
     @Test
+    fun shareContact_sharesTheContactVCardWithReadPermission() {
+        handler.handle(Effect.ShareContact(lookupKey = "lookup-key"))
+
+        val intent = startedOutsideAppIntent()
+        val sendIntent = intent.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)!!
+        val vCardUri = Uri.withAppendedPath(Contacts.CONTENT_VCARD_URI, "lookup-key")
+
+        assertEquals(
+            "Share contact via",
+            intent.getCharSequenceExtra(Intent.EXTRA_TITLE)?.toString(),
+        )
+        assertEquals(Intent.ACTION_SEND, sendIntent.action)
+        assertEquals(Contacts.CONTENT_VCARD_TYPE, sendIntent.type)
+        assertEquals(vCardUri, sendIntent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java))
+        assertTrue(sendIntent.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
+        assertEquals(vCardUri, sendIntent.clipData?.getItemAt(0)?.uri)
+    }
+
+    @Test
     fun copyToClipboard_putsTheTextOnTheClipboard() {
         val clip = slot<ClipData>()
         every { clipboardManager.setPrimaryClip(capture(clip)) } returns Unit

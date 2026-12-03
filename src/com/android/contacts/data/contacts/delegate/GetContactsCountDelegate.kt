@@ -3,9 +3,9 @@ package com.android.contacts.data.contacts.delegate
 import android.content.ContentResolver
 import android.provider.ContactsContract
 import androidx.annotation.VisibleForTesting
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.data.contacts.model.ContactsCount
 import com.android.contacts.di.core.IoDispatcher
-import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.util.core.observeContentUri
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher

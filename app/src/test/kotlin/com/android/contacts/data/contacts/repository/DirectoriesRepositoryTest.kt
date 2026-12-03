@@ -5,8 +5,9 @@ import android.net.Uri
 import android.provider.ContactsContract.Directory
 import app.cash.turbine.test
 import com.android.contacts.data.contacts.model.DirectoryColumn
+import com.android.contacts.data.contacts.model.DirectoryFilter
 import com.android.contacts.data.contacts.repository.DirectoriesRepositoryImpl.Companion.PROJECTION
-import com.android.contacts.data.contacts.repository.DirectoriesRepositoryImpl.Companion.SELECTION
+import com.android.contacts.data.contacts.repository.DirectoriesRepositoryImpl.Companion.SELECTION_FOR_SHORTCUT
 import com.android.contacts.data.tests.givenQueryResult
 import com.android.contacts.data.tests.givenQueryRows
 import com.android.contacts.data.tests.givenRegisteredContentObserver
@@ -37,27 +38,27 @@ class DirectoriesRepositoryTest {
     )
 
     @Test
-    fun observeRemote_queriesDirectoriesWithFullShortcutSupport() = runTest {
+    fun observeShortcutCapable_queriesDirectoriesWithFullShortcutSupport() = runTest {
         val queries = contentResolver.givenQueryRows()
 
-        subject.observeRemote().first()
+        subject.observe(DirectoryFilter.SHORTCUT_CAPABLE).first()
 
         val query = queries.single()
         assertEquals(Directory.CONTENT_URI, query.uri)
         assertArrayEquals(PROJECTION, query.projection)
-        assertEquals(SELECTION, query.selection)
+        assertEquals(SELECTION_FOR_SHORTCUT, query.selection)
         assertNull(query.selectionArgs)
         assertEquals(Directory._ID, query.sortOrder)
     }
 
     @Test
-    fun observeRemote_mapsRows() = runTest {
+    fun observeShortcutCapable_mapsRows() = runTest {
         contentResolver.givenQueryRows(
             directoryRow(10L, "com.example.exchange", 123, "Corporate Directory"),
             directoryRow(11L, null, 0, null),
         )
 
-        val result = subject.observeRemote().first()
+        val result = subject.observe(DirectoryFilter.SHORTCUT_CAPABLE).first()
 
         assertEquals(
             listOf(
@@ -74,7 +75,7 @@ class DirectoriesRepositoryTest {
     }
 
     @Test
-    fun observeRemote_skipsNonRemoteDirectories() = runTest {
+    fun observeShortcutCapable_skipsNonRemoteDirectories() = runTest {
         contentResolver.givenQueryRows(
             directoryRow(Directory.DEFAULT),
             directoryRow(Directory.LOCAL_INVISIBLE),
@@ -83,73 +84,73 @@ class DirectoriesRepositoryTest {
             directoryRow(10L),
         )
 
-        val result = subject.observeRemote().first()
+        val result = subject.observe(DirectoryFilter.SHORTCUT_CAPABLE).first()
 
         assertEquals(listOf(10L), result.map { it.id })
     }
 
     @Test
-    fun observeRemote_withBlankDisplayName_mapsToNull() = runTest {
+    fun observeShortcutCapable_withBlankDisplayName_mapsToNull() = runTest {
         contentResolver.givenQueryRows(directoryRow(10L, displayName = "  "))
 
-        val result = subject.observeRemote().first()
+        val result = subject.observe(DirectoryFilter.SHORTCUT_CAPABLE).first()
 
         assertNull(result.single().displayName)
     }
 
     @Test
-    fun observeRemote_withEmptyPackageName_mapsToNull() = runTest {
+    fun observeShortcutCapable_withEmptyPackageName_mapsToNull() = runTest {
         contentResolver.givenQueryRows(directoryRow(10L, packageName = ""))
 
-        val result = subject.observeRemote().first()
+        val result = subject.observe(DirectoryFilter.SHORTCUT_CAPABLE).first()
 
         assertNull(result.single().packageName)
     }
 
     @Test
-    fun observeRemote_withZeroTypeResourceId_mapsToNull() = runTest {
+    fun observeShortcutCapable_withZeroTypeResourceId_mapsToNull() = runTest {
         contentResolver.givenQueryRows(directoryRow(10L, typeResourceId = 0))
 
-        val result = subject.observeRemote().first()
+        val result = subject.observe(DirectoryFilter.SHORTCUT_CAPABLE).first()
 
         assertNull(result.single().typeResourceId)
     }
 
     @Test
-    fun observeRemote_whenCursorIsNull_emitsEmptyList() = runTest {
+    fun observeShortcutCapable_whenCursorIsNull_emitsEmptyList() = runTest {
         contentResolver.givenQueryResult { null }
 
-        val result = subject.observeRemote().first()
+        val result = subject.observe(DirectoryFilter.SHORTCUT_CAPABLE).first()
 
         assertTrue(result.isEmpty())
     }
 
     @Test
-    fun observeRemote_whenQueryFails_emitsEmptyList() = runTest {
+    fun observeShortcutCapable_whenQueryFails_emitsEmptyList() = runTest {
         contentResolver.givenQueryResult { throw IllegalStateException("Provider unavailable") }
 
-        val result = subject.observeRemote().first()
+        val result = subject.observe(DirectoryFilter.SHORTCUT_CAPABLE).first()
 
         assertTrue(result.isEmpty())
     }
 
     @Test
-    fun observeRemote_observesDirectoriesUri() = runTest {
+    fun observeShortcutCapable_observesDirectoriesUri() = runTest {
         val uriSlot = slot<Uri>()
         contentResolver.givenRegisteredContentObserver(uriSlot)
         contentResolver.givenQueryRows()
 
-        subject.observeRemote().first()
+        subject.observe(DirectoryFilter.SHORTCUT_CAPABLE).first()
 
         assertEquals(Directory.CONTENT_URI, uriSlot.captured)
     }
 
     @Test
-    fun observeRemote_whenDirectoriesChange_emitsAgain() = runTest {
+    fun observeShortcutCapable_whenDirectoriesChange_emitsAgain() = runTest {
         val observerSlot = contentResolver.givenRegisteredContentObserver()
         contentResolver.givenQueryRows(directoryRow(10L))
 
-        subject.observeRemote().test {
+        subject.observe(DirectoryFilter.SHORTCUT_CAPABLE).test {
             assertEquals(10L, awaitItem().single().id)
 
             contentResolver.givenQueryRows(directoryRow(11L))
@@ -161,16 +162,89 @@ class DirectoriesRepositoryTest {
     }
 
     @Test
-    fun observeRemote_whenCollectionStops_unregistersObserver() = runTest {
+    fun observeShortcutCapable_whenCollectionStops_unregistersObserver() = runTest {
         val observerSlot = contentResolver.givenRegisteredContentObserver()
         contentResolver.givenQueryRows()
 
-        subject.observeRemote().test {
+        subject.observe(DirectoryFilter.SHORTCUT_CAPABLE).test {
             awaitItem()
             cancelAndIgnoreRemainingEvents()
         }
 
         verify { contentResolver.unregisterContentObserver(observerSlot.captured) }
+    }
+
+    @Test
+    fun observeAll_queriesAllEnterpriseDirectories() = runTest {
+        val queries = contentResolver.givenQueryRows()
+
+        subject.observe(DirectoryFilter.ALL).first()
+
+        val query = queries.single()
+        assertEquals(Directory.ENTERPRISE_CONTENT_URI, query.uri)
+        assertArrayEquals(PROJECTION, query.projection)
+        assertNull(query.selection)
+        assertNull(query.selectionArgs)
+        assertEquals(Directory._ID, query.sortOrder)
+    }
+
+    @Test
+    fun observeAll_keepsRemoteAndWorkProfileDirectories() = runTest {
+        contentResolver.givenQueryRows(
+            directoryRow(Directory.DEFAULT),
+            directoryRow(Directory.LOCAL_INVISIBLE),
+            directoryRow(Directory.ENTERPRISE_DEFAULT),
+            directoryRow(Directory.ENTERPRISE_LOCAL_INVISIBLE),
+            directoryRow(10L),
+            directoryRow(ENTERPRISE_REMOTE_ID),
+        )
+
+        val result = subject.observe(DirectoryFilter.ALL).first()
+
+        assertEquals(
+            listOf(Directory.ENTERPRISE_DEFAULT, 10L, ENTERPRISE_REMOTE_ID),
+            result.map { it.id },
+        )
+    }
+
+    @Test
+    fun observeAll_mapsIsEnterprise() = runTest {
+        contentResolver.givenQueryRows(
+            directoryRow(Directory.ENTERPRISE_DEFAULT),
+            directoryRow(10L),
+            directoryRow(ENTERPRISE_REMOTE_ID),
+        )
+
+        val result = subject.observe(DirectoryFilter.ALL).first()
+
+        assertEquals(
+            mapOf(
+                Directory.ENTERPRISE_DEFAULT to true,
+                10L to false,
+                ENTERPRISE_REMOTE_ID to true,
+            ),
+            result.associate { it.id to it.isEnterprise },
+        )
+    }
+
+    @Test
+    fun observeAll_observesEnterpriseDirectoriesUri() = runTest {
+        val uriSlot = slot<Uri>()
+        contentResolver.givenRegisteredContentObserver(uriSlot)
+        contentResolver.givenQueryRows()
+
+        subject.observe(DirectoryFilter.ALL).first()
+
+        assertEquals(Directory.ENTERPRISE_CONTENT_URI, uriSlot.captured)
+    }
+
+    @Test
+    fun observeAll_whenQueryFails_emitsEmptyList() = runTest {
+        contentResolver.givenQueryResult { throw IllegalStateException("Provider unavailable") }
+
+        val result = subject.observe(DirectoryFilter.ALL).first()
+
+        assertTrue(result.isEmpty())
     }
 
     private fun directoryRow(
@@ -180,5 +254,9 @@ class DirectoriesRepositoryTest {
         displayName: String? = "Directory",
     ): Array<Any?> {
         return arrayOf(id, packageName, typeResourceId, displayName)
+    }
+
+    private companion object {
+        const val ENTERPRISE_REMOTE_ID = Directory.ENTERPRISE_DEFAULT + 10L
     }
 }

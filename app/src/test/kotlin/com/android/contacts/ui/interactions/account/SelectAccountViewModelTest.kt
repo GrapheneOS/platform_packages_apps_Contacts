@@ -4,15 +4,18 @@ import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import com.android.contacts.R
 import com.android.contacts.domain.accounts.model.AccountDisplayModel
-import com.android.contacts.domain.accounts.usecase.LoadAccounts
+import com.android.contacts.domain.accounts.model.AccountFilter
 import com.android.contacts.tests.MainDispatcherRule
 import com.android.contacts.tests.factory.AccountDisplayModelFactory
 import com.android.contacts.ui.interactions.account.select.screen.SelectAccountViewModel
 import com.android.contacts.ui.interactions.account.select.screen.model.SelectAccountAction as Action
 import com.android.contacts.ui.interactions.account.select.screen.model.SelectAccountEffect as Effect
 import com.android.contacts.ui.simimport.screen.mapper.AccountUiModelMapperImpl
+import io.mockk.every
+import io.mockk.mockk
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -85,10 +88,12 @@ class SelectAccountViewModelTest {
 
     private fun createViewModel(
         savedStateHandle: SavedStateHandle = SavedStateHandle(),
-        loadAccounts: LoadAccounts = { emptyFlow() },
+        loadAccounts: (AccountFilter?) -> Flow<List<AccountDisplayModel>> = { emptyFlow() },
     ) = SelectAccountViewModel(
         savedStateHandle = savedStateHandle,
-        loadAccounts = loadAccounts,
+        accountsRepository = mockk {
+            every { observeAccounts(any()) } answers { loadAccounts(firstArg()) }
+        },
         accountUiModelMapper = accountUiModelMapper,
     )
 

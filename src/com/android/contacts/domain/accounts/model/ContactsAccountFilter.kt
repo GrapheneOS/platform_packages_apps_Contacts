@@ -1,6 +1,7 @@
 package com.android.contacts.domain.accounts.model
 
 import android.os.Parcelable
+import com.android.contacts.data.accounts.model.AccountModel
 import kotlinx.parcelize.Parcelize
 
 @Parcelize

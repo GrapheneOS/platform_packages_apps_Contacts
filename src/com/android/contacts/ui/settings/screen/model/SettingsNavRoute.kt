@@ -18,6 +18,11 @@ internal sealed interface SettingsNavRoute {
         override val depth: Int = 1
     }
 
+    data object Debug : SettingsNavRoute {
+        override val key: String = "debug"
+        override val depth: Int = 1
+    }
+
     data object Licenses : SettingsNavRoute {
         override val key: String = "licenses"
         override val depth: Int = 2

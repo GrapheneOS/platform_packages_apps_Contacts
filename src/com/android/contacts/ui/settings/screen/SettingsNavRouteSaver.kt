@@ -9,6 +9,7 @@ internal val SettingsNavRouteSaver: Saver<SettingsNavRoute, String> = Saver(
         when (savedRoute) {
             SettingsNavRoute.About.key -> SettingsNavRoute.About
             SettingsNavRoute.Licenses.key -> SettingsNavRoute.Licenses
+            SettingsNavRoute.Debug.key -> SettingsNavRoute.Debug
             else -> SettingsNavRoute.Main
         }
     },

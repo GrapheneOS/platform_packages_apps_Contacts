@@ -5,12 +5,14 @@ import com.android.contacts.data.profile.model.ProfileData
 import com.android.contacts.data.settings.model.DisplayOrder
 import com.android.contacts.data.settings.model.PhoneticNameDisplay
 import com.android.contacts.data.settings.model.SortOrder
+import com.android.contacts.ui.settings.debug.model.DebugOption
 import com.android.contacts.ui.settings.screen.model.SettingsAction as Action
 import com.android.contacts.ui.settings.screen.model.SettingsEffect as Effect
 import com.android.contacts.ui.settings.screen.model.SettingsItemId
 import com.android.contacts.ui.settings.screen.model.SettingsUiState
 import io.mockk.coVerify
 import io.mockk.every
+import io.mockk.verify
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -163,6 +165,73 @@ internal class SettingsViewModelActionTest : BaseSettingsViewModelTest() {
 
             coVerify(exactly = 1) {
                 displaySettingsRepository.setPhoneticNameDisplay(PhoneticNameDisplay.HIDE_IF_EMPTY)
+            }
+        }
+
+    @Test
+    fun onAction_whenDebugClicked_emitsNoEffect() =
+        runTest(context = mainDispatcherRule.testDispatcher) {
+            val viewModel = createViewModel()
+
+            viewModel.effects.test {
+                viewModel.onAction(Action.ItemClicked(SettingsItemId.DEBUG))
+                advanceUntilIdle()
+
+                expectNoEvents()
+            }
+        }
+
+    @Test
+    fun onAction_whenExportDatabaseClicked_exportsIt() =
+        runTest(context = mainDispatcherRule.testDispatcher) {
+            val viewModel = createViewModel()
+
+            viewModel.onAction(Action.DebugOptionClicked(DebugOption.ExportDatabase))
+            advanceUntilIdle()
+
+            verify(exactly = 1) { exportDatabase() }
+            coVerify(exactly = 0) { seedTestData() }
+            coVerify(exactly = 0) { clearSeededTestData() }
+        }
+
+    @Test
+    fun onAction_whenSeedTestDataClicked_seedsIt() =
+        runTest(context = mainDispatcherRule.testDispatcher) {
+            val viewModel = createViewModel()
+
+            viewModel.onAction(Action.DebugOptionClicked(DebugOption.SeedTestData))
+            advanceUntilIdle()
+
+            coVerify(exactly = 1) { seedTestData() }
+            verify(exactly = 0) { exportDatabase() }
+            coVerify(exactly = 0) { clearSeededTestData() }
+        }
+
+    @Test
+    fun onAction_whenClearSeededTestDataClicked_clearsIt() =
+        runTest(context = mainDispatcherRule.testDispatcher) {
+            val viewModel = createViewModel()
+
+            viewModel.onAction(Action.DebugOptionClicked(DebugOption.ClearSeededTestData))
+            advanceUntilIdle()
+
+            coVerify(exactly = 1) { clearSeededTestData() }
+            verify(exactly = 0) { exportDatabase() }
+            coVerify(exactly = 0) { seedTestData() }
+        }
+
+    @Test
+    fun onAction_whenDebugOptionClicked_emitsNoEffect() =
+        runTest(context = mainDispatcherRule.testDispatcher) {
+            val viewModel = createViewModel()
+
+            viewModel.effects.test {
+                DebugOption.entries.forEach { option ->
+                    viewModel.onAction(Action.DebugOptionClicked(option))
+                }
+                advanceUntilIdle()
+
+                expectNoEvents()
             }
         }
 

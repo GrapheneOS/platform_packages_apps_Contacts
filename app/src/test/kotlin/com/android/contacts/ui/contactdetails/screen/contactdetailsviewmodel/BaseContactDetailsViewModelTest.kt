@@ -36,6 +36,7 @@ import com.android.contacts.ui.contactdetails.screen.model.ContactDetailsArgumen
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
+import kotlin.time.TimeSource
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -64,7 +65,7 @@ internal abstract class BaseContactDetailsViewModelTest {
     protected val getRecentCalls = mockk<GetRecentCalls>()
     protected val getCallingSimOptions = mockk<GetCallingSimOptions>()
     protected val displaySettingsRepository = mockk<DisplaySettingsRepository>()
-    protected val groupEvents = GroupEvents()
+    protected val groupEvents = GroupEvents(TimeSource.Monotonic)
     protected val groupsRepository = mockk<GroupsRepository>()
     protected val contactDetailsUiStateMapper = mockk<ContactDetailsUiStateMapper>()
 

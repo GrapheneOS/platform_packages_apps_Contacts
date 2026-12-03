@@ -6,7 +6,7 @@ import androidx.annotation.VisibleForTesting
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.domain.vcard.model.ImportVCardSource as Source
 import com.android.contacts.domain.vcard.usecase.BuildVCardSource
 import com.android.contacts.domain.vcard.usecase.ImportVCards

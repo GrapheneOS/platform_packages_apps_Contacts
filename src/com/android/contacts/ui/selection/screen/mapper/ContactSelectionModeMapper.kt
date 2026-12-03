@@ -12,7 +12,7 @@ import android.provider.ContactsContract.CommonDataKinds.StructuredPostal
 import android.provider.ContactsContract.Contacts
 import android.provider.ContactsContract.Groups
 import android.provider.ContactsContract.Intents.Insert
-import com.android.contacts.domain.accounts.model.AccountModel
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.list.UiIntentActions
 import com.android.contacts.ui.selection.screen.model.ContactSelectionMode
 import com.android.contacts.ui.selection.screen.model.SendToGroupTarget
