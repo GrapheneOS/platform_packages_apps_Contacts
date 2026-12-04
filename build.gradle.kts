@@ -34,6 +34,14 @@ configure<KtlintExtension> {
 }
 
 subprojects {
+    // This module contains a Bazel file named BUILD, which clashes with Gradle's default "build"
+    // directory on case-insensitive file systems (e.g. macOS)
+    if (path == ":lib:platform_frameworks_ex:common") {
+        layout.buildDirectory.set(
+            rootProject.layout.buildDirectory.dir("platform_frameworks_ex/common")
+        )
+    }
+
     apply(plugin = "org.jlleitschuh.gradle.ktlint")
 
     plugins.withId("com.android.library") {
