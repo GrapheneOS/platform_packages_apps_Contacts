@@ -21,6 +21,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.view.MenuItem;
 import android.webkit.WebView;
 
+import com.android.contacts.MoreContactUtils;
 import com.android.contacts.R;
 
 /**
@@ -34,6 +35,7 @@ public class LicenseActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.licenses);
+        MoreContactUtils.setupEdgeToEdge(this, null);
         mWebView = (WebView) findViewById(R.id.webview);
         mWebView.loadUrl(LICENSE_FILE);
         final ActionBar actionBar = getSupportActionBar();
