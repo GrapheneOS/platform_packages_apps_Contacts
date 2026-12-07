@@ -58,6 +58,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.android.contacts.MoreContactUtils;
 import com.android.contacts.R;
 import com.android.contacts.model.AccountTypeManager;
 import com.android.contacts.model.ValuesDelta;
@@ -102,6 +103,7 @@ public class CustomContactListFilterActivity extends AppCompatActivity implement
     protected void onCreate(Bundle icicle) {
         super.onCreate(icicle);
         setContentView(R.layout.contact_list_filter_custom);
+        MoreContactUtils.setupEdgeToEdge(this, null);
 
         mList = (ExpandableListView) findViewById(android.R.id.list);
         mList.setOnChildClickListener(this);
