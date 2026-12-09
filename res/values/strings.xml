@@ -415,6 +415,8 @@
 
     <string name="debug_clear_seeded_test_data">Clear seeded test data</string>
 
+    <string name="debug_simulate_nfc_vcard">Simulate NFC vCard</string>
+
     <!-- The menu item to share the currently viewed contact [CHAR LIMIT=30] -->
     <string name="menu_share">Share</string>
 
