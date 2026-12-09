@@ -27,7 +27,6 @@ import com.google.common.base.Objects;
 import com.google.common.base.Predicate;
 import com.google.common.util.concurrent.ListenableFuture;
 
-import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -60,11 +59,6 @@ public class MockAccountTypeManager extends AccountTypeManager {
             }
         }
         return mFallbackAccountType;
-    }
-
-    @Override
-    public List<AccountWithDataSet> blockForWritableAccounts() {
-        return Arrays.asList(mAccounts);
     }
 
     @Override

@@ -469,7 +469,7 @@
         </activity>
 
         <activity
-            android:name=".vcard.NfcImportVCardActivity"
+            android:name=".ui.vcard.nfc.NfcImportVCardActivity"
             android:permission="android.permission.DISPATCH_NFC_MESSAGE"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="true"
@@ -491,10 +491,6 @@
         <activity
             android:name=".ui.vcard.cancel.CancelImportExportActivity"
             android:theme="@style/Theme.Compose.Dialog"/>
-
-        <activity
-            android:name=".vcard.SelectAccountActivity"
-            android:theme="@style/BackgroundOnlyTheme"/>
 
         <activity
             android:name=".ui.interactions.importing.ImportActivity"
@@ -618,10 +614,6 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"/>
         </provider>
-
-        <meta-data
-            android:name="android.nfc.disable_beam_default"
-            android:value="true"/>
 
         <provider
             android:name="com.android.contacts.sdn.SdnProvider"

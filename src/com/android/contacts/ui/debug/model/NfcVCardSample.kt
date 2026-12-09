@@ -63,13 +63,12 @@ internal enum class NfcVCardSample(
         """,
     ),
     Invalid(
-        label = "Invalid payload",
+        label = "Invalid",
         mimeType = "text/vcard",
         payload = "This is not a vCard",
     ),
     ;
 
-    // vCard requires CRLF line endings
     val bytes: ByteArray
         get() = payload.trimIndent().replace("\n", "\r\n").plus("\r\n").toByteArray()
 }

@@ -38,7 +38,6 @@ internal interface ExportVCardScreenModel {
     val effects: Flow<Effect>
     val uiState: StateFlow<State>
 
-    fun onResume()
     fun onAction(action: Action)
 }
 
@@ -74,7 +73,27 @@ internal class ExportVCardViewModel @Inject constructor(
     private val step = savedStateHandle.getMutableStateFlow(KEY_STEP, initialStep())
     private var stepsJob: Job? = null
 
-    override fun onResume() {
+    override fun onAction(action: Action) {
+        when (action) {
+            Action.ScreenResumed -> onScreenResumed()
+            Action.PermissionRequestFinished -> onPermissionRequestFinished()
+            is Action.ModeSelected -> onModeSelected(action.mode)
+            is Action.FileSelected -> onFileSelected(action.uri)
+        }
+    }
+
+    private fun emitEffect(effect: Effect) {
+        _effects.trySend(effect)
+    }
+
+    private fun initialStep(): Step {
+        return when {
+            !arePermissionsGranted() -> Step.REQUESTING_PERMISSIONS
+            else -> Step.SELECTING_MODE
+        }
+    }
+
+    private fun onScreenResumed() {
         if (_uiState.value.availableModes.isEmpty()) {
             Log.i(TAG, "No export modes available")
             close()
@@ -104,25 +123,6 @@ internal class ExportVCardViewModel @Inject constructor(
                 }
             }
             .launchIn(viewModelScope)
-    }
-
-    override fun onAction(action: Action) {
-        when (action) {
-            Action.PermissionRequestFinished -> onPermissionRequestFinished()
-            is Action.ModeSelected -> onModeSelected(action.mode)
-            is Action.FileSelected -> onFileSelected(action.uri)
-        }
-    }
-
-    private fun emitEffect(effect: Effect) {
-        _effects.trySend(effect)
-    }
-
-    private fun initialStep(): Step {
-        return when {
-            !arePermissionsGranted() -> Step.REQUESTING_PERMISSIONS
-            else -> Step.SELECTING_MODE
-        }
     }
 
     private fun arePermissionsGranted(): Boolean {

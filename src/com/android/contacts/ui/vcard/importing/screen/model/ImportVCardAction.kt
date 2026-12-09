@@ -4,6 +4,7 @@ import android.net.Uri
 import com.android.contacts.domain.accounts.model.AccountModel
 
 internal sealed interface ImportVCardAction {
+    data object ScreenResumed : ImportVCardAction
     data object PermissionRequestFinished : ImportVCardAction
     data class FilesSelected(
         val uris: List<Uri>?,

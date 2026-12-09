@@ -13,7 +13,7 @@ import com.android.contacts.domain.debug.usecase.IsExportDatabaseAvailable
 import com.android.contacts.domain.debug.usecase.SeedTestData
 import com.android.contacts.ui.debug.model.DebugOption
 import com.android.contacts.ui.debug.model.NfcVCardSample
-import com.android.contacts.vcard.NfcImportVCardActivity
+import com.android.contacts.ui.vcard.nfc.NfcImportVCardActivity
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
