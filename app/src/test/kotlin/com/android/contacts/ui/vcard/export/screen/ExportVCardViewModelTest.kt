@@ -62,7 +62,7 @@ internal class ExportVCardViewModelTest {
             )
 
             viewModel.effects.test {
-                viewModel.onResume()
+                viewModel.onAction(Action.ScreenResumed)
                 advanceUntilIdle()
                 assertEquals(
                     "Dialog did not close when no modes are available",
@@ -83,7 +83,7 @@ internal class ExportVCardViewModelTest {
                     )
                 },
             )
-            viewModel.onResume()
+            viewModel.onAction(Action.ScreenResumed)
             advanceUntilIdle()
 
             assertEquals(
@@ -101,7 +101,7 @@ internal class ExportVCardViewModelTest {
             )
 
             viewModel.effects.test {
-                viewModel.onResume()
+                viewModel.onAction(Action.ScreenResumed)
                 advanceUntilIdle()
                 assertEquals(
                     "Permissions should have been requested",
@@ -119,7 +119,7 @@ internal class ExportVCardViewModelTest {
             )
 
             viewModel.effects.test {
-                viewModel.onResume()
+                viewModel.onAction(Action.ScreenResumed)
                 advanceUntilIdle()
                 assertEquals(
                     "Permissions should have been requested",
@@ -145,7 +145,7 @@ internal class ExportVCardViewModelTest {
                 isPermissionGranted = { true },
             )
 
-            viewModel.onResume()
+            viewModel.onAction(Action.ScreenResumed)
             advanceUntilIdle()
 
             assertTrue(viewModel.uiState.value.showModeDialog)
@@ -162,7 +162,7 @@ internal class ExportVCardViewModelTest {
                 resolveFileDisplayName = { filename },
             )
 
-            viewModel.onResume()
+            viewModel.onAction(Action.ScreenResumed)
             advanceUntilIdle()
             viewModel.onAction(Action.ModeSelected(ExportMode.SHARE_ALL))
             advanceUntilIdle()
@@ -185,7 +185,7 @@ internal class ExportVCardViewModelTest {
                 resolveFileDisplayName = { filename },
             )
 
-            viewModel.onResume()
+            viewModel.onAction(Action.ScreenResumed)
             advanceUntilIdle()
             repeat(3) {
                 viewModel.onAction(Action.ModeSelected(ExportMode.SHARE_ALL))
@@ -203,7 +203,7 @@ internal class ExportVCardViewModelTest {
             )
 
             viewModel.effects.test {
-                viewModel.onResume()
+                viewModel.onAction(Action.ScreenResumed)
                 advanceUntilIdle()
                 viewModel.onAction(Action.ModeSelected(ExportMode.VCARD_FILE))
                 advanceUntilIdle()
@@ -226,7 +226,7 @@ internal class ExportVCardViewModelTest {
                 resolveFileDisplayName = { filename },
             )
 
-            viewModel.onResume()
+            viewModel.onAction(Action.ScreenResumed)
             advanceUntilIdle()
             viewModel.onAction(Action.ModeSelected(ExportMode.VCARD_FILE))
             advanceUntilIdle()
@@ -252,7 +252,7 @@ internal class ExportVCardViewModelTest {
             )
 
             viewModel.effects.test {
-                viewModel.onResume()
+                viewModel.onAction(Action.ScreenResumed)
                 advanceUntilIdle()
                 viewModel.onAction(Action.ModeSelected(ExportMode.SHARE_ALL))
                 advanceUntilIdle()
@@ -275,7 +275,7 @@ internal class ExportVCardViewModelTest {
             )
 
             viewModel.effects.test {
-                viewModel.onResume()
+                viewModel.onAction(Action.ScreenResumed)
                 advanceUntilIdle()
                 viewModel.onAction(Action.ModeSelected(ExportMode.SHARE_ALL))
                 advanceUntilIdle()
@@ -297,7 +297,7 @@ internal class ExportVCardViewModelTest {
 
             viewModel.uiState.test {
                 viewModel.onAction(Action.PermissionRequestFinished)
-                viewModel.onResume()
+                viewModel.onAction(Action.ScreenResumed)
                 advanceUntilIdle()
 
                 assertTrue(expectMostRecentItem().showModeDialog)
@@ -320,7 +320,7 @@ internal class ExportVCardViewModelTest {
             )
 
             viewModel.uiState.test {
-                viewModel.onResume()
+                viewModel.onAction(Action.ScreenResumed)
                 advanceUntilIdle()
 
                 assertTrue(expectMostRecentItem().showModeDialog)
@@ -346,7 +346,7 @@ internal class ExportVCardViewModelTest {
             )
 
             viewModel.onAction(Action.FileSelected(fileUri))
-            viewModel.onResume()
+            viewModel.onAction(Action.ScreenResumed)
             advanceUntilIdle()
 
             verify { exportVCard(any()) }
@@ -369,7 +369,7 @@ internal class ExportVCardViewModelTest {
 
             viewModel.effects.test {
                 repeat(3) {
-                    viewModel.onResume()
+                    viewModel.onAction(Action.ScreenResumed)
                     advanceUntilIdle()
                 }
                 viewModel.onAction(Action.ModeSelected(ExportMode.VCARD_FILE))
@@ -387,7 +387,7 @@ internal class ExportVCardViewModelTest {
             )
 
             viewModel.effects.test {
-                viewModel.onResume()
+                viewModel.onAction(Action.ScreenResumed)
                 advanceUntilIdle()
                 assertEquals(Effect.Close, awaitItem())
             }

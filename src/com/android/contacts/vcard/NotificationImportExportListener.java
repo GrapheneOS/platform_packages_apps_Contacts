@@ -57,7 +57,7 @@ public class NotificationImportExportListener implements VCardImportExportListen
      * Use a different tag from {@link #DEFAULT_NOTIFICATION_TAG} so that failures do not get
      * replaced by other notifications and vice-versa.
      */
-    /* package */ static final String FAILURE_NOTIFICATION_TAG = "VCardServiceFailure";
+    public static final String FAILURE_NOTIFICATION_TAG = "VCardServiceFailure";
 
     private final NotificationManager mNotificationManager;
     private final Context mContext;
@@ -300,8 +300,7 @@ public class NotificationImportExportListener implements VCardImportExportListen
      * @param context
      * @param reason  The reason why the import has failed. Shown in description field.
      */
-    /* package */
-    static Notification constructImportFailureNotification(
+    public static Notification constructImportFailureNotification(
             Context context, String reason) {
         ContactsNotificationChannelsUtil.createDefaultChannel(context);
         return new NotificationCompat.Builder(context,

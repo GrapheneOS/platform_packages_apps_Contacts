@@ -4667,17 +4667,6 @@
 
     <issue
         id="StaticFieldLeak"
-        message="This `AsyncTask` class should be static or leaks might occur (com.android.contacts.vcard.NfcImportVCardActivity.ImportTask)"
-        errorLine1="    /* package */ class ImportTask extends AsyncTask&lt;VCardService, Void, ImportRequest> {"
-        errorLine2="                        ~~~~~~~~~~">
-        <location
-            file="${:app*debug*MAIN*sourceProvider*0*javaDir*1}/com/android/contacts/vcard/NfcImportVCardActivity.java"
-            line="76"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="StaticFieldLeak"
         message="This field leaks a context object"
         errorLine1="        private final TextView mTextView;"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">

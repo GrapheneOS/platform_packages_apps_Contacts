@@ -1,12 +1,11 @@
 package com.android.contacts.data.contactdetails.repository
 
 import android.app.Activity
-import android.content.ContentResolver
+import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.content.Loader
-import android.database.MatrixCursor
 import android.net.Uri
 import android.provider.ContactsContract.CommonDataKinds.Organization
 import android.provider.ContactsContract.Contacts
@@ -21,6 +20,7 @@ import com.android.contacts.data.contactdetails.mapper.ContactDetailsMapper
 import com.android.contacts.data.contactdetails.model.ContactDetailsResult
 import com.android.contacts.data.contactdetails.model.DirectoryContactPrefill
 import com.android.contacts.data.contactdetails.source.ContactLoaderSource
+import com.android.contacts.data.contacts.repository.RawContactsRepository
 import com.android.contacts.model.Contact
 import com.android.contacts.model.ContactLoader
 import com.android.contacts.model.RawContact
@@ -28,6 +28,7 @@ import com.android.contacts.quickcontact.InvisibleContactUtil
 import com.android.contacts.tests.factory.contactDetails
 import com.google.common.collect.ImmutableList
 import io.mockk.Runs
+import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.just
 import io.mockk.mockk
@@ -56,7 +57,7 @@ internal class ContactDetailsRepositoryImplTest {
 
     private val contactLoaderSource = mockk<ContactLoaderSource>()
     private val contactDetailsMapper = mockk<ContactDetailsMapper>()
-    private val contentResolver = mockk<ContentResolver>(relaxed = true)
+    private val rawContactsRepository = mockk<RawContactsRepository>()
     private val contactLoader = mockk<ContactLoader>(relaxed = true)
     private val listenerSlot = slot<Loader.OnLoadCompleteListener<Contact>>()
     private val serviceIntentSlot = slot<Intent>()
@@ -66,7 +67,7 @@ internal class ContactDetailsRepositoryImplTest {
         context = context,
         contactLoaderSource = contactLoaderSource,
         contactDetailsMapper = contactDetailsMapper,
-        contentResolver = contentResolver,
+        rawContactsRepository = rawContactsRepository,
         ioDispatcher = UnconfinedTestDispatcher(),
         mainDispatcher = UnconfinedTestDispatcher(),
     )
@@ -374,13 +375,12 @@ internal class ContactDetailsRepositoryImplTest {
         contactId: Long,
         lookupKey: String,
     ) {
-        val cursor = MatrixCursor(arrayOf(RawContacts.CONTACT_ID, Contacts.LOOKUP_KEY))
-        cursor.addRow(arrayOf<Any>(contactId, lookupKey))
-        every { contentResolver.query(any(), any(), any(), any(), any()) } returns cursor
+        coEvery { rawContactsRepository.getContactLookupUri(LEGACY_RAW_CONTACT_URI) } returns
+            Contacts.getLookupUri(contactId, lookupKey)
     }
 
     private fun givenNoLookupRow() {
-        every { contentResolver.query(any(), any(), any(), any(), any()) } returns null
+        coEvery { rawContactsRepository.getContactLookupUri(LEGACY_RAW_CONTACT_URI) } returns null
     }
 
     private fun deliver(contact: Contact) {
@@ -437,6 +437,7 @@ internal class ContactDetailsRepositoryImplTest {
     private companion object {
         val LOOKUP_URI: Uri = Uri.parse("content://com.android.contacts/contacts/lookup/key/7")
         val LEGACY_URI: Uri = Uri.parse("content://contacts/people/7")
+        val LEGACY_RAW_CONTACT_URI: Uri = ContentUris.withAppendedId(RawContacts.CONTENT_URI, 7)
 
         val MAPPED_DETAILS = contactDetails(lookupUri = LOOKUP_URI)
     }

@@ -2,7 +2,6 @@ package com.android.contacts.data.contactdetails.repository
 
 import android.accounts.Account
 import android.app.Activity
-import android.content.ContentResolver
 import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
@@ -21,6 +20,7 @@ import com.android.contacts.data.contactdetails.model.ContactDetailsResult
 import com.android.contacts.data.contactdetails.model.DirectoryContactPrefill
 import com.android.contacts.data.contactdetails.model.LoadedContact
 import com.android.contacts.data.contactdetails.source.ContactLoaderSource
+import com.android.contacts.data.contacts.repository.RawContactsRepository
 import com.android.contacts.di.core.IoDispatcher
 import com.android.contacts.di.core.MainDispatcher
 import com.android.contacts.model.Contact
@@ -55,7 +55,7 @@ internal class ContactDetailsRepositoryImpl @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val contactLoaderSource: ContactLoaderSource,
     private val contactDetailsMapper: ContactDetailsMapper,
-    private val contentResolver: ContentResolver,
+    private val rawContactsRepository: RawContactsRepository,
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
     @param:MainDispatcher private val mainDispatcher: CoroutineDispatcher,
 ) : ContactDetailsRepository {
@@ -161,7 +161,7 @@ internal class ContactDetailsRepositoryImpl @Inject constructor(
         loader.reset()
     }
 
-    private fun toContactLookupUri(lookupUri: Uri): Uri? {
+    private suspend fun toContactLookupUri(lookupUri: Uri): Uri? {
         if (lookupUri.authority != LegacyContacts.AUTHORITY) {
             return lookupUri
         }
@@ -169,7 +169,7 @@ internal class ContactDetailsRepositoryImpl @Inject constructor(
         val rawContactId = ContentUris.parseId(lookupUri)
         val rawContactUri = ContentUris.withAppendedId(RawContacts.CONTENT_URI, rawContactId)
 
-        return RawContacts.getContactLookupUri(contentResolver, rawContactUri)
+        return rawContactsRepository.getContactLookupUri(rawContactUri)
     }
 
     private fun toResult(

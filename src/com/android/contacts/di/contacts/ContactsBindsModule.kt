@@ -4,6 +4,8 @@ import com.android.contacts.data.contacts.repository.ContactsRepository
 import com.android.contacts.data.contacts.repository.ContactsRepositoryImpl
 import com.android.contacts.data.contacts.repository.DirectoriesRepository
 import com.android.contacts.data.contacts.repository.DirectoriesRepositoryImpl
+import com.android.contacts.data.contacts.repository.RawContactsRepository
+import com.android.contacts.data.contacts.repository.RawContactsRepositoryImpl
 import com.android.contacts.domain.accounts.mapper.ContactsAccountFilterMapper
 import com.android.contacts.domain.accounts.mapper.ContactsAccountFilterMapperImpl
 import com.android.contacts.domain.contacts.mapper.ContactDirectoryMapper
@@ -95,6 +97,12 @@ internal abstract class ContactsBindsModule {
     abstract fun bindDirectoriesRepository(
         impl: DirectoriesRepositoryImpl,
     ): DirectoriesRepository
+
+    @Binds
+    @Reusable
+    abstract fun bindRawContactsRepository(
+        impl: RawContactsRepositoryImpl,
+    ): RawContactsRepository
 
     @Binds
     @Reusable

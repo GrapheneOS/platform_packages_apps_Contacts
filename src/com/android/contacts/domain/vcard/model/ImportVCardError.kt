@@ -4,5 +4,6 @@ internal enum class ImportVCardError {
     OutOfMemory,
     Io,
     NotSupported,
+    Rejected,
     Unknown,
 }

@@ -194,33 +194,6 @@ public abstract class AccountTypeManager {
             };
 
     /**
-     * Returns the list of all accounts (if contactWritableOnly is false) or just the list of
-     * contact writable accounts (if contactWritableOnly is true).
-     *
-     * <p>TODO(mhagerott) delete this method. It's left in place to prevent build breakages when
-     * this change is automerged. Usages of this method in downstream branches should be replaced
-     * with an asynchronous account loading pattern
-     */
-    public List<AccountWithDataSet> getAccounts(boolean contactWritableOnly) {
-        return contactWritableOnly
-                ? blockForWritableAccounts()
-                : AccountInfo.extractAccounts(Futures.getUnchecked(getAccountsAsync()));
-    }
-
-    /**
-     * Returns all contact writable accounts
-     *
-     * <p>In general this method should be avoided. It exists to support some legacy usages of
-     * accounts in infrequently used features where refactoring to asynchronous loading is not
-     * justified. The chance that this will actually block is pretty low if the app has been
-     * launched previously
-     */
-    public List<AccountWithDataSet> blockForWritableAccounts() {
-        return AccountInfo.extractAccounts(
-                Futures.getUnchecked(filterAccountsAsync(AccountFilter.CONTACTS_WRITABLE)));
-    }
-
-    /**
      * Loads accounts in background and returns future that will complete with list of all accounts
      */
     public abstract ListenableFuture<List<AccountInfo>> getAccountsAsync();

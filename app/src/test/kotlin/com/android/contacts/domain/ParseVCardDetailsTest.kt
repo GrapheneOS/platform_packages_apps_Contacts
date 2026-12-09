@@ -61,6 +61,25 @@ class ParseVCardDetailsTest {
         }
 
     @Test
+    fun individualVCard21FromBytes() =
+        runTest {
+            val details = buildSubject()(VCARD21.toByteArray())
+
+            assertEquals(VCardVersion.V21, details.version)
+            assertEquals(VCardConfig.VCARD_TYPE_V21_GENERIC, details.estimatedType)
+            assertEquals(null, details.estimatedCharset)
+            assertEquals(1, details.entryCount)
+        }
+
+    @Test
+    fun textWithoutVCardFromBytesHasNoEntries() =
+        runTest {
+            val details = buildSubject()("This is not a vCard".toByteArray())
+
+            assertEquals(0, details.entryCount)
+        }
+
+    @Test
     @Ignore("The V3.0 parser is failing to detect the entry count")
     fun individualVCard30() =
         runTest {

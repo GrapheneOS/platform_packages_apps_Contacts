@@ -15,14 +15,19 @@ import com.android.vcard.VCardSourceDetector
 import com.android.vcard.exception.VCardException
 import com.android.vcard.exception.VCardNestedException
 import com.android.vcard.exception.VCardVersionException
+import java.io.ByteArrayInputStream
 import java.io.IOException
+import java.io.InputStream
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 
-internal fun interface ParseVCardDetails {
+internal interface ParseVCardDetails {
     @Throws(VCardException::class, IOException::class, OutOfMemoryError::class)
     suspend operator fun invoke(uri: Uri): VCardDetails?
+
+    @Throws(VCardException::class, IOException::class, OutOfMemoryError::class)
+    suspend operator fun invoke(data: ByteArray): VCardDetails?
 }
 
 internal class ParseVCardDetailsImpl @Inject constructor(
@@ -30,10 +35,20 @@ internal class ParseVCardDetailsImpl @Inject constructor(
     @param:IoDispatcher private val coroutineDispatcher: CoroutineDispatcher,
 ) : ParseVCardDetails {
     override suspend fun invoke(uri: Uri): VCardDetails {
+        return parse { contentResolver.openInputStream(uri) }
+    }
+
+    override suspend fun invoke(data: ByteArray): VCardDetails {
+        return parse { ByteArrayInputStream(data) }
+    }
+
+    private suspend fun parse(openInputStream: () -> InputStream?): VCardDetails {
         return withContext(coroutineDispatcher) {
             buildParsers()
-                .firstNotNullOfOrNull { (version, parser) -> getDetails(version, parser, uri) }
-                ?: throw VCardException("vCard with unspported version.")
+                .firstNotNullOfOrNull { (version, parser) ->
+                    getDetails(version, parser, openInputStream)
+                }
+                ?: throw VCardException("vCard with unsupported version.")
         }
     }
 
@@ -48,10 +63,10 @@ internal class ParseVCardDetailsImpl @Inject constructor(
     private fun getDetails(
         version: VCardVersion,
         parser: VCardParser,
-        uri: Uri,
+        openInputStream: () -> InputStream?,
     ): VCardDetails? {
         return try {
-            contentResolver.openInputStream(uri)?.use { inputStream ->
+            openInputStream()?.use { inputStream ->
                 val counter = VCardEntryCounter()
                 val detector = VCardSourceDetector()
                 parser.addInterpreter(counter)
