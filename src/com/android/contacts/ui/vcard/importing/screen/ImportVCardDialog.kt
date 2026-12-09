@@ -40,7 +40,7 @@ internal fun ImportVCardDialog(
     )
 
     LifecycleEventEffect(event = Lifecycle.Event.ON_RESUME) {
-        screenModel.onResume()
+        screenModel.onAction(ImportVCardAction.ScreenResumed)
     }
 }
 

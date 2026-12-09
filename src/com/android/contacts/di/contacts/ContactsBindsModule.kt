@@ -4,8 +4,8 @@ import com.android.contacts.data.contacts.repository.ContactsRepository
 import com.android.contacts.data.contacts.repository.ContactsRepositoryImpl
 import com.android.contacts.data.contacts.repository.DirectoriesRepository
 import com.android.contacts.data.contacts.repository.DirectoriesRepositoryImpl
-import com.android.contacts.data.contacts.repository.RawContactsRepository
-import com.android.contacts.data.contacts.repository.RawContactsRepositoryImpl
+import com.android.contacts.data.rawcontacts.repository.RawContactsRepository
+import com.android.contacts.data.rawcontacts.repository.RawContactsRepositoryImpl
 import com.android.contacts.domain.accounts.mapper.ContactsAccountFilterMapper
 import com.android.contacts.domain.accounts.mapper.ContactsAccountFilterMapperImpl
 import com.android.contacts.domain.contacts.mapper.ContactDirectoryMapper

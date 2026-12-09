@@ -1,5 +1,6 @@
 package com.android.contacts.domain
 
+import android.net.Uri
 import app.cash.turbine.test
 import com.android.contacts.domain.vcard.model.ImportVCardError as Error
 import com.android.contacts.domain.vcard.model.VCardDetails
@@ -48,7 +49,7 @@ class ImportVCardsTest {
         runTest {
             val account = AccountModelFactory.build()
             val source = ImportVCardSourceFactory.build()
-            coEvery { parseVCardDetails.invoke(any()) } throws VCardException("")
+            coEvery { parseVCardDetails.invoke(any<Uri>()) } throws VCardException("")
 
             buildSubject()(account, listOf(source)).test {
                 assertEquals(Error.NotSupported, awaitItem())
@@ -70,7 +71,7 @@ class ImportVCardsTest {
                 version = VCardVersion.V21,
                 entryCount = 1,
             )
-            coEvery { parseVCardDetails.invoke(any()) } returns details
+            coEvery { parseVCardDetails.invoke(any<Uri>()) } returns details
             val vCardService = mockk<VCardService>()
             val requestsSlot = slot<List<ImportRequest>>()
             every { vCardServiceRunner.invoke() } returns MutableStateFlow(vCardService)

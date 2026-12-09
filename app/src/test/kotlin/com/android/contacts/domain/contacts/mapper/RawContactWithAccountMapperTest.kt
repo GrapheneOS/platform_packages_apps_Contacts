@@ -1,6 +1,6 @@
 package com.android.contacts.domain.contacts.mapper
 
-import com.android.contacts.data.contacts.model.RawContact
+import com.android.contacts.data.rawcontacts.model.RawContact
 import com.android.contacts.domain.accounts.mapper.AccountDisplayModelMapper
 import com.android.contacts.model.AccountTypeManager
 import com.android.contacts.model.account.AccountInfo

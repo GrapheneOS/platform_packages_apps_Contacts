@@ -1,6 +1,6 @@
 package com.android.contacts.tests.factory
 
-import com.android.contacts.data.contacts.model.RawContact
+import com.android.contacts.data.rawcontacts.model.RawContact
 
 internal object RawContactFactory {
     fun build(

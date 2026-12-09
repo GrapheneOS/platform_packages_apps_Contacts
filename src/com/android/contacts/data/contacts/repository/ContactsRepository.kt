@@ -4,8 +4,6 @@ import com.android.contacts.data.contacts.delegate.GetContactDataValuesRepositor
 import com.android.contacts.data.contacts.delegate.GetContactDataValuesRepositoryDelegateImpl
 import com.android.contacts.data.contacts.delegate.GetContactsCountDelegate
 import com.android.contacts.data.contacts.delegate.GetContactsCountDelegateImpl
-import com.android.contacts.data.contacts.delegate.LoadRawContactsRepositoryDelegate
-import com.android.contacts.data.contacts.delegate.LoadRawContactsRepositoryDelegateImpl
 import com.android.contacts.data.contacts.delegate.LookupContactsRepositoryDelegate
 import com.android.contacts.data.contacts.delegate.LookupContactsRepositoryDelegateImpl
 import com.android.contacts.data.contacts.delegate.QueryContactDataRepositoryDelegate
@@ -23,7 +21,6 @@ import javax.inject.Inject
 internal interface ContactsRepository :
     GetContactDataValuesRepositoryDelegate,
     GetContactsCountDelegate,
-    LoadRawContactsRepositoryDelegate,
     LookupContactsRepositoryDelegate,
     QueryContactDataRepositoryDelegate,
     QueryContactsRepositoryDelegate,
@@ -34,7 +31,6 @@ internal interface ContactsRepository :
 internal class ContactsRepositoryImpl @Inject constructor(
     private val getContactDataValuesDelegateImpl: GetContactDataValuesRepositoryDelegateImpl,
     private val getContactsCountDelegateImpl: GetContactsCountDelegateImpl,
-    private val loadRawContactsRepositoryDelegateImpl: LoadRawContactsRepositoryDelegateImpl,
     private val lookupContactsRepositoryDelegateImpl: LookupContactsRepositoryDelegateImpl,
     private val queryContactDataRepositoryDelegateImpl: QueryContactDataRepositoryDelegateImpl,
     private val queryContactsRepositoryDelegateImpl: QueryContactsRepositoryDelegateImpl,
@@ -45,7 +41,6 @@ internal class ContactsRepositoryImpl @Inject constructor(
 ) : ContactsRepository,
     GetContactDataValuesRepositoryDelegate by getContactDataValuesDelegateImpl,
     GetContactsCountDelegate by getContactsCountDelegateImpl,
-    LoadRawContactsRepositoryDelegate by loadRawContactsRepositoryDelegateImpl,
     LookupContactsRepositoryDelegate by lookupContactsRepositoryDelegateImpl,
     QueryContactDataRepositoryDelegate by queryContactDataRepositoryDelegateImpl,
     QueryContactsRepositoryDelegate by queryContactsRepositoryDelegateImpl,

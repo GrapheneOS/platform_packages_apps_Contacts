@@ -8,6 +8,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.android.contacts.ui.core.CollectEvents
+import com.android.contacts.ui.vcard.export.screen.model.ExportVCardAction
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -25,6 +26,6 @@ internal fun ExportVCardDialog(
     )
 
     LifecycleEventEffect(event = Lifecycle.Event.ON_RESUME) {
-        screenModel.onResume()
+        screenModel.onAction(ExportVCardAction.ScreenResumed)
     }
 }
