@@ -1,8 +1,8 @@
 package com.android.contacts.domain.contacts.usecase
 
 import android.net.Uri
-import com.android.contacts.data.contacts.model.RawContactsMetadata
-import com.android.contacts.data.contacts.repository.ContactsRepository
+import com.android.contacts.data.rawcontacts.model.RawContactsMetadata
+import com.android.contacts.data.rawcontacts.repository.RawContactsRepository
 import com.android.contacts.domain.contacts.mapper.RawContactWithAccountMapper
 import com.android.contacts.domain.contacts.model.RawContactsResult
 import javax.inject.Inject
@@ -17,7 +17,7 @@ internal fun interface LoadRawContacts {
 }
 
 internal class LoadRawContactsImpl @Inject constructor(
-    private val contactsRepository: ContactsRepository,
+    private val rawContactsRepository: RawContactsRepository,
     private val rawContactWithAccountMapper: RawContactWithAccountMapper,
 ) : LoadRawContacts {
 
@@ -25,7 +25,7 @@ internal class LoadRawContactsImpl @Inject constructor(
         contactUri: Uri,
         onlyWritable: Boolean,
     ): Flow<RawContactsResult?> {
-        return contactsRepository
+        return rawContactsRepository
             .loadRawContacts(contactUri)
             .map { metadata -> buildResult(metadata, onlyWritable) }
     }

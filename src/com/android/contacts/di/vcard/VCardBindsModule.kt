@@ -12,6 +12,8 @@ import com.android.contacts.domain.vcard.usecase.ExportVCard
 import com.android.contacts.domain.vcard.usecase.ExportVCardImpl
 import com.android.contacts.domain.vcard.usecase.GetExportConfig
 import com.android.contacts.domain.vcard.usecase.GetExportConfigImpl
+import com.android.contacts.domain.vcard.usecase.ImportNfcVCards
+import com.android.contacts.domain.vcard.usecase.ImportNfcVCardsImpl
 import com.android.contacts.domain.vcard.usecase.ImportVCards
 import com.android.contacts.domain.vcard.usecase.ImportVCardsImpl
 import com.android.contacts.domain.vcard.usecase.ParseVCardDetails
@@ -65,6 +67,12 @@ internal abstract class VCardBindsModule {
     abstract fun bindGetExportConfig(
         impl: GetExportConfigImpl,
     ): GetExportConfig
+
+    @Binds
+    @Reusable
+    abstract fun bindImportNfcVCard(
+        impl: ImportNfcVCardsImpl,
+    ): ImportNfcVCards
 
     @Binds
     @Reusable

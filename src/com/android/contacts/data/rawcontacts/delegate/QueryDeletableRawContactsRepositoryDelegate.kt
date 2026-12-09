@@ -1,10 +1,10 @@
-package com.android.contacts.data.contacts.delegate
+package com.android.contacts.data.rawcontacts.delegate
 
 import android.content.ContentResolver
 import android.provider.ContactsContract.Contacts
 import android.provider.ContactsContract.RawContacts
 import androidx.annotation.VisibleForTesting
-import com.android.contacts.data.contacts.model.DeletableRawContact
+import com.android.contacts.data.rawcontacts.model.DeletableRawContact
 import com.android.contacts.di.core.IoDispatcher
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher

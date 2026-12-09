@@ -1,4 +1,4 @@
-package com.android.contacts.data.contacts.model
+package com.android.contacts.data.rawcontacts.model
 
 internal data class DeletableRawContact(
     val id: Long,

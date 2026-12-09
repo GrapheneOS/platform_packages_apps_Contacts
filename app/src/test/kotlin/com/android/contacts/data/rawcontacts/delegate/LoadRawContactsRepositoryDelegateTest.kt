@@ -1,4 +1,4 @@
-package com.android.contacts.data.contacts.delegate
+package com.android.contacts.data.rawcontacts.delegate
 
 import android.content.ContentResolver
 import android.database.ContentObserver

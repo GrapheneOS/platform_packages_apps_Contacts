@@ -1,8 +1,8 @@
 package com.android.contacts.domain.contacts.usecase
 
 import androidx.core.net.toUri
-import com.android.contacts.data.contacts.model.RawContactsMetadata
-import com.android.contacts.data.contacts.repository.ContactsRepository
+import com.android.contacts.data.rawcontacts.model.RawContactsMetadata
+import com.android.contacts.data.rawcontacts.repository.RawContactsRepository
 import com.android.contacts.domain.contacts.mapper.RawContactWithAccountMapper
 import com.android.contacts.domain.contacts.model.RawContactWithAccount
 import com.android.contacts.tests.factory.AccountDisplayModelFactory
@@ -26,17 +26,17 @@ import org.robolectric.RobolectricTestRunner
 @RunWith(RobolectricTestRunner::class)
 internal class LoadRawContactsTest {
 
-    private val contactsRepository = mockk<ContactsRepository>(relaxed = true)
+    private val rawContactsRepository = mockk<RawContactsRepository>(relaxed = true)
     private val rawContactWithAccountMapper = mockk<RawContactWithAccountMapper>(relaxed = true)
 
     private val subject: LoadRawContacts = LoadRawContactsImpl(
-        contactsRepository = contactsRepository,
+        rawContactsRepository = rawContactsRepository,
         rawContactWithAccountMapper = rawContactWithAccountMapper,
     )
 
     @Test
     fun whenLoadIsNull_returnsNull() = runTest {
-        every { contactsRepository.loadRawContacts(any()) } returns flowOf(null)
+        every { rawContactsRepository.loadRawContacts(any()) } returns flowOf(null)
 
         assertNull(subject("".toUri(), false).first())
     }
@@ -48,7 +48,7 @@ internal class LoadRawContactsTest {
             isUserProfile = true,
             rawContacts = emptyList(),
         )
-        every { contactsRepository.loadRawContacts(any()) } returns flowOf(metadata)
+        every { rawContactsRepository.loadRawContacts(any()) } returns flowOf(metadata)
         val uri = "content://contact/1".toUri()
 
         val result = subject(uri, false).first()!!
@@ -69,7 +69,7 @@ internal class LoadRawContactsTest {
             isUserProfile = true,
             rawContacts = listOf(contact),
         )
-        every { contactsRepository.loadRawContacts(any()) } returns flowOf(metadata)
+        every { rawContactsRepository.loadRawContacts(any()) } returns flowOf(metadata)
 
         val result = subject("".toUri(), false).first()!!
 
@@ -96,7 +96,7 @@ internal class LoadRawContactsTest {
             isUserProfile = true,
             rawContacts = listOf(contact1, contact2),
         )
-        every { contactsRepository.loadRawContacts(any()) } returns flowOf(metadata)
+        every { rawContactsRepository.loadRawContacts(any()) } returns flowOf(metadata)
 
         val result = subject("".toUri(), true).first()!!
 

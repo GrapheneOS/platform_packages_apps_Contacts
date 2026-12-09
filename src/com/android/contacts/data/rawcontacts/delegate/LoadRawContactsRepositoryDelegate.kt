@@ -1,12 +1,12 @@
-package com.android.contacts.data.contacts.delegate
+package com.android.contacts.data.rawcontacts.delegate
 
 import android.content.ContentResolver
 import android.database.Cursor
 import android.net.Uri
 import android.provider.ContactsContract
 import androidx.annotation.VisibleForTesting
-import com.android.contacts.data.contacts.model.RawContact
-import com.android.contacts.data.contacts.model.RawContactsMetadata
+import com.android.contacts.data.rawcontacts.model.RawContact
+import com.android.contacts.data.rawcontacts.model.RawContactsMetadata
 import com.android.contacts.di.core.IoDispatcher
 import com.android.contacts.util.core.observeContentUri
 import javax.inject.Inject

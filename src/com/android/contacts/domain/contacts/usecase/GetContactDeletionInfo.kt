@@ -4,8 +4,8 @@ import android.content.ContentUris
 import android.net.Uri
 import android.provider.ContactsContract.Contacts
 import android.util.Log
-import com.android.contacts.data.contacts.model.DeletableRawContact
-import com.android.contacts.data.contacts.repository.RawContactsRepository
+import com.android.contacts.data.rawcontacts.model.DeletableRawContact
+import com.android.contacts.data.rawcontacts.repository.RawContactsRepository
 import com.android.contacts.data.settings.model.DisplayOrder
 import com.android.contacts.data.settings.repository.DisplaySettingsRepository
 import com.android.contacts.domain.contacts.model.ContactDeletionInfo

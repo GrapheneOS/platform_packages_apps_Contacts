@@ -33,7 +33,6 @@ internal interface ImportVCardScreenModel {
     val effects: Flow<ImportVCardEffect>
     val uiState: StateFlow<ImportVCardUiState>
 
-    fun onResume()
     fun onAction(action: ImportVCardAction)
 }
 
@@ -67,18 +66,9 @@ internal class ImportVCardViewModel @Inject constructor(
             savedStateHandle[KEY_ACCOUNT] = value
         }
 
-    override fun onResume() {
-        if (hasResumedOnce) return
-        hasResumedOnce = true
-        if (arePermissionsGranted()) {
-            onPermissionsGranted()
-        } else {
-            emitEffect(ImportVCardEffect.RequestPermissions(PERMISSIONS_REQUIRED))
-        }
-    }
-
     override fun onAction(action: ImportVCardAction) {
         when (action) {
+            ImportVCardAction.ScreenResumed -> onScreenResumed()
             ImportVCardAction.PermissionRequestFinished -> onPermissionRequestFinished()
             is ImportVCardAction.FilesSelected -> onFilesSelected(action.uris)
             is ImportVCardAction.AccountSelected -> onAccountSelected(action.account)
@@ -89,6 +79,16 @@ internal class ImportVCardViewModel @Inject constructor(
 
     private fun emitEffect(effect: ImportVCardEffect) {
         _effects.trySend(effect)
+    }
+
+    private fun onScreenResumed() {
+        if (hasResumedOnce) return
+        hasResumedOnce = true
+        if (arePermissionsGranted()) {
+            onPermissionsGranted()
+        } else {
+            emitEffect(ImportVCardEffect.RequestPermissions(PERMISSIONS_REQUIRED))
+        }
     }
 
     private fun arePermissionsGranted(): Boolean {

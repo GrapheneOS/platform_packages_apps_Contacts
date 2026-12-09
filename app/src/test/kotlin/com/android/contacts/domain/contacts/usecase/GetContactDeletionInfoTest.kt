@@ -2,8 +2,8 @@ package com.android.contacts.domain.contacts.usecase
 
 import android.content.ContentUris
 import android.provider.ContactsContract.Contacts
-import com.android.contacts.data.contacts.model.DeletableRawContact
-import com.android.contacts.data.contacts.repository.RawContactsRepository
+import com.android.contacts.data.rawcontacts.model.DeletableRawContact
+import com.android.contacts.data.rawcontacts.repository.RawContactsRepository
 import com.android.contacts.data.settings.model.DisplayOrder
 import com.android.contacts.data.settings.model.DisplaySettings
 import com.android.contacts.data.settings.model.PhoneticNameDisplay

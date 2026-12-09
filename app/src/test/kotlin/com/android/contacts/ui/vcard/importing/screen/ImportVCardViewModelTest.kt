@@ -42,7 +42,7 @@ internal class ImportVCardViewModelTest {
             )
 
             viewModel.effects.test {
-                viewModel.onResume()
+                viewModel.onAction(Action.ScreenResumed)
                 advanceUntilIdle()
 
                 assertEquals(
@@ -60,7 +60,7 @@ internal class ImportVCardViewModelTest {
             )
 
             viewModel.effects.test {
-                viewModel.onResume()
+                viewModel.onAction(Action.ScreenResumed)
                 advanceUntilIdle()
                 assertEquals(Effect.SelectFiles, awaitItem())
             }
@@ -83,7 +83,7 @@ internal class ImportVCardViewModelTest {
             )
 
             viewModel.effects.test {
-                viewModel.onResume()
+                viewModel.onAction(Action.ScreenResumed)
                 advanceUntilIdle()
                 assertEquals(Effect.SelectAccount, awaitItem())
             }
@@ -98,7 +98,7 @@ internal class ImportVCardViewModelTest {
             val viewModel = createViewModel()
 
             viewModel.effects.test {
-                viewModel.onResume()
+                viewModel.onAction(Action.ScreenResumed)
                 advanceUntilIdle()
                 assertEquals(Effect.SelectFiles, awaitItem())
                 viewModel.onAction(Action.FilesSelected(emptyList()))
@@ -121,7 +121,7 @@ internal class ImportVCardViewModelTest {
             )
 
             viewModel.effects.test {
-                viewModel.onResume()
+                viewModel.onAction(Action.ScreenResumed)
                 advanceUntilIdle()
                 assertEquals(Effect.SelectFiles, awaitItem())
                 viewModel.onAction(Action.FilesSelected(listOf(source.uri)))
@@ -144,7 +144,7 @@ internal class ImportVCardViewModelTest {
             )
 
             viewModel.effects.test {
-                viewModel.onResume()
+                viewModel.onAction(Action.ScreenResumed)
                 advanceUntilIdle()
                 assertEquals(Effect.SelectAccount, awaitItem())
                 viewModel.onAction(Action.AccountSelected(null))
@@ -172,7 +172,7 @@ internal class ImportVCardViewModelTest {
             )
 
             viewModel.effects.test {
-                viewModel.onResume()
+                viewModel.onAction(Action.ScreenResumed)
                 advanceUntilIdle()
                 assertEquals(Effect.Close, awaitItem())
             }
@@ -200,7 +200,7 @@ internal class ImportVCardViewModelTest {
             )
 
             viewModel.effects.test {
-                viewModel.onResume()
+                viewModel.onAction(Action.ScreenResumed)
                 advanceUntilIdle()
                 assertEquals(Effect.ShowImportError(error), awaitItem())
                 assertEquals(Effect.Close, awaitItem())

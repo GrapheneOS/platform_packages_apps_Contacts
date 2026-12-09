@@ -1,10 +1,10 @@
-package com.android.contacts.data.contacts.delegate
+package com.android.contacts.data.rawcontacts.delegate
 
 import android.content.ContentResolver
 import android.database.MatrixCursor
 import android.provider.ContactsContract.Contacts
 import android.provider.ContactsContract.RawContacts
-import com.android.contacts.data.contacts.model.DeletableRawContact
+import com.android.contacts.data.rawcontacts.model.DeletableRawContact
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
