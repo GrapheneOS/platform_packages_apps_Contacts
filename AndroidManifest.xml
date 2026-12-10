@@ -380,6 +380,12 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".ui.editor.contact.ContactEditorActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Compose"
+            android:windowSoftInputMode="adjustResize" />
+
         <!-- Keep support for apps that expect the Compact editor -->
         <activity-alias
             android:name="com.android.contacts.activities.CompactContactEditorActivity"
