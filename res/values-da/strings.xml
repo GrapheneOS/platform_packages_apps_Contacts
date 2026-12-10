@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Denne kontakt er skrivebeskyttet. Vedkommende kan ikke slettes, men kun skjules."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Skjul kontakt"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Data om denne kontakt fra skrivebeskyttede konti bliver skjult, men ikke slettet."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Vil du slette denne kontakt?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Vil du slette de valgte kontakter?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Kontakter fra dine skrivebeskyttede konti kan ikke slettes, men de kan skjules."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"De kontakter, du vil slette, indeholder info fra flere konti. Info fra skrivebeskyttede konti skjules fremfor at blive slettet."</string>

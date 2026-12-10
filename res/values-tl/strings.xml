@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Read-only ang contact na ito. Hindi ito maaaring i-delete, ngunit maaari mo itong itago."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Itago ang Contact"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Itatago ang read-only na mga account sa contact na ito, hindi ide-delete."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"I-delete ang contact na ito?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"I-delete ang mga napiling contact?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Hindi maaaring i-delete ang mga contact mula sa mga read-only na account mo, ngunit maaaring itago ang mga ito."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"Ang mga contact na ide-delete ay may mga detalye mula sa maraming account. Itatago at hindi ide-delete ang mga detalye mula sa mga read-only na account."</string>

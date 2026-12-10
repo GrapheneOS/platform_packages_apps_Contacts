@@ -4,6 +4,8 @@ import com.android.contacts.data.contacts.repository.ContactsRepository
 import com.android.contacts.data.contacts.repository.ContactsRepositoryImpl
 import com.android.contacts.data.contacts.repository.DirectoriesRepository
 import com.android.contacts.data.contacts.repository.DirectoriesRepositoryImpl
+import com.android.contacts.data.contacts.repository.RawContactsRepository
+import com.android.contacts.data.contacts.repository.RawContactsRepositoryImpl
 import com.android.contacts.domain.accounts.mapper.ContactsAccountFilterMapper
 import com.android.contacts.domain.accounts.mapper.ContactsAccountFilterMapperImpl
 import com.android.contacts.domain.contacts.mapper.ContactDirectoryMapper
@@ -13,6 +15,8 @@ import com.android.contacts.domain.contacts.mapper.ContactItemMapperImpl
 import com.android.contacts.domain.contacts.mapper.RawContactWithAccountMapper
 import com.android.contacts.domain.contacts.mapper.RawContactWithAccountMapperImpl
 import com.android.contacts.domain.contacts.usecase.GetContact
+import com.android.contacts.domain.contacts.usecase.GetContactDeletionInfo
+import com.android.contacts.domain.contacts.usecase.GetContactDeletionInfoImpl
 import com.android.contacts.domain.contacts.usecase.GetContactImpl
 import com.android.contacts.domain.contacts.usecase.GetContactsForSelection
 import com.android.contacts.domain.contacts.usecase.GetContactsForSelectionImpl
@@ -98,6 +102,12 @@ internal abstract class ContactsBindsModule {
 
     @Binds
     @Reusable
+    abstract fun bindRawContactsRepository(
+        impl: RawContactsRepositoryImpl,
+    ): RawContactsRepository
+
+    @Binds
+    @Reusable
     abstract fun bindGetContact(
         impl: GetContactImpl,
     ): GetContact
@@ -113,6 +123,12 @@ internal abstract class ContactsBindsModule {
     abstract fun bindLoadRawContacts(
         impl: LoadRawContactsImpl,
     ): LoadRawContacts
+
+    @Binds
+    @Reusable
+    abstract fun bindGetContactDeletionInfo(
+        impl: GetContactDeletionInfoImpl,
+    ): GetContactDeletionInfo
 
     @Binds
     @Reusable

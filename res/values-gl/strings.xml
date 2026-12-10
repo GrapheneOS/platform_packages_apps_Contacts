@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Este contacto é de só lectura. Non se pode eliminar, pero podes ocultalo."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Ocultar contacto"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"As contas de só lectura neste contacto ocultaranse, pero non se eliminarán."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Queres eliminar este contacto?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Queres eliminar os contactos seleccionados?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Non se poden eliminar os contactos das túas contas de só lectura, pero poden ocultarse."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"Os contactos que se van eliminar teñen detalles de varias contas. Ocultaranse os detalles das contas de só lectura, pero non se eliminarán."</string>

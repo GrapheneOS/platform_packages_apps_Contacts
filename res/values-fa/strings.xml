@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"این مخاطب فقط‌خواندنی است. نمی‌توانید آن را حذف کنید اما می‌توانید پنهان کنید."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"پنهان کردن مخاطب"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"حساب‌های فقط‌خواندنی این مخاطب، پنهان هستند اما حذف نمی‌شوند."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"این مخاطب حذف شود؟"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"مخاطبین انتخاب‌شده حذف شوند؟"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"مخاطبین از حساب‌های فقط خواندنی شما قابل حذف نیستند، اما می‌توان آن‌ها را پنهان کرد."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"مخاطبینی که برای حذف انتخاب شده‌اند، جزئیاتی از چند حساب دارند. جزئیات از مخاطبین فقط خواندنی حذف نمی‌شود، بلکه پنهان می‌شود."</string>

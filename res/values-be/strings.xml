@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Гэты кантакт толькі для чытання. Яго немагчыма выдаліць, але вы можаце яго схаваць."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Схаваць кантакт"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Уліковыя запісы толькі для чытання ў гэтым кантакце будуць схаваны, а не выдалены."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Выдаліць гэты кантакт?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Выдаліць выбраныя кантакты?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Кантакты з уліковых запісаў, даступных толькі для чытання, нельга выдаліць, але іх можна схаваць."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"Кантакты на выдаленне змяшчаюць інфармацыю з некалькіх уліковых запісаў. Інфармацыя з уліковых запісаў, даступных толькі для чытання, будзе схавана, а не выдалена."</string>

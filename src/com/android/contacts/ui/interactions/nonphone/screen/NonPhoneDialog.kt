@@ -17,10 +17,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.android.contacts.R
 import com.android.contacts.ui.core.ContactsPreviewTheme
-import com.android.contacts.ui.interactions.nonphone.screen.model.NON_PHONE_ADD_TO_CONTACTS_BUTTON
-import com.android.contacts.ui.interactions.nonphone.screen.model.NON_PHONE_CLOSE_BUTTON
-import com.android.contacts.ui.interactions.nonphone.screen.model.NON_PHONE_DIALOG
-import com.android.contacts.ui.interactions.nonphone.screen.model.NON_PHONE_NUMBER
+import com.android.contacts.ui.interactions.nonphone.screen.model.NON_PHONE_ADD_TO_CONTACTS_BUTTON_TEST_TAG
+import com.android.contacts.ui.interactions.nonphone.screen.model.NON_PHONE_CLOSE_BUTTON_TEST_TAG
+import com.android.contacts.ui.interactions.nonphone.screen.model.NON_PHONE_DIALOG_TEST_TAG
+import com.android.contacts.ui.interactions.nonphone.screen.model.NON_PHONE_NUMBER_TEST_TAG
 import com.android.contacts.ui.interactions.nonphone.screen.model.NonPhoneAction as Action
 import com.android.contacts.ui.interactions.nonphone.screen.model.NonPhoneUiState as State
 
@@ -62,14 +62,14 @@ private fun NonPhoneDialogContent(
                     SelectionContainer {
                         Text(
                             text = uiState.phoneNumber,
-                            modifier = Modifier.testTag(NON_PHONE_NUMBER),
+                            modifier = Modifier.testTag(NON_PHONE_NUMBER_TEST_TAG),
                         )
                     }
                 },
                 confirmButton = {
                     TextButton(
                         onClick = { onAction(Action.AddToContactsClick) },
-                        modifier = Modifier.testTag(NON_PHONE_ADD_TO_CONTACTS_BUTTON),
+                        modifier = Modifier.testTag(NON_PHONE_ADD_TO_CONTACTS_BUTTON_TEST_TAG),
                     ) {
                         Text(stringResource(R.string.non_phone_add_to_contacts))
                     }
@@ -77,12 +77,12 @@ private fun NonPhoneDialogContent(
                 dismissButton = {
                     TextButton(
                         onClick = { onAction(Action.Dismiss) },
-                        modifier = Modifier.testTag(NON_PHONE_CLOSE_BUTTON),
+                        modifier = Modifier.testTag(NON_PHONE_CLOSE_BUTTON_TEST_TAG),
                     ) {
                         Text(stringResource(R.string.non_phone_close))
                     }
                 },
-                modifier = modifier.testTag(NON_PHONE_DIALOG),
+                modifier = modifier.testTag(NON_PHONE_DIALOG_TEST_TAG),
             )
         }
     }

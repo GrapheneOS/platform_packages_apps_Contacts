@@ -51,9 +51,9 @@ import com.android.contacts.ui.common.components.contactAvatarColorSeed
 import com.android.contacts.ui.common.components.contactAvatarLabel
 import com.android.contacts.ui.core.CollectEvents
 import com.android.contacts.ui.core.ContactsPreviewTheme
-import com.android.contacts.ui.interactions.callsubject.screen.model.CALL_SUBJECT_CALL_BUTTON
-import com.android.contacts.ui.interactions.callsubject.screen.model.CALL_SUBJECT_HISTORY_BUTTON
-import com.android.contacts.ui.interactions.callsubject.screen.model.CALL_SUBJECT_TEXT_FIELD
+import com.android.contacts.ui.interactions.callsubject.screen.model.CALL_SUBJECT_CALL_BUTTON_TEST_TAG
+import com.android.contacts.ui.interactions.callsubject.screen.model.CALL_SUBJECT_HISTORY_BUTTON_TEST_TAG
+import com.android.contacts.ui.interactions.callsubject.screen.model.CALL_SUBJECT_TEXT_FIELD_TEST_TAG
 import com.android.contacts.ui.interactions.callsubject.screen.model.CallSubjectAction as Action
 import com.android.contacts.ui.interactions.callsubject.screen.model.CallSubjectUiState as State
 import com.android.contacts.util.core.extension.limit
@@ -155,7 +155,7 @@ private fun CallButton(
 ) {
     TextButton(
         onClick = onClick,
-        modifier = modifier.testTag(CALL_SUBJECT_CALL_BUTTON),
+        modifier = modifier.testTag(CALL_SUBJECT_CALL_BUTTON_TEST_TAG),
     ) {
         Text(stringResource(R.string.send_and_call_button))
     }
@@ -257,7 +257,7 @@ private fun ExposedDropdownMenuBoxScope.SubjectTextField(
             if (isHistoryAvailable) {
                 IconButton(
                     onClick = onHistoryClick,
-                    modifier = Modifier.testTag(CALL_SUBJECT_HISTORY_BUTTON),
+                    modifier = Modifier.testTag(CALL_SUBJECT_HISTORY_BUTTON_TEST_TAG),
                 ) {
                     Icon(
                         imageVector = Icons.Default.History,
@@ -268,7 +268,7 @@ private fun ExposedDropdownMenuBoxScope.SubjectTextField(
         },
         modifier = Modifier
             .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable)
-            .testTag(CALL_SUBJECT_TEXT_FIELD),
+            .testTag(CALL_SUBJECT_TEXT_FIELD_TEST_TAG),
     )
 }
 

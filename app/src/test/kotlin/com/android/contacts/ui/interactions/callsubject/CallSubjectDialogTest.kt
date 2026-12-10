@@ -13,9 +13,9 @@ import com.android.contacts.tests.resources
 import com.android.contacts.ui.interactions.callsubject.screen.CallSubjectDialog
 import com.android.contacts.ui.interactions.callsubject.screen.CallSubjectEffectHandler
 import com.android.contacts.ui.interactions.callsubject.screen.CallSubjectScreenModel
-import com.android.contacts.ui.interactions.callsubject.screen.model.CALL_SUBJECT_CALL_BUTTON
-import com.android.contacts.ui.interactions.callsubject.screen.model.CALL_SUBJECT_HISTORY_BUTTON
-import com.android.contacts.ui.interactions.callsubject.screen.model.CALL_SUBJECT_TEXT_FIELD
+import com.android.contacts.ui.interactions.callsubject.screen.model.CALL_SUBJECT_CALL_BUTTON_TEST_TAG
+import com.android.contacts.ui.interactions.callsubject.screen.model.CALL_SUBJECT_HISTORY_BUTTON_TEST_TAG
+import com.android.contacts.ui.interactions.callsubject.screen.model.CALL_SUBJECT_TEXT_FIELD_TEST_TAG
 import com.android.contacts.ui.interactions.callsubject.screen.model.CallSubjectAction as Action
 import com.android.contacts.ui.interactions.callsubject.screen.model.CallSubjectUiState as State
 import io.mockk.every
@@ -78,7 +78,7 @@ class CallSubjectDialogTest {
     fun changesSubject() = runComposeUiTest {
         setScreenContent()
 
-        onNodeWithTag(CALL_SUBJECT_TEXT_FIELD).performTextInput("Hello")
+        onNodeWithTag(CALL_SUBJECT_TEXT_FIELD_TEST_TAG).performTextInput("Hello")
 
         verify { screenModel.onAction(Action.SubjectChange("Hello")) }
     }
@@ -89,7 +89,7 @@ class CallSubjectDialogTest {
 
         fakeUiStateFlow.value = DEFAULT_STATE.copy(subjectLimit = 4)
 
-        onNodeWithTag(CALL_SUBJECT_TEXT_FIELD).performTextInput("Hello")
+        onNodeWithTag(CALL_SUBJECT_TEXT_FIELD_TEST_TAG).performTextInput("Hello")
 
         verify { screenModel.onAction(Action.SubjectChange("Hell")) }
     }
@@ -98,7 +98,7 @@ class CallSubjectDialogTest {
     fun hidesHistoryButtonWithoutHistory() = runComposeUiTest {
         setScreenContent()
 
-        onNodeWithTag(CALL_SUBJECT_HISTORY_BUTTON).assertDoesNotExist()
+        onNodeWithTag(CALL_SUBJECT_HISTORY_BUTTON_TEST_TAG).assertDoesNotExist()
     }
 
     @Test
@@ -109,7 +109,7 @@ class CallSubjectDialogTest {
             history = persistentListOf("Running late", "Call me back"),
         )
 
-        onNodeWithTag(CALL_SUBJECT_HISTORY_BUTTON).performClick()
+        onNodeWithTag(CALL_SUBJECT_HISTORY_BUTTON_TEST_TAG).performClick()
         onNodeWithText("Call me back").performClick()
 
         verify { screenModel.onAction(Action.HistorySubjectPick("Call me back")) }
@@ -119,7 +119,7 @@ class CallSubjectDialogTest {
     fun calls() = runComposeUiTest {
         setScreenContent()
 
-        onNodeWithTag(CALL_SUBJECT_CALL_BUTTON).performClick()
+        onNodeWithTag(CALL_SUBJECT_CALL_BUTTON_TEST_TAG).performClick()
 
         verify { screenModel.onAction(Action.CallClick) }
     }

@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Ta stik je samo za branje. Stika ni mogoče izbrisati, mogoče pa ga je skriti."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Skrij stik"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Računi tega stika, ki so samo za branje, ne bodo izbrisani, temveč skriti."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Želite izbrisati ta stik?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Želite izbrisati izbrane stike?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Stikov iz računov, ki so samo za branje, ni mogoče izbrisati, mogoče pa jih je skriti."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"Stiki, ki jih želite izbrisati, imajo podatke iz več računov. Podatki iz računov, ki so samo za branje, ne bodo izbrisani, temveč skriti."</string>
