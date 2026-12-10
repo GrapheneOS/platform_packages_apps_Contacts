@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"এই পরিচিতিটি শুধুমাত্র পঠনযোগ্য৷ এটিকে মোছা যাবে না কিন্তু আপনি এটিকে লুকিয়ে রাখতে পারেন৷"</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"পরিচিতি লুকান"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"এই পরিচিতিতে থাকা শুধুমাত্র-পঠনযোগ্য অ্যাকাউন্টগুলি লুকানো হবে, কিন্তু মুছে ফেলা হবে না৷"</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"এই পরিচিতিটি মুছবেন?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"নির্বাচিত পরিচিতিগুলি মুছে ফেলতে চান?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"শুধুমাত্র-পঠনযোগ্য অ্যাকাউন্টের পরিচিতিগুলি মোছা যায় না, কিন্তু সেগুলিকে লুকিয়ে রাখা যাবে৷"</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"যে পরিচিতিগুলি মোছা হবে সেগুলিতে একধিক অ্যাকাউন্টের বিশদ বিবরণ উপস্থিত রয়েছে৷ শুধুমাত্র-পঠনযোগ্য অ্যাকাউন্টগুলির বিশদ বিবরণ লুকানো হবে, মুছে ফেলা হবে না৷"</string>

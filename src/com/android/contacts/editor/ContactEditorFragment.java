@@ -143,7 +143,6 @@ public class ContactEditorFragment extends Fragment
     private static final String KEY_ACTION = "action";
     private static final String KEY_URI = "uri";
     private static final String KEY_AUTO_ADD_TO_DEFAULT_GROUP = "autoAddToDefaultGroup";
-    private static final String KEY_DISABLE_DELETE_MENU_OPTION = "disableDeleteMenuOption";
     private static final String KEY_NEW_LOCAL_PROFILE = "newLocalProfile";
     private static final String KEY_MATERIAL_PALETTE = "materialPalette";
     private static final String KEY_ACCOUNT = "saveToAccount";
@@ -188,8 +187,6 @@ public class ContactEditorFragment extends Fragment
     public static final String INTENT_EXTRA_ADD_TO_DEFAULT_DIRECTORY = "addToDefaultDirectory";
 
     public static final String INTENT_EXTRA_NEW_LOCAL_PROFILE = "newLocalProfile";
-
-    public static final String INTENT_EXTRA_DISABLE_DELETE_MENU_OPTION = "disableDeleteMenuOption";
 
     /**
      * Intent key to pass the photo palette primary color calculated by {@link
@@ -252,9 +249,6 @@ public class ContactEditorFragment extends Fragment
          */
         void onEditOtherRawContactRequested(
                 Uri contactLookupUri, long rawContactId, ArrayList<ContentValues> contentValues);
-
-        /** User has requested that contact be deleted. */
-        void onDeleteRequested(Uri contactUri);
     }
 
     /** Adapter for aggregation suggestions displayed in a PopupWindow when editor fields change. */
@@ -315,7 +309,6 @@ public class ContactEditorFragment extends Fragment
     protected Uri mLookupUri;
     protected Bundle mIntentExtras;
     protected boolean mAutoAddToDefaultGroup;
-    protected boolean mDisableDeleteMenuOption;
     protected boolean mNewLocalProfile;
     protected MaterialColorMapUtils.MaterialPalette mMaterialPalette;
 
@@ -484,7 +477,6 @@ public class ContactEditorFragment extends Fragment
             mViewIdGenerator = savedState.getParcelable(KEY_VIEW_ID_GENERATOR);
 
             mAutoAddToDefaultGroup = savedState.getBoolean(KEY_AUTO_ADD_TO_DEFAULT_GROUP);
-            mDisableDeleteMenuOption = savedState.getBoolean(KEY_DISABLE_DELETE_MENU_OPTION);
             mNewLocalProfile = savedState.getBoolean(KEY_NEW_LOCAL_PROFILE);
             mMaterialPalette = savedState.getParcelable(KEY_MATERIAL_PALETTE);
             mAccountWithDataSet = savedState.getParcelable(KEY_ACCOUNT);
@@ -616,7 +608,6 @@ public class ContactEditorFragment extends Fragment
         outState.putString(KEY_ACTION, mAction);
         outState.putParcelable(KEY_URI, mLookupUri);
         outState.putBoolean(KEY_AUTO_ADD_TO_DEFAULT_GROUP, mAutoAddToDefaultGroup);
-        outState.putBoolean(KEY_DISABLE_DELETE_MENU_OPTION, mDisableDeleteMenuOption);
         outState.putBoolean(KEY_NEW_LOCAL_PROFILE, mNewLocalProfile);
         if (mMaterialPalette != null) {
             outState.putParcelable(KEY_MATERIAL_PALETTE, mMaterialPalette);
@@ -766,13 +757,11 @@ public class ContactEditorFragment extends Fragment
         final MenuItem saveMenu = menu.findItem(R.id.menu_save);
         final MenuItem splitMenu = menu.findItem(R.id.menu_split);
         final MenuItem joinMenu = menu.findItem(R.id.menu_join);
-        final MenuItem deleteMenu = menu.findItem(R.id.menu_delete);
 
         // TODO: b/30771904, b/31827701, temporarily disable these items until we get them to work
         // on a raw contact level.
         joinMenu.setVisible(false);
         splitMenu.setVisible(false);
-        deleteMenu.setVisible(false);
         // Save menu is invisible when there's only one read only contact in the editor.
         saveMenu.setVisible(!isEditingReadOnlyRawContact());
         if (saveMenu.isVisible()) {
@@ -812,9 +801,6 @@ public class ContactEditorFragment extends Fragment
         final int id = item.getItemId();
         if (id == R.id.menu_save) {
             return save(SaveMode.CLOSE);
-        } else if (id == R.id.menu_delete) {
-            if (mListener != null) mListener.onDeleteRequested(mLookupUri);
-            return true;
         } else if (id == R.id.menu_split) {
             return doSplitContactAction();
         } else if (id == R.id.menu_join) {
@@ -1429,8 +1415,6 @@ public class ContactEditorFragment extends Fragment
             mAutoAddToDefaultGroup =
                     mIntentExtras.containsKey(INTENT_EXTRA_ADD_TO_DEFAULT_DIRECTORY);
             mNewLocalProfile = mIntentExtras.getBoolean(INTENT_EXTRA_NEW_LOCAL_PROFILE);
-            mDisableDeleteMenuOption =
-                    mIntentExtras.getBoolean(INTENT_EXTRA_DISABLE_DELETE_MENU_OPTION);
             if (mIntentExtras.containsKey(INTENT_EXTRA_MATERIAL_PALETTE_PRIMARY_COLOR)
                     && mIntentExtras.containsKey(INTENT_EXTRA_MATERIAL_PALETTE_SECONDARY_COLOR)) {
                 mMaterialPalette =

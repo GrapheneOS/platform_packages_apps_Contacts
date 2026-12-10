@@ -275,9 +275,9 @@ internal class ContactDetailsViewModel @Inject constructor(
     }
 
     private fun deleteContact() {
-        val lookupUri = contentDelegate.loadedDetails.value?.lookupUri ?: return
+        val contactId = contentDelegate.loadedDetails.value?.contactId ?: return
 
-        sendEffect(Effect.ConfirmDelete(lookupUri))
+        sendEffect(Effect.ConfirmDelete(contactId))
     }
 
     private fun shareContact() {

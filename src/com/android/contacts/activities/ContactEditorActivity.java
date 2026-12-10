@@ -38,7 +38,6 @@ import com.android.contacts.domain.accounts.model.AccountModel;
 import com.android.contacts.editor.ContactEditorFragment;
 import com.android.contacts.editor.EditorIntents;
 import com.android.contacts.editor.PhotoSourceDialogFragment;
-import com.android.contacts.interactions.ContactDeletionInteraction;
 import com.android.contacts.model.RawContactDeltaList;
 import com.android.contacts.ui.group.edit.GroupNameEditActivity;
 import com.android.contacts.ui.group.edit.screen.model.OpenNewGroupDialogListener;
@@ -62,7 +61,7 @@ public class ContactEditorActivity extends AppCompatContactsActivity
     private static final int REQUEST_GROUP_NAME_EDIT = 1010;
 
     public static final int RESULT_CODE_SPLIT = 2;
-    // 3 used for ContactDeletionInteraction.RESULT_CODE_DELETED
+    // 3 used for ContactDeletionActivity.RESULT_CODE_DELETED
     public static final int RESULT_CODE_EDITED = 4;
 
     /**
@@ -237,11 +236,6 @@ public class ContactEditorActivity extends AppCompatContactsActivity
 
     private final ContactEditorFragment.Listener mFragmentListener =
             new ContactEditorFragment.Listener() {
-
-                @Override
-                public void onDeleteRequested(Uri contactUri) {
-                    ContactDeletionInteraction.start(ContactEditorActivity.this, contactUri, true);
-                }
 
                 @Override
                 public void onReverted() {

@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Ce contact est en lecture seule. Il ne peut pas être supprimé, mais vous pouvez le masquer."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Masquer le contact"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Les comptes en lecture seule de ce contact seront masqués, mais non supprimés."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Supprimer ce contact?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Supprimer les contacts sélectionnés?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Les contacts issus de vos comptes en lecture seule ne peuvent pas être supprimés, mais ils peuvent être masqués."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"Les contacts à supprimer contiennent des renseignements détaillés provenant de plusieurs comptes. Les renseignements détaillés issus des comptes en lecture seule seront masqués, mais pas supprimés."</string>

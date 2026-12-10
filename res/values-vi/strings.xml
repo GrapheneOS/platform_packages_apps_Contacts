@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Liên hệ này ở trạng thái chỉ đọc. Bạn không thể xóa nhưng có thể ẩn liên hệ này."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Ẩn liên hệ"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Các tài khoản chỉ đọc trong liên hệ này sẽ bị ẩn chứ không bị xóa."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Xóa người liên hệ này?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Bạn muốn xóa các liên hệ đã chọn?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Bạn có thể ẩn chứ không thể xóa liên hệ khỏi các tài khoản chỉ đọc của mình."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"Các liên hệ cần xóa có thông tin chi tiết từ nhiều tài khoản. Thông tin chi tiết từ các tài khoản chỉ đọc sẽ bị ẩn chứ không bị xóa."</string>

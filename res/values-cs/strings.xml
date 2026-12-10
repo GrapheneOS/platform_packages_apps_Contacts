@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Tento kontakt je pouze ke čtení. Není možné ho smazat, ale můžete ho skrýt."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Skrýt kontakt"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Účty tohoto kontaktu, které jsou pouze ke čtení, nebudou smazány, ale jen skryty."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Chcete tento kontakt smazat?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Chcete vybrané kontakty smazat?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Kontakty z účtů pouze ke čtení nelze smazat, lze je však skrýt."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"Kontakty určené ke smazání obsahují podrobnosti z několika účtů. Podrobnosti z účtů pouze ke čtení budou skryty, ale smazány nebudou."</string>

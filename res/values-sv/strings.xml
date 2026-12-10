@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Den här kontakten är skrivskyddad. Den går inte att ta bort, men går att dölja."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Dölj kontakt"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Skrivskyddade konton för den här kontakten döljs och raderas inte."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Vill du ta bort kontakten?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Vill du ta bort de valda kontakterna?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Kontakter från skrivskyddade konton kan inte tas bort. De kan dock döljas."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"Kontakterna som ska tas bort innehåller information från flera konton. Information från skrivskyddade konton kommer att döljas men inte tas bort."</string>

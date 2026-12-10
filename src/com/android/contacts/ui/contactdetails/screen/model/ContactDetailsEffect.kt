@@ -20,7 +20,7 @@ internal sealed interface ContactDetailsEffect {
     ) : ContactDetailsEffect
 
     data class ConfirmDelete(
-        val lookupUri: Uri,
+        val contactId: Long,
     ) : ContactDetailsEffect
 
     data class ShareContact(

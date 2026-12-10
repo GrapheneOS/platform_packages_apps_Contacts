@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"這是唯讀聯絡人，因此無法刪除，但可加以隱藏。"</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"隱藏聯絡人"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"此聯絡人的唯讀帳戶將會隱藏，而不會刪除。"</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"要刪除此聯絡人嗎？"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"要刪除已選取的聯絡人嗎？"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"只限讀取帳戶的聯絡人將無法刪除，只可隱藏。"</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"即將刪除的聯絡人的資料來自多個帳戶。只限讀取帳戶的資料將會隱藏，而不會刪除。"</string>

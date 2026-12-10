@@ -106,12 +106,16 @@ internal class ContactDetailsViewModelActionTest : BaseContactDetailsViewModelTe
     @Test
     fun onAction_withMenuClicks_emitsTheMatchingHostEffects() = runTest {
         val viewModel = loadedViewModel(
-            details = contactDetails(lookupUri = LOOKUP_URI, customRingtone = "content://tone/1"),
+            details = contactDetails(
+                contactId = 7L,
+                lookupUri = LOOKUP_URI,
+                customRingtone = "content://tone/1",
+            ),
         )
 
         viewModel.effects.test {
             viewModel.onAction(ContactDetailsAction.DeleteClick)
-            assertEquals(ContactDetailsEffect.ConfirmDelete(LOOKUP_URI), awaitItem())
+            assertEquals(ContactDetailsEffect.ConfirmDelete(7L), awaitItem())
 
             viewModel.onAction(ContactDetailsAction.ShareClick)
             assertEquals(ContactDetailsEffect.ShareContact("lookup-key"), awaitItem())
