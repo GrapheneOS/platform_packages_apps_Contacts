@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Šī kontaktpersona ir tikai lasāma. To nevar dzēst, bet var paslēpt."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Slēpt kontaktpersonu"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Šīs kontaktpersonas tikai lasāmie konti tiks paslēpti, nevis dzēsti."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Vai dzēst šo kontaktpersonu?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Vai dzēst atlasītās kontaktpersonas?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Kontaktpersonas no tikai lasāmiem kontiem nevar dzēst, taču tās var paslēpt."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"Dzēšamajās kontaktpersonās ir ietverta informācija no vairākiem kontiem. Informācija no tikai lasāmiem kontiem tiks paslēpta, nevis izdzēsta."</string>

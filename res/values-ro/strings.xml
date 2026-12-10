@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Această intrare în Agendă este numai în citire. Nu poate fi ștearsă, dar o puteți ascunde."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Ascundeți persoana de contact"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Conturile numai în citire din această intrare în Agendă vor fi ascunse, nu șterse."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Ștergeți această persoană de contact?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Ștergeți persoanele de contact selectate?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Persoanele de contact din conturile numai în citire nu pot fi șterse, dar pot fi ascunse."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"Persoanele de contact care vor fi șterse au detalii din mai multe conturi. Detaliile din conturile numai în citire vor fi ascunse, nu șterse."</string>

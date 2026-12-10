@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Этот контакт доступен только для чтения. Его нельзя удалить, но можно скрыть."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Скрыть контакт"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Данные этого контакта из аккаунтов, доступных только для чтения, будут скрыты, а не удалены."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Удалить контакт?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Удалить выбранные контакты?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Контакты из аккаунтов, доступных только для чтения, будут скрыты, но не удалены."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"Эти контакты содержат данные из нескольких аккаунтов. Информация из аккаунтов, доступных только для чтения, будет скрыта, но не удалена."</string>

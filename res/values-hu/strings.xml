@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"A névjegy írásvédett. Nem törölhető, de elrejtheti."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Névjegy elrejtése"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"A névjegyben szereplő írásvédett fiókok el lesznek rejtve, de a rendszer nem törli őket."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Törli ezt a névjegyet?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Törli a kijelölt névjegyeket?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Az írásvédett fiókokból származó névjegyeket nem lehet törölni, de el lehet rejteni őket."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"A törlésre kijelölt névjegyek több fiókból is tartalmaznak információkat. Az írásvédett fiókokból származó információkat csak elrejti a rendszer, nem törli őket."</string>

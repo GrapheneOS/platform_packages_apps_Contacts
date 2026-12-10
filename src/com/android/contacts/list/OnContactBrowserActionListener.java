@@ -37,11 +37,6 @@ public interface OnContactBrowserActionListener  {
     void onViewContactAction(int position, Uri contactLookupUri, boolean isEnterpriseContact);
 
     /**
-     * Initiates the contact deletion process.
-     */
-    void onDeleteContactAction(Uri contactUri);
-
-    /**
      * Closes the contact browser.
      */
     void onFinishAction();

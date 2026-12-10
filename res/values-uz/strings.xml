@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Bu kontaktni faqat ko‘rish mumkin. Uni o‘chirib tashlab bo‘lmaydi, lekin berkitishingiz mumkin."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Kontaktni berkitish"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Bu kontakt ma’lumotlari faqat o‘qishga ruxsat etilgan hisoblarda berkitiladi, lekin o‘chirib tashlanmaydi."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Bu kontakt o‘chirib tashlansinmi?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Belgilangan kontaktlar o‘chirib tashlansinmi?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Faqat o‘qish rejimidagi hisoblardagi kontaktlar o‘chirilmaydi, lekin yashirilishi mumkin."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"O‘chirilayotgan kontaktlarda bir nechta hisoblarga oid ma’lumotlar mavjud. Faqat o‘qish rejimidagi hisoblar yashiriladi, lekin o‘chirilmaydi."</string>

@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"यो सम्पर्क पढ्न-मात्र मिल्ने खालको हो। यसलाई मेटाउन सकिँदैन तर तपाईंले यसलाई लुकाउन सक्नुहुन्छ।"</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"सम्पर्क लुकाउनुहोस्"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"यस सम्पर्कमा रहेका पढ्न-मात्र मिल्ने खाताहरूलाई लुकाइनेछ, मेटाइने छैन।"</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"यो सम्पर्क मेटाउने हो?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"चयन गरिएका कन्ट्याक्टहरू मेटाउने हो?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"तपाईँका पढ्ने-मात्र मिल्ने खाताहरूबाट कन्ट्याक्टहरू मेटाउन सकिँदैन, तर तिनीहरूलाई लुकाउन सकिन्छ।"</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"मेटाउनु पर्ने सम्पर्क ठेगानाको बहु खाताहरूमा विवरणहरू छन्। पढ्न-मात्र मिल्ने खाताहरूबाट विवरणहरू लुकाइनेछन्, मेटाइनेछैनन्।"</string>

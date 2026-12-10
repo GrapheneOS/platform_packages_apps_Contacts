@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Ky kontakt është vetëm për lexim. Ai nuk mund të fshihet, por mund ta fshehësh."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Fshih kontaktin"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Llogaritë vetëm për lexim në këtë kontakt do të jenë të fshehura, por nuk do të fshihen."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Të fshihet ky kontakt?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Të fshihen kontaktet e zgjedhura?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Kontaktet nga llogaritë e tua vetëm për lexim nuk mund të fshihen, por mund të mos shfaqen."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"Kontaktet që do të fshihen kanë detaje nga shumë llogari. Detajet nga llogaritë vetëm për lexim nuk do të shfaqen, por nuk do të fshihen."</string>

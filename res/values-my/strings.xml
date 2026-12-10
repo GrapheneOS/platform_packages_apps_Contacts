@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"ဤအဆက်အသွယ်မှာ ဖတ်ရန်သီးသန့်ဖြစ်ပါသည်။ ၎င်းကို မဖျက်နိုင်သော်လည်း ဖျောက်ထားနိုင်ပါသည်။"</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"အဆက်အသွယ် ဖျောက်ထားရန်"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"ဤအဆက်အသွယ်ရှိ ဖတ်ရန်သီးသန့်အကောင့်များကို ဖျောက်ထားမည်ဖြစ်ပြီး မဖျက်ပစ်ပါ။"</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"ဤအဆက်အသွယ်ကို ဖျက်မလား။"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"ရွေးထားသော အဆက်အသွယ်များကို ဖျက်မလား။"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"ဖတ်ရန် သက်သက် အကောင့်များကို ဖျက်မရနိုင်သော်လည်း ဝှက်ထားနိုင်ပါသည်။"</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"ဖျက်ခံရမည့် အဆက်အသွယ်များထဲတွင် အကောင့် အများအပြားဆိုင်ရာ အသေးစိတ်များ ပါရှိနေသည်။ ဖတ်ရန် သက်သက် အကောင့်များထံမှ အသေးစိတ်များကို ဝှက်ထားမည်၊ ဖျက်ခံရမည် မဟုတ်ပါ။"</string>

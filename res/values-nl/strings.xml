@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Dit contact is alleen-lezen. Het kan niet worden verwijderd, maar je kunt het wel verbergen."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Contact verbergen"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Gegevens van dit contact uit alleen-lezen accounts worden verborgen, niet verwijderd."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Dit contact verwijderen?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Geselecteerde contacten verwijderen?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Contacten uit alleen-lezen accounts kunnen niet worden verwijderd, maar kunnen wel worden verborgen."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"De contacten die je verwijdert, bevatten gegevens uit meerdere accounts. Gegevens uit alleen-lezen accounts worden verborgen, maar niet verwijderd."</string>

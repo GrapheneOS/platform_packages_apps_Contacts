@@ -8,4 +8,5 @@ internal class ContactDetailsLaunchers(
     val directoryCopy: ActivityResultLauncher<Intent>,
     val joinTarget: ActivityResultLauncher<Intent>,
     val ringtone: ActivityResultLauncher<Intent>,
+    val deletion: ActivityResultLauncher<Intent>,
 )

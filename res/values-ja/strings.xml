@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"この連絡先は読み取り専用です。非表示にはできますが、削除することはできません。"</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"連絡先を非表示にする"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"この連絡先の読み取り専用アカウントが非表示になります（削除されるわけではありません）。"</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"この連絡先を削除しますか？"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"選択した連絡先を削除しますか？"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"読み取り専用のアカウントからの連絡先は削除できませんが非表示にすることはできます。"</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"削除しようとしている連絡先には複数のアカウントからの詳細情報が含まれています。読み取り専用のアカウントからの詳細情報は非表示になるだけで削除はされません。"</string>

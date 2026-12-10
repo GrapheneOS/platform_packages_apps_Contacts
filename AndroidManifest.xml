@@ -556,6 +556,11 @@
             android:targetActivity=".ui.interactions.nonphone.NonPhoneActivity" />
 
         <activity
+            android:name=".ui.interactions.deletion.ContactDeletionActivity"
+            android:theme="@style/Theme.Compose.Dialog"
+            android:exported="false"/>
+
+        <activity
             android:name="com.android.contacts.ui.interactions.callsubject.CallSubjectActivity"
             android:theme="@style/Theme.Compose.Dialog"
             android:exported="false"/>

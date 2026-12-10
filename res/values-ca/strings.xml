@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Aquest contacte és només de lectura. No es pot suprimir, però el pots amagar."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Amaga el contacte"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Els contactes només de lectura d\'aquest compte s\'amagaran, però no se suprimiran."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Vols suprimir aquest contacte?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Vols suprimir els contactes seleccionats?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Els contactes dels teus comptes que siguin només de lectura no es poden suprimir, però sí que es poden amagar."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"Els contactes que s\'han de suprimir tenen informació de diversos comptes. La informació dels comptes que siguin només de lectura s\'amagarà, però no se suprimirà."</string>

@@ -60,9 +60,6 @@ import com.android.contacts.Experiments;
 import com.android.contacts.R;
 import com.android.contacts.activities.ActionBarAdapter;
 import com.android.contacts.activities.PeopleActivity;
-import com.android.contacts.interactions.ContactDeletionInteraction;
-import com.android.contacts.interactions.ContactMultiDeletionInteraction;
-import com.android.contacts.interactions.ContactMultiDeletionInteraction.MultiContactDeleteListener;
 import com.android.contacts.list.ContactListFilterController.ContactListFilterListener;
 import com.android.contacts.logging.ListEvent;
 import com.android.contacts.logging.Logger;
@@ -71,6 +68,7 @@ import com.android.contacts.model.AccountTypeManager;
 import com.android.contacts.model.account.AccountInfo;
 import com.android.contacts.model.account.AccountWithDataSet;
 import com.android.contacts.preference.ContactsPreferences;
+import com.android.contacts.ui.interactions.deletion.ContactDeletionActivity;
 import com.android.contacts.util.AccountFilterUtil;
 import com.android.contacts.util.ImplicitIntentsUtil;
 import com.android.contacts.util.SharedPreferenceUtil;
@@ -93,10 +91,10 @@ public class DefaultContactBrowseListFragment extends ContactBrowseListFragment
         implements EnableGlobalSyncDialogFragment.Listener, ContactListFilterListener {
 
     private static final String TAG = "DefaultListFragment";
-    private static final String KEY_DELETION_IN_PROGRESS = "deletionInProgress";
     private static final String KEY_SEARCH_RESULT_CLICKED = "search_result_clicked";
 
     private static final int ACTIVITY_REQUEST_CODE_SHARE = 0;
+    private static final int ACTIVITY_REQUEST_CODE_DELETE = 2;
 
     private View mSearchHeaderView;
     private View mSearchProgress;
@@ -136,12 +134,6 @@ public class DefaultContactBrowseListFragment extends ContactBrowseListFragment
     private boolean mFragmentInitialized;
 
     private boolean mFromOnNewIntent;
-
-    /**
-     * This is to tell whether we need to restart ContactMultiDeletionInteraction and set listener.
-     * if screen is rotated while deletion dialog is shown.
-     */
-    private boolean mIsDeletionInProgress;
 
     /**
      * This is to disable {@link #onOptionsItemSelected} when we trying to stop the
@@ -687,9 +679,6 @@ public class DefaultContactBrowseListFragment extends ContactBrowseListFragment
         setCheckBoxListListener(new CheckBoxListListener());
         setOnContactListActionListener(new ContactBrowserActionListener());
         if (savedInstanceState != null) {
-            if (savedInstanceState.getBoolean(KEY_DELETION_IN_PROGRESS)) {
-                deleteSelectedContacts();
-            }
             mSearchResultClicked = savedInstanceState.getBoolean(KEY_SEARCH_RESULT_CLICKED);
         }
 
@@ -980,11 +969,6 @@ public class DefaultContactBrowseListFragment extends ContactBrowseListFragment
         }
 
         @Override
-        public void onDeleteContactAction(Uri contactUri) {
-            ContactDeletionInteraction.start(mActivity, contactUri, false);
-        }
-
-        @Override
         public void onFinishAction() {
             mActivity.onBackPressed();
         }
@@ -1169,25 +1153,20 @@ public class DefaultContactBrowseListFragment extends ContactBrowseListFragment
     }
 
     private void deleteSelectedContacts() {
-        final ContactMultiDeletionInteraction multiDeletionInteraction =
-                ContactMultiDeletionInteraction.start(this, getSelectedContactIds());
-        multiDeletionInteraction.setListener(new MultiDeleteListener());
-        mIsDeletionInProgress = true;
+        startActivityForResult(
+                ContactDeletionActivity.buildIntent(getContext(), getSelectedContactIdsArray()),
+                ACTIVITY_REQUEST_CODE_DELETE);
     }
 
-    private final class MultiDeleteListener implements MultiContactDeleteListener {
-        @Override
-        public void onDeletionFinished() {
-            // The parameters count and numSelected are both the number of contacts before deletion.
-            Logger.logListEvent(
-                    ListEvent.ActionType.DELETE,
-                    /* listType */ getListTypeIncludingSearch(),
-                    /* count */ getAdapter().getCount(), /* clickedIndex */
-                    -1,
-                    /* numSelected */ getSelectedContactIds().size());
-            mActionBarAdapter.setSelectionMode(false);
-            mIsDeletionInProgress = false;
-        }
+    private void onDeletionFinished() {
+        // The parameters count and numSelected are both the number of contacts before deletion.
+        Logger.logListEvent(
+                ListEvent.ActionType.DELETE,
+                /* listType */ getListTypeIncludingSearch(),
+                /* count */ getAdapter().getCount(), /* clickedIndex */
+                -1,
+                /* numSelected */ getSelectedContactIds().size());
+        mActionBarAdapter.setSelectionMode(false);
     }
 
     private int getListTypeIncludingSearch() {
@@ -1201,6 +1180,12 @@ public class DefaultContactBrowseListFragment extends ContactBrowseListFragment
 
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == ACTIVITY_REQUEST_CODE_DELETE) {
+            if (resultCode == Activity.RESULT_OK) {
+                onDeletionFinished();
+            }
+            return;
+        }
         switch (requestCode) {
             // TODO: Using the new startActivityWithResultFromFragment API this should not be needed
             // anymore
@@ -1243,7 +1228,6 @@ public class DefaultContactBrowseListFragment extends ContactBrowseListFragment
             mActionBarAdapter.onSaveInstanceState(outState);
         }
         mDisableOptionItemSelected = true;
-        outState.putBoolean(KEY_DELETION_IN_PROGRESS, mIsDeletionInProgress);
         outState.putBoolean(KEY_SEARCH_RESULT_CLICKED, mSearchResultClicked);
     }
 

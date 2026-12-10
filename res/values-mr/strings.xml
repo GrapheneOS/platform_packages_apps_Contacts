@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"हा संपर्क केवळ-वाचनीय आहे, तो हटवणे शक्य नाही, परंतु तुम्ही तो लपवू शकता."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"संपर्क लपवा"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"या संंपर्कावरील केवळ-वाचनीय खाती लपविली जातील, हटविली जाणार नाहीत."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"हा संपर्क हटवायचा?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"निवडलेले संपर्क हटवायचे?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"आपल्‍या केवळ-वाचनीय खात्यांमधील संपर्क हटविले जाऊ शकत नाहीत परंतु ते लपविले जाऊ शकतात."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"जे संपर्क हटवायचे आहेत त्यामध्‍ये एकाधिक खात्यांमधील तपशील आहेत. केवळ-वाचनीय खात्यांमधील तपशील लपविले जातील, हटविले जाणार नाहीत."</string>

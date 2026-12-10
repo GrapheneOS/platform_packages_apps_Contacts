@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Hierdie kontak is leesalleen. Dit kan nie uitgevee word nie, maar jy kan dit versteek."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Versteek kontak"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Leesalleen-rekeninge in hierdie kontak sal versteek word, nie uitgevee nie."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Vee hierdie kontak uit?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Vee gekose kontakte uit?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Kontakte van jou leesalleen-rekeninge af kan nie uitgevee word nie, maar hulle kan versteek word."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"Die kontakte wat uitgevee gaan word, bevat besonderhede van veelvuldige rekeninge af. Besonderhede van leesalleen-rekeninge sal versteek word, nie uitgevee word nie."</string>

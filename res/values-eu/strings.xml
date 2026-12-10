@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Soilik irakurtzekoa da kontaktu hau. Ezin da ezabatu, baina ezkutatu egin dezakezu."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Ezkutatu kontaktua"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Ezkutatu egingo dira soilik irakurtzekoak diren kontuak kontaktu honetan; ez dira ezabatuko."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Kontaktua ezabatu nahi duzu?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Hautatutako kontaktuak ezabatu nahi dituzu?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Irakurtzeko soilik diren kontuetako kontaktuak ezin dira ezabatu, baina ezkutatu egin daitezke."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"Ezabatzeko hautatu dituzun kontaktuek hainbat kontutako informazioa dute. Irakurtzeko soilik diren kontuetako informazioa kontaktuen zerrendatik ezkutatuko da, baina ez da ezabatuko."</string>

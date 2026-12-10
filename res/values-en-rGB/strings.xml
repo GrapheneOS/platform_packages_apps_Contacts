@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"This contact is read-only. It can\'t be deleted, but you can hide it."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Hide contact"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Read-only accounts in this contact will be hidden, not deleted."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Delete this contact?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Delete selected contacts?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Contacts from your read-only accounts cannot be deleted, but they can be hidden."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"The contacts to be deleted have details from multiple accounts. Details from read-only accounts will be hidden, not deleted."</string>

@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Tento kontakt je určený iba na čítanie. Nedá sa odstrániť, ale môžete ho skryť."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Skryť kontakt"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Účty tohto kontaktu určené iba na čítanie sa neodstránia, ale skryjú."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Odstrániť tento kontakt?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Odstrániť vybraté kontakty?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Kontakty z účtov iba na čítanie nie je možné odstrániť, ale dajú sa skryť."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"Kontakty, ktoré sa majú odstrániť, obsahujú podrobnosti z viacerých účtov. Podrobnosti z účtov iba na čítanie budú skryté, nie odstránené."</string>

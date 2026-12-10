@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Цей контакт доступний лише для перегляду. Його не можна видалити, однак можна сховати."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Сховати контакт"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Дані з облікових записів лише для перегляду буде сховано в цьому контакті, а не видалено."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Видалити цей контакт?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Видалити вибрані контакти?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Дані з облікових записів лише для перегляду не можна видалити, але можна сховати."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"У контактах, які ви хочете видалити, є дані з кількох облікових записів. Дані з облікових записів лише для перегляду буде сховано, а не видалено."</string>

@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"এই সম্পৰ্ক পঢ়া-মাত্ৰ সম্পৰ্ক হয়। ইয়াক মচিব নোৱাৰি, কিন্তু আপুনি ইয়াক লুকুৱাব পাৰে।"</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"সম্পৰ্ক লুকুৱাওক"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"পঢ়া-মাত্ৰ একাউণ্টসমূহৰ সবিশেষ লুকুওৱাএ হয়, মচা নহয়।"</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"এই সম্পৰ্কটো মচিবনে?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"বাছনি কৰা সম্পৰ্কসমূহ মচিবনে?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"আপোনাৰ পঢ়া-মাত্ৰ একাউণ্টৰ সম্পৰ্কসমূহ মচিব নোৱাৰি, লুকুওৱাবহে পাৰি।"</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"মচিবলগীয়া সম্পৰ্কসমূহত একাধিক একাউণ্টৰ সবিশেষ থাকে। পঢ়া-মাত্ৰ একাউণ্টসমূহৰ সবিশেষ লুকুওৱাএ হয়, মচা নহয়।"</string>

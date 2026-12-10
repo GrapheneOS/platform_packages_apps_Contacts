@@ -27,6 +27,8 @@ import com.android.contacts.ui.editor.springboard.ContactEditorSpringBoardActivi
 import com.android.contacts.ui.group.detail.GroupActivity
 import com.android.contacts.ui.interactions.callsubject.screen.CallSubjectViewModel
 import com.android.contacts.ui.interactions.callsubject.screen.model.CallSubjectArguments
+import com.android.contacts.ui.interactions.deletion.ContactDeletionActivity
+import com.android.contacts.ui.interactions.deletion.screen.ContactDeletionViewModel
 import com.android.contacts.ui.selection.ContactSelectionActivity
 import com.android.contacts.util.ImplicitIntentsUtil
 import io.mockk.every
@@ -39,6 +41,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import org.junit.After
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -58,6 +61,7 @@ internal class ContactDetailsEffectHandlerImplTest {
     private val ringtoneLauncher = mockk<ActivityResultLauncher<Intent>>(relaxed = true)
     private val editorLauncher = mockk<ActivityResultLauncher<Intent>>(relaxed = true)
     private val directoryCopyLauncher = mockk<ActivityResultLauncher<Intent>>(relaxed = true)
+    private val deletionLauncher = mockk<ActivityResultLauncher<Intent>>(relaxed = true)
     private val snackbarHostState = SnackbarHostState()
     private val actions = mutableListOf<Action>()
 
@@ -70,6 +74,7 @@ internal class ContactDetailsEffectHandlerImplTest {
             directoryCopy = directoryCopyLauncher,
             joinTarget = joinTargetLauncher,
             ringtone = ringtoneLauncher,
+            deletion = deletionLauncher,
         ),
         snackbarHostState = snackbarHostState,
         coroutineScope = TestScope(UnconfinedTestDispatcher()),
@@ -117,6 +122,22 @@ internal class ContactDetailsEffectHandlerImplTest {
         assertEquals(Contacts.CONTENT_ITEM_TYPE, intent.type)
         assertEquals("com.android.contacts", intent.`package`)
         assertEquals("Alex Doe", intent.getStringExtra(Intents.Insert.NAME))
+    }
+
+    @Test
+    fun confirmDelete_launchesTheDeletionActivityWithTheContactId() {
+        handler.handle(Effect.ConfirmDelete(contactId = 7L))
+
+        val intent = launchedIntent(deletionLauncher)
+
+        assertEquals(
+            ContactDeletionActivity::class.java.name,
+            intent.component?.className,
+        )
+        assertArrayEquals(
+            longArrayOf(7L),
+            intent.getLongArrayExtra(ContactDeletionViewModel.EXTRA_CONTACT_IDS),
+        )
     }
 
     @Test

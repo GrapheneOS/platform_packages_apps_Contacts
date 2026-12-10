@@ -7,10 +7,10 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
-import com.android.contacts.ui.interactions.nonphone.screen.model.NON_PHONE_ADD_TO_CONTACTS_BUTTON
-import com.android.contacts.ui.interactions.nonphone.screen.model.NON_PHONE_CLOSE_BUTTON
-import com.android.contacts.ui.interactions.nonphone.screen.model.NON_PHONE_DIALOG
-import com.android.contacts.ui.interactions.nonphone.screen.model.NON_PHONE_NUMBER
+import com.android.contacts.ui.interactions.nonphone.screen.model.NON_PHONE_ADD_TO_CONTACTS_BUTTON_TEST_TAG
+import com.android.contacts.ui.interactions.nonphone.screen.model.NON_PHONE_CLOSE_BUTTON_TEST_TAG
+import com.android.contacts.ui.interactions.nonphone.screen.model.NON_PHONE_DIALOG_TEST_TAG
+import com.android.contacts.ui.interactions.nonphone.screen.model.NON_PHONE_NUMBER_TEST_TAG
 import com.android.contacts.ui.interactions.nonphone.screen.model.NonPhoneAction as Action
 import com.android.contacts.ui.interactions.nonphone.screen.model.NonPhoneUiState as State
 import io.mockk.every
@@ -39,8 +39,8 @@ class NonPhoneDialogTest {
     fun showsDialogWithPhoneNumber() = runComposeUiTest {
         setScreenContent()
 
-        onNodeWithTag(NON_PHONE_DIALOG).assertIsDisplayed()
-        onNodeWithTag(NON_PHONE_NUMBER)
+        onNodeWithTag(NON_PHONE_DIALOG_TEST_TAG).assertIsDisplayed()
+        onNodeWithTag(NON_PHONE_NUMBER_TEST_TAG)
             .assertIsDisplayed()
             .assertTextEquals(PHONE_NUMBER)
     }
@@ -50,15 +50,15 @@ class NonPhoneDialogTest {
         fakeUiStateFlow.value = State.Hidden
         setScreenContent()
 
-        onNodeWithTag(NON_PHONE_DIALOG).assertDoesNotExist()
-        onNodeWithTag(NON_PHONE_NUMBER).assertDoesNotExist()
+        onNodeWithTag(NON_PHONE_DIALOG_TEST_TAG).assertDoesNotExist()
+        onNodeWithTag(NON_PHONE_NUMBER_TEST_TAG).assertDoesNotExist()
     }
 
     @Test
     fun clickingAddToContacts_sendsAction() = runComposeUiTest {
         setScreenContent()
 
-        onNodeWithTag(NON_PHONE_ADD_TO_CONTACTS_BUTTON).performClick()
+        onNodeWithTag(NON_PHONE_ADD_TO_CONTACTS_BUTTON_TEST_TAG).performClick()
 
         verify { screenModel.onAction(Action.AddToContactsClick) }
     }
@@ -67,7 +67,7 @@ class NonPhoneDialogTest {
     fun clickingClose_sendsDismissAction() = runComposeUiTest {
         setScreenContent()
 
-        onNodeWithTag(NON_PHONE_CLOSE_BUTTON).performClick()
+        onNodeWithTag(NON_PHONE_CLOSE_BUTTON_TEST_TAG).performClick()
 
         verify { screenModel.onAction(Action.Dismiss) }
     }

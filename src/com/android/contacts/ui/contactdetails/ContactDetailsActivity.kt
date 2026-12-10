@@ -18,6 +18,7 @@ import com.android.contacts.ui.contactdetails.screen.ContactDetailsEffectHandler
 import com.android.contacts.ui.contactdetails.screen.ContactDetailsScreen
 import com.android.contacts.ui.contactdetails.screen.ContactDetailsViewModel
 import com.android.contacts.ui.core.AppTheme
+import com.android.contacts.ui.interactions.deletion.ContactDeletionActivity
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -48,6 +49,10 @@ class ContactDetailsActivity : ComponentActivity() {
         ringtone = registerForActivityResult(
             ActivityResultContracts.StartActivityForResult(),
             ::applyRingtoneResult,
+        ),
+        deletion = registerForActivityResult(
+            ActivityResultContracts.StartActivityForResult(),
+            ::applyDeletionResult,
         ),
     )
 
@@ -127,6 +132,13 @@ class ContactDetailsActivity : ComponentActivity() {
 
         setIntent(intent)
         bindIntent(intent)
+    }
+
+    private fun applyDeletionResult(result: ActivityResult) {
+        if (result.resultCode != RESULT_OK) return
+
+        setResult(ContactDeletionActivity.RESULT_CODE_DELETED)
+        finish()
     }
 
     private fun applyJoinTargetResult(result: ActivityResult) {

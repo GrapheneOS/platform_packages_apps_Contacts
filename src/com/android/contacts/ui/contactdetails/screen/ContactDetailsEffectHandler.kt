@@ -22,16 +22,15 @@ import com.android.contacts.data.contactdetails.intent.ContactEntryIntentFactory
 import com.android.contacts.data.contactdetails.model.DirectoryContactPrefill
 import com.android.contacts.domain.contactdetails.model.ContactEntryAction
 import com.android.contacts.domain.groups.model.GroupDeletion
-import com.android.contacts.editor.ContactEditorFragment
 import com.android.contacts.editor.EditorIntents
 import com.android.contacts.editor.EditorUiUtils
-import com.android.contacts.interactions.ContactDeletionInteraction
 import com.android.contacts.list.UiIntentActions
 import com.android.contacts.ui.contactdetails.ContactDetailsLaunchers
 import com.android.contacts.ui.contactdetails.screen.model.ContactDetailsAction as Action
 import com.android.contacts.ui.contactdetails.screen.model.ContactDetailsEffect as Effect
 import com.android.contacts.ui.group.detail.GroupActivity
 import com.android.contacts.ui.interactions.callsubject.CallSubjectActivity
+import com.android.contacts.ui.interactions.deletion.ContactDeletionActivity
 import com.android.contacts.ui.selection.ContactSelectionActivity
 import com.android.contacts.util.ImplicitIntentsUtil
 import java.util.Locale
@@ -56,7 +55,7 @@ internal class ContactDetailsEffectHandlerImpl(
         when (effect) {
             is Effect.EditContact -> editContact(effect)
             is Effect.AddDirectoryContact -> addDirectoryContact(effect.prefill)
-            is Effect.ConfirmDelete -> confirmDelete(effect.lookupUri)
+            is Effect.ConfirmDelete -> confirmDelete(effect.contactId)
             is Effect.ShareContact -> shareContact(effect.lookupKey)
             is Effect.ViewCallLog -> viewCallLog()
             is Effect.PickRingtone -> pickRingtone(effect.currentRingtone)
@@ -101,11 +100,11 @@ internal class ContactDetailsEffectHandlerImpl(
             intent.putExtra(Intents.Insert.EXTRA_DATA_SET, prefill.dataSet)
         }
 
-        return intent.putExtra(ContactEditorFragment.INTENT_EXTRA_DISABLE_DELETE_MENU_OPTION, true)
+        return intent
     }
 
-    private fun confirmDelete(lookupUri: Uri) {
-        ContactDeletionInteraction.start(activity, lookupUri, true)
+    private fun confirmDelete(contactId: Long) {
+        launchers.deletion.launch(ContactDeletionActivity.buildIntent(activity, contactId))
     }
 
     private fun shareContact(lookupKey: String) {

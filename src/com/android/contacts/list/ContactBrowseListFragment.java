@@ -604,10 +604,6 @@ public abstract class ContactBrowseListFragment extends
                 isEnterpriseContact);
     }
 
-    public void deleteContact(Uri contactUri) {
-        if (mListener != null) mListener.onDeleteContactAction(contactUri);
-    }
-
     private void notifyInvalidSelection() {
         if (mListener != null) mListener.onInvalidSelection();
     }

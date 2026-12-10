@@ -969,38 +969,8 @@
             column="26"/>
     </issue>
 
-    <issue
-        id="VisibleForTests"
-        message="This class should only be accessed from tests or within private scope"
-        errorLine1="    private TestLoaderManagerBase mTestLoaderManager;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="${:app*debug*MAIN*sourceProvider*0*javaDir*1}/com/android/contacts/interactions/ContactDeletionInteraction.java"
-            line="97"
-            column="13"/>
-    </issue>
 
-    <issue
-        id="VisibleForTests"
-        message="This method should only be accessed from tests or within private scope"
-        errorLine1="            mTestLoaderManager.setDelegate(loaderManager);"
-        errorLine2="                               ~~~~~~~~~~~">
-        <location
-            file="${:app*debug*MAIN*sourceProvider*0*javaDir*1}/com/android/contacts/interactions/ContactDeletionInteraction.java"
-            line="159"
-            column="32"/>
-    </issue>
 
-    <issue
-        id="VisibleForTests"
-        message="This class should only be accessed from tests or within private scope"
-        errorLine1="    private void setTestLoaderManager(TestLoaderManagerBase mockLoaderManager) {"
-        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="${:app*debug*MAIN*sourceProvider*0*javaDir*1}/com/android/contacts/interactions/ContactDeletionInteraction.java"
-            line="167"
-            column="39"/>
-    </issue>
 
     <issue
         id="VisibleForTests"

@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Контактов е само за читање. Не може да се избрише, но може да се сокрие."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Сокријте контакт"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Сметките само за читање во контактов ќе се сокријат, но нема да се избришат."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Да се избрише овој контакт?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Да се избришат избраните контакти?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Контактите од сметките само за читање не може да се избришат, но може да се скријат."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"Контактите што ќе се избришат содржат детали од повеќе сметки. Деталите од сметките само за читање ќе се скријат, но нема да се избришат."</string>

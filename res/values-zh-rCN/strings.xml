@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"这是只读联系人信息。您无法删除此联系人，但可以将其隐藏。"</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"隐藏联系人"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"此联系人的只读账号将被隐藏，而不会被删除。"</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"要删除此联系人吗？"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"要删除所选联系人吗？"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"系统无法删除来自只读账号的联系人信息，但可以将这些信息隐藏。"</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"您要删除的联系人信息包含来自多个账号的详细信息。系统将隐藏来自只读账号的详细信息，而不会删除这些信息。"</string>

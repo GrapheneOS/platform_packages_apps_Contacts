@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"یہ رابطہ صرف پڑھنے والا ہے۔ آپ اسے چھپا سکتے ہیں، لیکن اسے حذف نہیں کیا جا سکتا۔"</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"رابطہ کو چھپائیں"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"اس رابطے کے صرف پڑھنے والے اکاؤنٹس مخفی ہوں گے، حذف نہیں۔"</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"اس رابطے کو حذف کریں؟"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"منتخب کردہ رابطے حذف کریں؟"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"آپ کے صرف پڑھنے والے اکاؤنٹس سے رابطے حذف نہیں کیے جا سکتے لیکن انہیں چھپایا جا سکتا ہے۔"</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"حذف ہونے والے رابطوں کی تفاصیل متعدد اکاؤنٹس پر مشتمل ہیں۔ صرف پڑھنے والے اکاؤنٹس کی تفاصیل چھپا دی جائیں گی، حذف نہیں کی جائیں گی۔"</string>

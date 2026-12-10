@@ -200,7 +200,6 @@
     <string name="readOnlyContactDeleteConfirmation">Read-only accounts in this contact will be hidden, not deleted.</string>
 
     <!-- Confirmation dialog. Shown after user selects to delete one writable contact [CHAR LIMIT=NONE]  -->
-    <string name="single_delete_confirmation">Delete this contact?</string>
 
     <!-- Confirmation dialog. Shown after user selects to delete multimple writable contacts. [CHAR LIMIT=NONE]  -->
     <string name="batch_delete_confirmation">Delete selected contacts?</string>

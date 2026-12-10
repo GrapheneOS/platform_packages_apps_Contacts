@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Энэ харилцагч зөвхөн унших боломжтой. Та үүнийг устгах боломжгүй ч нууцлах боломжтой."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Харилцагчийг нуух"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Энэ харилцагч доторх зөвхөн уншиж болох бүртгэлүүдийг устгахгүйгээр нууцлах болно."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Энэ харилцагчийн хаягийг устгах уу?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Сонгосон харилцагч хаягийг устгах уу?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Зөвхөн унших боломжтой бүртгэлийн харилцагчийг устгах боломжгүй, харин нуух боломжтой."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"Энэ харилцагчийн хаягт хэд хэдэн бүртгэлийн мэдээллийг агуулсан учир устгах боломжгүй.Зөвхөн унших боломжтой бүртгэлийг нуух боломжтой ч, устгах боломжгүй."</string>

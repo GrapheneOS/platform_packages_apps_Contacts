@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Бұл контакт тек қана оқу рұқсаты бар аккаунттан. Оны жою мүмкін емес, бірақ жасыруға болады."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Контактіні жасыру"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Тек қана оқу рұқсаты бар аккаунттар жасырылады, жойылмайды."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Осы контактіні жою керек пе?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Таңдалған контактілерді жою керек пе?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Тек оқуға арналған аккаунттардағы контактілерді жою мүмкін емес, бірақ оларды жасыруға болады."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"Жойылатын контактілерде бірнеше аккаунттан алынған мәліметтер бар. Тек оқуға арналған аккаунттардан алынған мәліметтер жойылмайды, жасырылады."</string>

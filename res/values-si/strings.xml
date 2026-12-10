@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"මෙම සම්බන්ධතාව කියවීමට-පමණී. එය මැකීමට නොහැකිය, නමුත් ඔබට එය සැඟවීමට හැකිය."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"සම්බන්ධතාව සඟවන්න"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"මෙම සම්බන්ධතාවෙහි කියවීමට-පමණී ගිණුම් සැඟවෙනු ඇත, නමුත් නොමැකෙනු ඇත."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"මෙම සම්බන්ධතාව මකන්නද?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"තෝරන ලද සම්බන්ධතා මකන්නද?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"ඔබේ කියවීමට-පමණි වන ගිණුම් වෙතින් වන සම්බන්ධතා මැකිය නොහැකිය, නමුත් ඒවා සැඟවිය හැකිය."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"මකන සම්බන්ධතාවල බහුවිධ ගිණුම්වලින් තොරතුරු ඇතුළත්ය. කියවීමට-පමණි වන ගිණුම් වෙතින් වන විස්තර නොමකනු ඇත, ඒවා සඟවනු ලැබේ."</string>

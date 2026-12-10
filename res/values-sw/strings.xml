@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Anwani hii inaweza kusomwa tu. Haiwezi kufutwa, lakini unaweza kuificha."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Ficha Anwani"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Akaunti zinazoweza kusomwa tu zilizo katika anwani hii zitafichwa wala hazitafutwa."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Je, ungependa kufuta anwani hii?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Ungependa kufuta anwani ulizochagua?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Anwani kutoka akaunti zako za kusoma pekee haziwezi kufutwa, lakini zinaweza kufichwa."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"Anwani unazotaka kufuta zina maelezo kutoka akaunti nyingi. Maelezo kutoka akaunti za kusoma pekee yatafichwa, bali hayatafutwa."</string>

@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"இது படிக்க மட்டுமேயான தொடர்பாகும். இதை நீக்கலாம், அதற்குப் பதிலாக மறைக்கவும் செய்யலாம்."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"தொடர்பை மறை"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"இந்தத் தொடர்பிலுள்ள படிக்க மட்டுமேயான கணக்குகள் மறைக்கப்படும், ஆனால் நீக்கப்படாது."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"தொடர்பை நீக்கவா?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"தேர்ந்தெடுத்த தொடர்புகளை நீக்கவா?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"படிக்க மட்டுமேயான கணக்குகளிலிருந்து தொடர்புகளை நீக்க முடியாது, ஆனால் அவற்றை மறைக்கலாம்."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"நீக்குவதற்குத் தேர்ந்தெடுத்த தொடர்புகளில் பல கணக்குகளின் விவரங்கள் உள்ளன. படிக்க மட்டுமேயான கணக்குகளின் விவரங்கள் மறைக்கப்படுமே தவிர நீக்கப்படாது."</string>

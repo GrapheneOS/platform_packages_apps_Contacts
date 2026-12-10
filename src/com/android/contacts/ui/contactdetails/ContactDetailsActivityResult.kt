@@ -9,11 +9,11 @@ import androidx.activity.result.ActivityResult
 import androidx.core.content.IntentCompat
 import com.android.contacts.activities.ContactEditorActivity
 import com.android.contacts.editor.EditorUiUtils
-import com.android.contacts.interactions.ContactDeletionInteraction
 import com.android.contacts.ui.contactdetails.screen.model.ContactDetailsAction as Action
+import com.android.contacts.ui.interactions.deletion.ContactDeletionActivity
 
 internal fun ActivityResult.isContactGone(): Boolean {
-    return resultCode == ContactDeletionInteraction.RESULT_CODE_DELETED ||
+    return resultCode == ContactDeletionActivity.RESULT_CODE_DELETED ||
         resultCode == ContactEditorActivity.RESULT_CODE_SPLIT
 }
 

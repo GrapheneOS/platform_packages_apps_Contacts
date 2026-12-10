@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Dieser Kontakt ist schreibgeschützt. Er kann nicht gelöscht, aber ausgeblendet werden."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Kontakt ausblenden"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Schreibgeschützte Konten in diesem Kontakt werden ausgeblendet, nicht gelöscht."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Diesen Kontakt löschen?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Ausgewählte Kontakte löschen?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Kontakte aus deinen schreibgeschützten Konten können nicht gelöscht, sondern nur ausgeblendet werden."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"Die zu löschenden Kontakte enthalten Informationen aus mehreren Konten. Informationen aus schreibgeschützten Konten werden nicht gelöscht, sondern nur ausgeblendet."</string>

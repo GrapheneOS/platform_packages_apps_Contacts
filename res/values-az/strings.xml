@@ -68,7 +68,6 @@
     <string name="readOnlyContactWarning" msgid="4158660823025751201">"Bu kontakt yalnız oxunmaq üçündür. O silinə bilməz lakin, gizlədə bilərsiniz."</string>
     <string name="readOnlyContactWarning_positive_button" msgid="2602676689104338036">"Kontaktı Gizlədin"</string>
     <string name="readOnlyContactDeleteConfirmation" msgid="2759786078454970110">"Bu kontaktdakı yalnız-oxunabilən hesablar gizlədiləcək, silinməyəcək."</string>
-    <string name="single_delete_confirmation" msgid="8260949300855537648">"Bu kontakt silinsin?"</string>
     <string name="batch_delete_confirmation" msgid="4149615167210863403">"Seçilmiş kontaktlar silinsin?"</string>
     <string name="batch_delete_read_only_contact_confirmation" msgid="381691735715182700">"Yalnız-oxunabilən hesablardan olan kontaktlar silinə bilməz, lakin gizlədilə bilər."</string>
     <string name="batch_delete_multiple_accounts_confirmation" msgid="4547718538924570984">"Silinəcək kontaktların çoxsaylı hesablardan detalları var. Yalnız-oxunabilən hesablardan olan detallar gizlədiləcək, silinməyəcək."</string>
