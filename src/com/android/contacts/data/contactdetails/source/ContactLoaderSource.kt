@@ -7,26 +7,30 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 internal interface ContactLoaderSource {
-    fun create(lookupUri: Uri): ContactLoader
+    fun create(
+        lookupUri: Uri,
+        loadGroupMetaData: Boolean = true,
+        postViewNotification: Boolean = true,
+        computeFormattedPhoneNumber: Boolean = true,
+    ): ContactLoader
 }
 
 internal class ContactLoaderSourceImpl @Inject constructor(
     @param:ApplicationContext private val context: Context,
 ) : ContactLoaderSource {
 
-    override fun create(lookupUri: Uri): ContactLoader {
+    override fun create(
+        lookupUri: Uri,
+        loadGroupMetaData: Boolean,
+        postViewNotification: Boolean,
+        computeFormattedPhoneNumber: Boolean,
+    ): ContactLoader {
         return ContactLoader(
             context,
             lookupUri,
-            LOAD_GROUP_META_DATA,
-            POST_VIEW_NOTIFICATION,
-            COMPUTE_FORMATTED_PHONE_NUMBER,
+            loadGroupMetaData,
+            postViewNotification,
+            computeFormattedPhoneNumber,
         )
-    }
-
-    private companion object {
-        const val LOAD_GROUP_META_DATA = true
-        const val POST_VIEW_NOTIFICATION = true
-        const val COMPUTE_FORMATTED_PHONE_NUMBER = true
     }
 }
