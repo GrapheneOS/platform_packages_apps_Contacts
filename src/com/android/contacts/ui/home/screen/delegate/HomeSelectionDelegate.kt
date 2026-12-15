@@ -27,7 +27,7 @@ internal class HomeSelectionDelegateImpl @Inject constructor(
     private var content: StateFlow<HomeContentState>? = null
 
     private val contacts: List<ContactItem>
-        get() = (content?.value as? HomeContentState.Loaded)?.contacts.orEmpty()
+        get() = (content?.value as? HomeContentState.Ready)?.contacts.orEmpty()
 
     override fun bind(content: StateFlow<HomeContentState>) {
         if (this.content != null) return

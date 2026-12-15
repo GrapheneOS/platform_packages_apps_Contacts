@@ -143,7 +143,7 @@ internal abstract class BaseHomeViewModelTest {
             lastContent = content
             lastSync = sync
             return when (content) {
-                is HomeContentState.Loaded -> mappedContent
+                is HomeContentState.Ready -> mappedContent
                 HomeContentState.Loading -> HomeUiState.Loading
             }
         }
@@ -158,12 +158,6 @@ internal abstract class BaseHomeViewModelTest {
         val CONTACTS: List<ContactItem> = listOf(CONTACT_1, CONTACT_2)
 
         val ACCOUNTS = listOf(AccountDisplayModelFactory.build(account = ACCOUNT))
-
-        val DIRECTORY_KEY = ContactItemKey.Directory(
-            directoryId = 1L,
-            id = 3L,
-            lookupKey = "lookup",
-        )
 
         val MAPPED_CONTENT = HomeUiState.Content(isCreateVisible = true)
     }

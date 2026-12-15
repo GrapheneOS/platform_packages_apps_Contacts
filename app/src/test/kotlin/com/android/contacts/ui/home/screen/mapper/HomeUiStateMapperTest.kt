@@ -70,7 +70,7 @@ internal class HomeUiStateMapperTest {
     }
 
     @Test
-    fun map_whenLoaded_mapsTheContent() {
+    fun map_whenReady_mapsTheContent() {
         val result = map()
 
         assertEquals(
@@ -354,7 +354,7 @@ internal class HomeUiStateMapperTest {
         return subject.map(
             state = state,
             accountFilter = accountFilter,
-            content = HomeContentState.Loaded(
+            content = HomeContentState.Ready(
                 contacts = contacts,
                 accounts = accounts,
                 canCreateContact = canCreateContact,

@@ -45,6 +45,7 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -131,7 +132,7 @@ internal class HomeViewModel @Inject constructor(
             accountsRepository.observeAccounts(AccountFilter.DRAWER_DISPLAYABLE),
             onCanCreateContact(),
         ) { contacts, accounts, canCreateContact ->
-            Content.Loaded(
+            Content.Ready(
                 contacts = contacts,
                 accounts = accounts.orEmpty(),
                 canCreateContact = canCreateContact,
@@ -263,7 +264,7 @@ internal class HomeViewModel @Inject constructor(
             .distinctUntilChanged()
     }
 
-    private fun getContacts(): Flow<List<ContactItem>> {
+    private fun getContacts(): Flow<List<ContactItem>?> {
         return combine(onAccount(), onRequiredData(), ::Pair)
             .flatMapLatest { (account, requiredData) ->
                 getContacts(
@@ -272,8 +273,9 @@ internal class HomeViewModel @Inject constructor(
                         requiredData = requiredData,
                     ),
                 )
+                    .map<_, List<ContactItem>?> { it.contacts }
+                    .onStart { emit(null) }
             }
-            .map { it.contacts }
     }
 
     private fun onAccount(): Flow<AccountModel?> {

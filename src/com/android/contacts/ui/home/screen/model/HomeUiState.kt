@@ -15,6 +15,7 @@ internal sealed interface HomeUiState {
         val accountState: HomeAccountUiState = HomeAccountUiState.Loading,
         val activeFilters: ImmutableSet<HomeContactsFilter> = persistentSetOf(),
         val contacts: ContactSectionedList = persistentMapOf(),
+        val isContactsLoading: Boolean = false,
         val selectionTitle: String? = null,
         val isSelecting: Boolean = false,
         val isSelectAllVisible: Boolean = false,

@@ -24,7 +24,7 @@ import org.robolectric.RobolectricTestRunner
 internal class HomeSelectionDelegateTest {
 
     private val holder = HomeStateHolder(SavedStateHandle())
-    private val content = MutableStateFlow<HomeContentState>(LOADED)
+    private val content = MutableStateFlow<HomeContentState>(READY)
 
     private val subject = HomeSelectionDelegateImpl(holder)
 
@@ -78,7 +78,7 @@ internal class HomeSelectionDelegateTest {
     @Test
     fun onContactClick_withOnlyRemovedContactsSelected_isNotASelectionClick() {
         subject.onAction(Action.ContactLongClick(CONTACT_1.key))
-        content.value = LOADED.copy(contacts = listOf(CONTACT_2, CONTACT_3))
+        content.value = READY.copy(contacts = listOf(CONTACT_2, CONTACT_3))
 
         assertFalse(subject.onContactClick(CONTACT_2.key))
         assertEquals(setOf(CONTACT_1.key), state.selectedKeys)
@@ -147,7 +147,7 @@ internal class HomeSelectionDelegateTest {
 
     @Test
     fun onAction_withSelectAllClickWithoutContacts_doesNothing() {
-        content.value = LOADED.copy(contacts = emptyList())
+        content.value = READY.copy(contacts = emptyList())
 
         subject.onAction(Action.SelectAllClick)
 
@@ -165,7 +165,7 @@ internal class HomeSelectionDelegateTest {
 
     @Test
     fun bind_whenAlreadyBound_keepsTheFirstContent() {
-        subject.bind(MutableStateFlow(LOADED.copy(contacts = emptyList())))
+        subject.bind(MutableStateFlow(READY.copy(contacts = emptyList())))
 
         subject.onAction(Action.SelectAllClick)
 
@@ -203,7 +203,7 @@ internal class HomeSelectionDelegateTest {
     @Test
     fun onAction_withShareClickForRemovedContacts_onlyClearsTheSelection() = runTest {
         subject.onAction(Action.ContactLongClick(CONTACT_1.key))
-        content.value = LOADED.copy(contacts = listOf(CONTACT_2))
+        content.value = READY.copy(contacts = listOf(CONTACT_2))
 
         holder.effects.test {
             subject.onAction(Action.ShareClick)
@@ -239,7 +239,7 @@ internal class HomeSelectionDelegateTest {
 
     @Test
     fun onAction_withDeleteConfirmed_deletesTheSelectedLocalContacts() = runTest {
-        content.value = LOADED.copy(contacts = CONTACTS + DIRECTORY_CONTACT)
+        content.value = READY.copy(contacts = CONTACTS + DIRECTORY_CONTACT)
         subject.onAction(Action.ContactLongClick(CONTACT_3.key))
         subject.onAction(Action.ContactLongClick(CONTACT_1.key))
         subject.onAction(Action.ContactLongClick(DIRECTORY_CONTACT.key))
@@ -261,7 +261,7 @@ internal class HomeSelectionDelegateTest {
 
     @Test
     fun onAction_withDeleteConfirmedForDirectoryContactsOnly_onlyClearsTheSelection() = runTest {
-        content.value = LOADED.copy(contacts = CONTACTS + DIRECTORY_CONTACT)
+        content.value = READY.copy(contacts = CONTACTS + DIRECTORY_CONTACT)
         subject.onAction(Action.ContactLongClick(DIRECTORY_CONTACT.key))
         subject.onAction(Action.DeleteClick)
 
@@ -303,7 +303,7 @@ internal class HomeSelectionDelegateTest {
     @Test
     fun onAction_withLinkClickForOneLocalAndOneDirectoryContact_onlyClearsTheSelection() =
         runTest {
-            content.value = LOADED.copy(contacts = CONTACTS + DIRECTORY_CONTACT)
+            content.value = READY.copy(contacts = CONTACTS + DIRECTORY_CONTACT)
             subject.onAction(Action.ContactLongClick(CONTACT_1.key))
             subject.onAction(Action.ContactLongClick(DIRECTORY_CONTACT.key))
 
@@ -328,7 +328,7 @@ internal class HomeSelectionDelegateTest {
             name = "Dan",
         )
 
-        val LOADED = HomeContentState.Loaded(
+        val READY = HomeContentState.Ready(
             contacts = CONTACTS,
             accounts = emptyList(),
             canCreateContact = true,

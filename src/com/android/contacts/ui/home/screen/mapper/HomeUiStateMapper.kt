@@ -37,17 +37,17 @@ internal class HomeUiStateMapperImpl @Inject constructor(
     ): HomeUiState {
         return when (content) {
             HomeContentState.Loading -> HomeUiState.Loading
-            is HomeContentState.Loaded -> mapLoaded(state, accountFilter, content, sync)
+            is HomeContentState.Ready -> mapReady(state, accountFilter, content, sync)
         }
     }
 
-    private fun mapLoaded(
+    private fun mapReady(
         state: HomeState,
         accountFilter: ContactsAccountFilter,
-        content: HomeContentState.Loaded,
+        content: HomeContentState.Ready,
         sync: HomeSyncState,
     ): HomeUiState.Content {
-        val contacts = content.contacts
+        val contacts = content.contacts.orEmpty()
         val selectedKeys = state.selectedKeys intersect contacts.mapTo(mutableSetOf()) { it.key }
         val isSelecting = selectedKeys.isNotEmpty()
 
@@ -59,6 +59,7 @@ internal class HomeUiStateMapperImpl @Inject constructor(
                 selectedKeys = selectedKeys,
                 showFavorites = true,
             ),
+            isContactsLoading = content.contacts == null,
             selectionTitle = when {
                 isSelecting -> resources.getQuantityString(
                     R.plurals.contactPickerSelectedTitle,
@@ -71,7 +72,7 @@ internal class HomeUiStateMapperImpl @Inject constructor(
             isSelectAllVisible = isSelecting && selectedKeys.size < contacts.size,
             isLinkVisible = selectedKeys.size > 1,
             isCreateVisible = !isSelecting && content.canCreateContact,
-            isImportVisible = contacts.isEmpty() && state.activeFilters.isEmpty(),
+            isImportVisible = content.contacts?.isEmpty() == true && state.activeFilters.isEmpty(),
             deleteConfirmationMessage = when {
                 state.isDeleteConfirmationVisible && isSelecting ->
                     resources.getString(R.string.batch_delete_confirmation)

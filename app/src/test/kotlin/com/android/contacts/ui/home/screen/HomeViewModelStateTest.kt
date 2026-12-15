@@ -56,7 +56,7 @@ internal class HomeViewModelStateTest : BaseHomeViewModelTest() {
         loadedViewModel()
 
         assertEquals(
-            Content.Loaded(contacts = CONTACTS, accounts = ACCOUNTS, canCreateContact = true),
+            Content.Ready(contacts = CONTACTS, accounts = ACCOUNTS, canCreateContact = true),
             uiStateMapper.lastContent,
         )
     }
@@ -68,7 +68,7 @@ internal class HomeViewModelStateTest : BaseHomeViewModelTest() {
         loadedViewModel()
 
         assertEquals(
-            Content.Loaded(contacts = emptyList(), accounts = ACCOUNTS, canCreateContact = true),
+            Content.Ready(contacts = emptyList(), accounts = ACCOUNTS, canCreateContact = true),
             uiStateMapper.lastContent,
         )
     }
@@ -80,7 +80,7 @@ internal class HomeViewModelStateTest : BaseHomeViewModelTest() {
         loadedViewModel()
 
         assertEquals(
-            Content.Loaded(contacts = CONTACTS, accounts = emptyList(), canCreateContact = true),
+            Content.Ready(contacts = CONTACTS, accounts = emptyList(), canCreateContact = true),
             uiStateMapper.lastContent,
         )
     }
@@ -197,7 +197,7 @@ internal class HomeViewModelStateTest : BaseHomeViewModelTest() {
         contacts.value = listOf(CONTACT_2)
         advanceUntilIdle()
 
-        assertEquals(listOf(CONTACT_2), (uiStateMapper.lastContent as Content.Loaded).contacts)
+        assertEquals(listOf(CONTACT_2), (uiStateMapper.lastContent as Content.Ready).contacts)
     }
 
     @Test
@@ -228,7 +228,7 @@ internal class HomeViewModelStateTest : BaseHomeViewModelTest() {
     fun uiState_withAllAccounts_canCreateAContact() = runTest {
         loadedViewModel()
 
-        assertTrue((uiStateMapper.lastContent as Content.Loaded).canCreateContact)
+        assertTrue((uiStateMapper.lastContent as Content.Ready).canCreateContact)
         coVerify(exactly = 0) { canCreateContactInAccount(any()) }
     }
 
@@ -239,7 +239,7 @@ internal class HomeViewModelStateTest : BaseHomeViewModelTest() {
 
         loadedViewModel()
 
-        assertFalse((uiStateMapper.lastContent as Content.Loaded).canCreateContact)
+        assertFalse((uiStateMapper.lastContent as Content.Ready).canCreateContact)
     }
 
     @Test
@@ -248,7 +248,7 @@ internal class HomeViewModelStateTest : BaseHomeViewModelTest() {
 
         loadedViewModel()
 
-        assertTrue((uiStateMapper.lastContent as Content.Loaded).canCreateContact)
+        assertTrue((uiStateMapper.lastContent as Content.Ready).canCreateContact)
         coVerify { canCreateContactInAccount(ACCOUNT) }
     }
 
@@ -333,7 +333,7 @@ internal class HomeViewModelStateTest : BaseHomeViewModelTest() {
         verify { selectionDelegate.bind(capture(contentSlot)) }
 
         assertEquals(
-            Content.Loaded(contacts = CONTACTS, accounts = ACCOUNTS, canCreateContact = true),
+            Content.Ready(contacts = CONTACTS, accounts = ACCOUNTS, canCreateContact = true),
             contentSlot.captured.value,
         )
     }

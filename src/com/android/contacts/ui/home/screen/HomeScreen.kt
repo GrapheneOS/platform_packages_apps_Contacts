@@ -177,6 +177,9 @@ private fun HomeContentInner(
                     modifier = Modifier.fillMaxSize(),
                 ) {
                     when {
+                        content.isContactsLoading -> {
+                            HomeLoading()
+                        }
                         isEmpty -> {
                             HomeEmpty(
                                 isCreateVisible = content.isCreateVisible,

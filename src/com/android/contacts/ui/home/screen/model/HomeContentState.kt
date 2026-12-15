@@ -7,8 +7,8 @@ internal sealed interface HomeContentState {
 
     data object Loading : HomeContentState
 
-    data class Loaded(
-        val contacts: List<ContactItem>,
+    data class Ready(
+        val contacts: List<ContactItem>?,
         val accounts: List<AccountDisplayModel>,
         val canCreateContact: Boolean,
     ) : HomeContentState
