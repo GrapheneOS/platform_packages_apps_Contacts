@@ -72,11 +72,11 @@ internal class NfcImportVCardViewModel @Inject constructor(
     private fun onScreenResumed() {
         if (hasResumedOnce) return
         hasResumedOnce = true
-        if (isSelectingAccount) return
 
         when {
             importJob != null -> Unit
             importStarted -> emitEffect(NfcImportVCardEffect.Close)
+            isSelectingAccount -> Unit
             else -> resolveAccount()
         }
     }
@@ -99,7 +99,6 @@ internal class NfcImportVCardViewModel @Inject constructor(
     }
 
     private fun onAccountSelected(account: AccountModel?) {
-        isSelectingAccount = false
         when (account) {
             null -> emitEffect(NfcImportVCardEffect.Close)
             else -> startImport(account)
