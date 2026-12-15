@@ -14,10 +14,11 @@ import com.android.contacts.data.contacts.model.ContactSearchColumn
 import com.android.contacts.data.settings.model.SortOrder
 import com.android.contacts.di.core.IoDispatcher
 import com.android.contacts.util.core.observeContentUri
+import com.android.contacts.util.core.queryCancellable
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.asExecutor
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 
 internal interface SearchContactsRepositoryDelegate {
@@ -29,8 +30,10 @@ internal interface SearchContactsRepositoryDelegate {
 
 internal class SearchContactsRepositoryDelegateImpl @Inject constructor(
     private val contentResolver: ContentResolver,
-    @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
+    @param:IoDispatcher ioDispatcher: CoroutineDispatcher,
 ) : SearchContactsRepositoryDelegate {
+
+    private val executor = ioDispatcher.asExecutor()
 
     override fun searchContacts(
         query: String,
@@ -38,16 +41,14 @@ internal class SearchContactsRepositoryDelegateImpl @Inject constructor(
     ): Flow<List<ContactSearchColumn>> {
         return observeContentUri(contentResolver, Contacts.CONTENT_URI)
             .map {
-                contentResolver.query(
-                    buildUri(query),
-                    SEARCH_PROJECTION,
-                    null,
-                    null,
-                    sortOrder.toSortKeyColumn(),
-                )?.use { it.toContactSearchColumns() }
+                contentResolver.queryCancellable(
+                    executor = executor,
+                    uri = buildUri(query),
+                    projection = SEARCH_PROJECTION,
+                    sortOrder = sortOrder.toSortKeyColumn(),
+                ) { it.toContactSearchColumns() }
                     .orEmpty()
             }
-            .flowOn(ioDispatcher)
     }
 
     private fun buildUri(query: String): Uri {

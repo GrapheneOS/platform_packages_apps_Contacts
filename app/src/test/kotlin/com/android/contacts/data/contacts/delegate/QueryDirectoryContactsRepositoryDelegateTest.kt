@@ -31,7 +31,7 @@ class QueryDirectoryContactsRepositoryDelegateTest {
 
     private val subject = QueryDirectoryContactsRepositoryDelegateImpl(
         contentResolver = contentResolver,
-        ioDispatcher = UnconfinedTestDispatcher(),
+        directoryQueryDispatcher = UnconfinedTestDispatcher(),
     )
 
     @Test

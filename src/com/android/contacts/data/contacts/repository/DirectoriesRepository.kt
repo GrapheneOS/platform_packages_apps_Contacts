@@ -10,10 +10,12 @@ import com.android.contacts.data.contacts.model.DirectoryColumn
 import com.android.contacts.data.contacts.model.DirectoryFilter
 import com.android.contacts.di.core.IoDispatcher
 import com.android.contacts.util.core.observeContentUri
+import com.android.contacts.util.core.queryCancellable
 import javax.inject.Inject
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.asExecutor
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 
 internal interface DirectoriesRepository {
@@ -22,8 +24,10 @@ internal interface DirectoriesRepository {
 
 internal class DirectoriesRepositoryImpl @Inject constructor(
     private val contentResolver: ContentResolver,
-    @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
+    @param:IoDispatcher ioDispatcher: CoroutineDispatcher,
 ) : DirectoriesRepository {
+
+    private val ioExecutor = ioDispatcher.asExecutor()
 
     override fun observe(filter: DirectoryFilter): Flow<List<DirectoryColumn>> {
         return when (filter) {
@@ -49,24 +53,25 @@ internal class DirectoriesRepositoryImpl @Inject constructor(
     ): Flow<List<DirectoryColumn>> {
         return observeContentUri(contentResolver, uri)
             .map { queryDirectories(uri, selection, filterById) }
-            .flowOn(ioDispatcher)
     }
 
-    private fun queryDirectories(
+    private suspend fun queryDirectories(
         uri: Uri,
         selection: String?,
         filterById: (Long) -> Boolean,
     ): List<DirectoryColumn> {
         @Suppress("TooGenericExceptionCaught")
         return try {
-            contentResolver.query(
-                uri,
-                PROJECTION,
-                selection,
-                null,
-                Directory._ID,
-            )?.use { it.toDirectories(filterById) }
+            contentResolver.queryCancellable(
+                executor = ioExecutor,
+                uri = uri,
+                projection = PROJECTION,
+                selection = selection,
+                sortOrder = Directory._ID,
+            ) { it.toDirectories(filterById) }
                 .orEmpty()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: RuntimeException) {
             Log.w(TAG, "Failed to query directories", e)
             emptyList()

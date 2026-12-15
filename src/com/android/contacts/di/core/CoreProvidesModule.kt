@@ -22,6 +22,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import java.io.File
+import javax.inject.Singleton
 import kotlin.random.Random
 import kotlin.time.TimeSource
 import kotlinx.coroutines.CoroutineDispatcher
@@ -67,6 +68,13 @@ internal class CoreProvidesModule {
     @SimReadDispatcher
     fun provideSimReadDispatcher(): CoroutineDispatcher {
         return ContactsExecutors.getSimReadExecutor().asCoroutineDispatcher()
+    }
+
+    @Provides
+    @Singleton
+    @DirectoryQueryDispatcher
+    fun provideDirectoryQueryDispatcher(): CoroutineDispatcher {
+        return Dispatchers.IO.limitedParallelism(MAX_PARALLEL_DIRECTORY_QUERIES)
     }
 
     // Folders
@@ -193,3 +201,6 @@ internal class CoreProvidesModule {
         return context.resources
     }
 }
+
+// Directory providers can block on the network: keep them from taking over the IO pool
+private const val MAX_PARALLEL_DIRECTORY_QUERIES = 4

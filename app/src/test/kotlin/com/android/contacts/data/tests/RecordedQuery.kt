@@ -6,8 +6,11 @@ import android.database.Cursor
 import android.database.MatrixCursor
 import android.net.Uri
 import android.os.Bundle
+import android.os.CancellationSignal
 import android.provider.ContactsContract
+import io.mockk.Call
 import io.mockk.CapturingSlot
+import io.mockk.MockKAnswerScope
 import io.mockk.every
 import io.mockk.slot
 
@@ -36,9 +39,7 @@ internal fun ContentResolver.givenQueryResult(
     result: (RecordedQuery) -> Cursor?,
 ): List<RecordedQuery> {
     val queries = mutableListOf<RecordedQuery>()
-    every {
-        query(any(), any(), any(), any(), any())
-    } answers {
+    val answer: MockKAnswerScope<Cursor?, Cursor?>.(Call) -> Cursor? = {
         val query = RecordedQuery(
             uri = arg(0),
             projection = arg(1),
@@ -49,6 +50,8 @@ internal fun ContentResolver.givenQueryResult(
         queries += query
         result(query)
     }
+    every { query(any(), any(), any(), any(), any()) } answers answer
+    every { query(any(), any(), any(), any(), any(), any<CancellationSignal>()) } answers answer
     return queries
 }
 
