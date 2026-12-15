@@ -26,7 +26,7 @@ internal class ContactDeletionEffectHandlerImpl(
         activity.startService(
             ContactSaveService.createDeleteMultipleContactsIntent(
                 activity,
-                effect.contactIds.toLongArray(),
+                ArrayList(effect.contactUris),
                 effect.names.toTypedArray(),
             ),
         )

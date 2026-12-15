@@ -13,7 +13,7 @@ internal class ContactDeletionUiStateMapperImpl @Inject constructor() :
     ContactDeletionUiStateMapper {
 
     override fun map(info: ContactDeletionInfo): State.Confirming {
-        return when (info.contactIds.size) {
+        return when (info.contactUris.size) {
             1 -> mapSingle(info)
             else -> mapMultiple(info)
         }

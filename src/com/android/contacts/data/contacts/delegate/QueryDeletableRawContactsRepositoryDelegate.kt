@@ -25,7 +25,7 @@ internal class QueryDeletableRawContactsRepositoryDelegateImpl @Inject construct
         if (contactIds.isEmpty()) return@withContext emptyList()
 
         val idsList = contactIds.joinToString(",")
-        val contactNames = queryContactNames(idsList) ?: return@withContext null
+        val contacts = queryContacts(idsList) ?: return@withContext null
 
         contentResolver.query(
             RawContacts.CONTENT_URI,
@@ -37,13 +37,14 @@ internal class QueryDeletableRawContactsRepositoryDelegateImpl @Inject construct
             buildList {
                 while (cursor.moveToNext()) {
                     val contactId = cursor.getLong(CONTACT_ID)
-                    val names = contactNames[contactId]
+                    val contact = contacts[contactId]
                     add(
                         DeletableRawContact(
                             id = cursor.getLong(RAW_CONTACT_ID),
                             contactId = contactId,
-                            displayName = names?.first,
-                            displayNameAlt = names?.second,
+                            lookupKey = contact?.lookupKey,
+                            displayName = contact?.displayName,
+                            displayNameAlt = contact?.displayNameAlt,
                             accountType = cursor.getString(ACCOUNT_TYPE),
                             accountDataSet = cursor.getString(DATA_SET),
                         ),
@@ -53,25 +54,34 @@ internal class QueryDeletableRawContactsRepositoryDelegateImpl @Inject construct
         }
     }
 
-    private fun queryContactNames(idsList: String): Map<Long, Pair<String?, String?>>? {
+    private fun queryContacts(idsList: String): Map<Long, ContactRow>? {
         return contentResolver.query(
             Contacts.CONTENT_URI,
-            CONTACT_NAMES_PROJECTION,
-            CONTACT_NAMES_SELECTION_PREFIX + idsList + CONTACT_NAMES_SELECTION_SUFFIX,
+            CONTACTS_PROJECTION,
+            CONTACTS_SELECTION_PREFIX + idsList + CONTACTS_SELECTION_SUFFIX,
             null,
             null,
         )?.use { cursor ->
             buildMap {
                 while (cursor.moveToNext()) {
                     put(
-                        cursor.getLong(CONTACT_NAMES_ID),
-                        cursor.getString(CONTACT_NAMES_DISPLAY_NAME) to
-                            cursor.getString(CONTACT_NAMES_DISPLAY_NAME_ALT),
+                        cursor.getLong(CONTACTS_ID),
+                        ContactRow(
+                            lookupKey = cursor.getString(CONTACTS_LOOKUP_KEY),
+                            displayName = cursor.getString(CONTACTS_DISPLAY_NAME),
+                            displayNameAlt = cursor.getString(CONTACTS_DISPLAY_NAME_ALT),
+                        ),
                     )
                 }
             }
         }
     }
+
+    private class ContactRow(
+        val lookupKey: String?,
+        val displayName: String?,
+        val displayNameAlt: String?,
+    )
 
     companion object {
         @VisibleForTesting
@@ -87,18 +97,20 @@ internal class QueryDeletableRawContactsRepositoryDelegateImpl @Inject construct
         private const val CONTACT_ID = 3
 
         @VisibleForTesting
-        val CONTACT_NAMES_PROJECTION = arrayOf(
+        val CONTACTS_PROJECTION = arrayOf(
             Contacts._ID,
+            Contacts.LOOKUP_KEY,
             Contacts.DISPLAY_NAME_PRIMARY,
             Contacts.DISPLAY_NAME_ALTERNATIVE,
         )
-        private const val CONTACT_NAMES_ID = 0
-        private const val CONTACT_NAMES_DISPLAY_NAME = 1
-        private const val CONTACT_NAMES_DISPLAY_NAME_ALT = 2
+        private const val CONTACTS_ID = 0
+        private const val CONTACTS_LOOKUP_KEY = 1
+        private const val CONTACTS_DISPLAY_NAME = 2
+        private const val CONTACTS_DISPLAY_NAME_ALT = 3
 
         @VisibleForTesting
-        const val CONTACT_NAMES_SELECTION_PREFIX = "${Contacts._ID} IN ("
-        const val CONTACT_NAMES_SELECTION_SUFFIX = ")"
+        const val CONTACTS_SELECTION_PREFIX = "${Contacts._ID} IN ("
+        const val CONTACTS_SELECTION_SUFFIX = ")"
 
         @VisibleForTesting
         const val SELECTION_PREFIX =

@@ -1,5 +1,8 @@
 package com.android.contacts.domain.contacts.usecase
 
+import android.content.ContentUris
+import android.net.Uri
+import android.provider.ContactsContract.Contacts
 import android.util.Log
 import com.android.contacts.data.contacts.model.DeletableRawContact
 import com.android.contacts.data.contacts.repository.RawContactsRepository
@@ -34,7 +37,9 @@ internal class GetContactDeletionInfoImpl @Inject constructor(
         val rawContactsByContact = rawContacts.groupBy { it.contactId }
 
         return ContactDeletionInfo(
-            contactIds = rawContactsByContact.keys.toList(),
+            contactUris = rawContactsByContact.map { (contactId, contactRawContacts) ->
+                contactUri(contactId, contactRawContacts.firstNotNullOfOrNull { it.lookupKey })
+            },
             names = rawContactsByContact.values.mapNotNull { contactRawContacts ->
                 contactRawContacts.firstNotNullOfOrNull { it.preferredName(displayOrder) }
             },
@@ -49,6 +54,12 @@ internal class GetContactDeletionInfoImpl @Inject constructor(
             rawContact.accountDataSet,
         )
         return type == null || type.areContactsWritable()
+    }
+
+    private fun contactUri(contactId: Long, lookupKey: String?): Uri {
+        return lookupKey?.takeIf { it.isNotEmpty() }
+            ?.let { Contacts.getLookupUri(contactId, it) }
+            ?: ContentUris.withAppendedId(Contacts.CONTENT_URI, contactId)
     }
 
     private fun DeletableRawContact.preferredName(displayOrder: DisplayOrder): String? {
