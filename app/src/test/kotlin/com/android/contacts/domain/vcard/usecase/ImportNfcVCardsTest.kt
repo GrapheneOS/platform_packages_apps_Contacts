@@ -1,4 +1,4 @@
-package com.android.contacts.domain
+package com.android.contacts.domain.vcard.usecase
 
 import android.net.Uri
 import app.cash.turbine.test
@@ -9,9 +9,6 @@ import com.android.contacts.domain.vcard.model.ImportNfcVCardResult as Result
 import com.android.contacts.domain.vcard.model.ImportVCardError as Error
 import com.android.contacts.domain.vcard.model.VCardDetails
 import com.android.contacts.domain.vcard.model.VCardVersion
-import com.android.contacts.domain.vcard.usecase.ImportNfcVCardsImpl
-import com.android.contacts.domain.vcard.usecase.ParseVCardDetails
-import com.android.contacts.domain.vcard.usecase.VCardServiceRunner
 import com.android.contacts.tests.factory.AccountModelFactory
 import com.android.contacts.tests.targetContext
 import com.android.contacts.vcard.ImportRequest
@@ -19,14 +16,15 @@ import com.android.contacts.vcard.VCardImportExportListener
 import com.android.contacts.vcard.VCardService
 import com.android.vcard.VCardConfig
 import com.android.vcard.exception.VCardException
+import io.mockk.Runs
 import io.mockk.coEvery
 import io.mockk.every
+import io.mockk.just
 import io.mockk.mockk
 import io.mockk.slot
 import io.mockk.verify
 import java.io.IOException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -131,14 +129,20 @@ class ImportNfcVCardsTest {
         }
 
     @Test
-    fun whenServiceNeverReportsBack_emitsUnknownAfterTheTimeout() =
+    fun whenServiceNeverReportsBack_emitsUnknownAfterTheTimeoutAndCancelsTheJob() =
         runTest {
-            every { vCardServiceRunner.invoke() } returns emptyFlow()
+            val jobId = 7
+            mockImportCallback { listener, request ->
+                listener.onImportProcessed(request, jobId, 0)
+            }
+            every { vCardService.handleCancelRequest(any(), any()) } just Runs
 
             buildSubject()(account, data).test {
                 assertEquals(Result.Failed(Error.Unknown), awaitItem())
                 awaitComplete()
             }
+
+            verify { vCardService.handleCancelRequest(match { it.jobId == jobId }, null) }
         }
 
     @Test
