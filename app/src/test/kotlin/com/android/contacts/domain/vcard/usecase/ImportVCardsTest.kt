@@ -1,13 +1,10 @@
-package com.android.contacts.domain
+package com.android.contacts.domain.vcard.usecase
 
 import android.net.Uri
 import app.cash.turbine.test
 import com.android.contacts.domain.vcard.model.ImportVCardError as Error
 import com.android.contacts.domain.vcard.model.VCardDetails
 import com.android.contacts.domain.vcard.model.VCardVersion
-import com.android.contacts.domain.vcard.usecase.ImportVCardsImpl
-import com.android.contacts.domain.vcard.usecase.ParseVCardDetails
-import com.android.contacts.domain.vcard.usecase.VCardServiceRunner
 import com.android.contacts.model.account.AccountWithDataSet
 import com.android.contacts.tests.factory.AccountModelFactory
 import com.android.contacts.tests.factory.ImportVCardSourceFactory

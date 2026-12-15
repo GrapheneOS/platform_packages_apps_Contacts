@@ -1,9 +1,8 @@
-package com.android.contacts.domain
+package com.android.contacts.domain.vcard.usecase
 
 import android.content.ContentResolver
 import android.net.Uri
 import com.android.contacts.domain.vcard.model.VCardVersion
-import com.android.contacts.domain.vcard.usecase.ParseVCardDetailsImpl
 import com.android.vcard.VCardConfig
 import com.android.vcard.exception.VCardException
 import io.mockk.every

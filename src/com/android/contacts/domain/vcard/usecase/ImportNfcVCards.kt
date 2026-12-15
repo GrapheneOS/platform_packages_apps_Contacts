@@ -29,8 +29,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
-import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.launch
 
 internal fun interface ImportNfcVCards {
@@ -56,10 +56,9 @@ internal class ImportNfcVCardsImpl @Inject constructor(
                 close()
                 return@callbackFlow
             }
-
-            vCardServiceRunner()
-                .take(1)
-                .collect { it.handleImportRequest(listOf(request), Listener(this)) }
+            val listener = Listener(this)
+            val service = vCardServiceRunner().first()
+            service.handleImportRequest(listOf(request), listener)
 
             // Sometimes the VCardService import fails without calling the listener
             val timeoutJob = launch {
@@ -69,7 +68,13 @@ internal class ImportNfcVCardsImpl @Inject constructor(
                 close()
             }
 
-            awaitClose { timeoutJob.cancel() }
+            awaitClose {
+                timeoutJob.cancel()
+                val jobId = listener.jobId
+                if (!listener.isFinished && jobId != null) {
+                    service.handleCancelRequest(CancelRequest(jobId, request.displayName), null)
+                }
+            }
         }
             .catch {
                 when (it) {
@@ -117,11 +122,18 @@ internal class ImportNfcVCardsImpl @Inject constructor(
         private val scope: ProducerScope<Result>,
     ) : VCardImportExportListener {
 
+        @Volatile
+        var jobId: Int? = null
+
+        @Volatile
+        var isFinished = false
+
         override fun onImportFinished(
             request: ImportRequest,
             jobId: Int,
             uri: Uri?,
         ) {
+            isFinished = true
             scope.launch {
                 val contactLookupUri = uri?.let { rawContactsRepository.getContactLookupUri(it) }
                 finish(Result.Imported(contactLookupUri))
@@ -140,6 +152,7 @@ internal class ImportNfcVCardsImpl @Inject constructor(
         }
 
         private fun finish(result: Result) {
+            isFinished = true
             scope.trySend(result)
             scope.close()
         }
@@ -148,7 +161,10 @@ internal class ImportNfcVCardsImpl @Inject constructor(
             request: ImportRequest,
             jobId: Int,
             sequence: Int,
-        ): Notification? = null
+        ): Notification? {
+            this.jobId = jobId
+            return null
+        }
 
         override fun onImportParsed(
             request: ImportRequest,

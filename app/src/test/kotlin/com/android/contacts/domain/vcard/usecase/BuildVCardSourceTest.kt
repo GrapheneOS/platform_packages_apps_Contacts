@@ -1,9 +1,7 @@
-package com.android.contacts.domain
+package com.android.contacts.domain.vcard.usecase
 
 import android.content.Context
 import androidx.core.net.toUri
-import com.android.contacts.domain.vcard.usecase.BuildVCardSourceImpl
-import com.android.contacts.domain.vcard.usecase.ResolveFileDisplayName
 import com.android.contacts.tests.factory.ImportVCardSourceFactory
 import com.android.contacts.util.core.SaveUriToFile
 import com.android.contacts.vcard.VCardService
