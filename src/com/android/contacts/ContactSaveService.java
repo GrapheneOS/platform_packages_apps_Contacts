@@ -119,6 +119,7 @@ public class ContactSaveService extends IntentService {
     public static final String ACTION_DELETE_MULTIPLE_CONTACTS = "deleteMultipleContacts";
     public static final String EXTRA_CONTACT_URI = "contactUri";
     public static final String EXTRA_CONTACT_IDS = "contactIds";
+    public static final String EXTRA_CONTACT_URIS = "contactUris";
     public static final String EXTRA_STARRED_FLAG = "starred";
     public static final String EXTRA_DISPLAY_NAME = "extraDisplayName";
     public static final String EXTRA_DISPLAY_NAME_ARRAY = "extraDisplayNameArray";
@@ -1127,33 +1128,34 @@ public class ContactSaveService extends IntentService {
      * Creates an intent that can be sent to this service to delete multiple contacts.
      */
     public static Intent createDeleteMultipleContactsIntent(Context context,
-            long[] contactIds, final String[] names) {
+            ArrayList<Uri> contactUris, final String[] names) {
         Intent serviceIntent = new Intent(context, ContactSaveService.class);
         serviceIntent.setAction(ContactSaveService.ACTION_DELETE_MULTIPLE_CONTACTS);
-        serviceIntent.putExtra(ContactSaveService.EXTRA_CONTACT_IDS, contactIds);
+        serviceIntent.putParcelableArrayListExtra(ContactSaveService.EXTRA_CONTACT_URIS,
+                contactUris);
         serviceIntent.putExtra(ContactSaveService.EXTRA_DISPLAY_NAME_ARRAY, names);
         return serviceIntent;
     }
 
     private void deleteMultipleContacts(Intent intent) {
-        final long[] contactIds = intent.getLongArrayExtra(EXTRA_CONTACT_IDS);
-        if (contactIds == null) {
+        final ArrayList<Uri> contactUris =
+                intent.getParcelableArrayListExtra(EXTRA_CONTACT_URIS, Uri.class);
+        if (contactUris == null) {
             Log.e(TAG, "Invalid arguments for deleteMultipleContacts request");
             return;
         }
-        for (long contactId : contactIds) {
-            final Uri contactUri = ContentUris.withAppendedId(Contacts.CONTENT_URI, contactId);
+        for (Uri contactUri : contactUris) {
             getContentResolver().delete(contactUri, null, null);
         }
         final String[] names = intent.getStringArrayExtra(
                 ContactSaveService.EXTRA_DISPLAY_NAME_ARRAY);
         final String deleteToastMessage;
-        if (contactIds.length != names.length || names.length == 0) {
+        if (contactUris.size() != names.length || names.length == 0) {
             MessageFormat msgFormat = new MessageFormat(
                 getResources().getString(R.string.contacts_deleted_toast),
                 Locale.getDefault());
             Map<String, Object> arguments = new HashMap<>();
-            arguments.put("count", contactIds.length);
+            arguments.put("count", contactUris.size());
             deleteToastMessage = msgFormat.format(arguments);
         } else if (names.length == 1) {
             deleteToastMessage = getResources().getString(

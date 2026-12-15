@@ -1,5 +1,6 @@
 package com.android.contacts.ui.interactions.deletion.screen
 
+import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import com.android.contacts.R
@@ -94,7 +95,7 @@ internal class ContactDeletionViewModelTest {
         subject.effects.test {
             subject.onAction(Action.ConfirmClick)
             assertEquals(
-                Effect.Delete(contactIds = INFO.contactIds, names = INFO.names),
+                Effect.Delete(contactUris = INFO.contactUris, names = INFO.names),
                 awaitItem(),
             )
         }
@@ -132,7 +133,7 @@ internal class ContactDeletionViewModelTest {
     private companion object {
         val CONTACT_IDS = longArrayOf(1L, 2L)
         val INFO = ContactDeletionInfo(
-            contactIds = listOf(1L, 2L),
+            contactUris = listOf(mockk<Uri>(), mockk<Uri>()),
             names = listOf("Ada", "Grace"),
             writableCount = 2,
             readOnlyCount = 0,

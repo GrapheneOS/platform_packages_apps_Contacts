@@ -1,8 +1,10 @@
 package com.android.contacts.ui.interactions.deletion.screen.mapper
 
+import android.net.Uri
 import com.android.contacts.R
 import com.android.contacts.domain.contacts.model.ContactDeletionInfo
 import com.android.contacts.ui.interactions.deletion.screen.model.ContactDeletionUiState as State
+import io.mockk.mockk
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -88,7 +90,7 @@ internal class ContactDeletionUiStateMapperTest {
     }
 
     private fun info(contacts: Int, writable: Int, readOnly: Int) = ContactDeletionInfo(
-        contactIds = (1L..contacts).toList(),
+        contactUris = List(contacts) { mockk<Uri>() },
         names = emptyList(),
         writableCount = writable,
         readOnlyCount = readOnly,

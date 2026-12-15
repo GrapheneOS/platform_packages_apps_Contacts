@@ -1,5 +1,7 @@
 package com.android.contacts.domain.contacts.usecase
 
+import android.content.ContentUris
+import android.provider.ContactsContract.Contacts
 import com.android.contacts.data.contacts.model.DeletableRawContact
 import com.android.contacts.data.contacts.repository.RawContactsRepository
 import com.android.contacts.data.settings.model.DisplayOrder
@@ -20,7 +22,10 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
 
+@RunWith(RobolectricTestRunner::class)
 internal class GetContactDeletionInfoTest {
 
     private val rawContactsRepository = mockk<RawContactsRepository>()
@@ -116,12 +121,36 @@ internal class GetContactDeletionInfoTest {
 
         assertEquals(
             ContactDeletionInfo(
-                contactIds = listOf(1L, 2L, 3L),
+                contactUris = listOf(
+                    ContentUris.withAppendedId(Contacts.CONTENT_URI, 1L),
+                    ContentUris.withAppendedId(Contacts.CONTENT_URI, 2L),
+                    ContentUris.withAppendedId(Contacts.CONTENT_URI, 3L),
+                ),
                 names = listOf("Ada", "Grace"),
                 writableCount = 5,
                 readOnlyCount = 0,
             ),
             result,
+        )
+    }
+
+    @Test
+    fun withLookupKeys_returnsLookupUris() = runTest {
+        givenRawContacts(
+            rawContact(id = 10L, contactId = 1L, lookupKey = "lookup-1"),
+            rawContact(id = 11L, contactId = 2L, lookupKey = null),
+            rawContact(id = 12L, contactId = 3L, lookupKey = ""),
+        )
+
+        val result = subject(listOf(1L, 2L, 3L))!!
+
+        assertEquals(
+            listOf(
+                Contacts.getLookupUri(1L, "lookup-1"),
+                ContentUris.withAppendedId(Contacts.CONTENT_URI, 2L),
+                ContentUris.withAppendedId(Contacts.CONTENT_URI, 3L),
+            ),
+            result.contactUris,
         )
     }
 
@@ -174,12 +203,14 @@ internal class GetContactDeletionInfoTest {
     private fun rawContact(
         id: Long,
         contactId: Long,
+        lookupKey: String? = null,
         displayName: String? = null,
         displayNameAlt: String? = null,
         accountType: String? = WRITABLE_TYPE,
     ) = DeletableRawContact(
         id = id,
         contactId = contactId,
+        lookupKey = lookupKey,
         displayName = displayName,
         displayNameAlt = displayNameAlt,
         accountType = accountType,

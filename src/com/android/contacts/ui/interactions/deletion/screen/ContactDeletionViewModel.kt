@@ -78,7 +78,7 @@ internal class ContactDeletionViewModel @Inject constructor(
         val info = info ?: return
         emitEffect(
             Effect.Delete(
-                contactIds = info.contactIds,
+                contactUris = info.contactUris,
                 names = info.names,
             ),
         )

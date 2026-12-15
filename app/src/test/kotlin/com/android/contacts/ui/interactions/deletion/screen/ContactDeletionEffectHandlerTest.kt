@@ -2,6 +2,7 @@ package com.android.contacts.ui.interactions.deletion.screen
 
 import android.app.Activity
 import android.content.Intent
+import android.net.Uri
 import com.android.contacts.ContactSaveService
 import com.android.contacts.ui.interactions.deletion.screen.model.ContactDeletionEffect as Effect
 import io.mockk.every
@@ -51,12 +52,14 @@ internal class ContactDeletionEffectHandlerTest {
             ContactSaveService.createDeleteMultipleContactsIntent(any(), any(), any())
         } returns intent
 
-        subject.handle(Effect.Delete(contactIds = listOf(1L, 2L), names = listOf("Ada")))
+        val uris = listOf(Uri.parse("content://contacts/1"), Uri.parse("content://contacts/2"))
+
+        subject.handle(Effect.Delete(contactUris = uris, names = listOf("Ada")))
 
         verify {
             ContactSaveService.createDeleteMultipleContactsIntent(
                 activity,
-                longArrayOf(1L, 2L),
+                ArrayList(uris),
                 arrayOf("Ada"),
             )
         }
