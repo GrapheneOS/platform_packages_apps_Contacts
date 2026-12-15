@@ -8,6 +8,7 @@ import com.android.contacts.domain.accounts.model.AccountFilter
 import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.domain.accounts.usecase.LoadAccounts
 import com.android.contacts.domain.vcard.model.ImportNfcVCardResult
+import com.android.contacts.domain.vcard.model.ImportVCardError
 import com.android.contacts.domain.vcard.usecase.ImportNfcVCards
 import com.android.contacts.ui.vcard.nfc.screen.model.NfcImportVCardAction
 import com.android.contacts.ui.vcard.nfc.screen.model.NfcImportVCardEffect
@@ -85,7 +86,13 @@ internal class NfcImportVCardViewModel @Inject constructor(
         viewModelScope.launch {
             val accounts = loadAccounts(AccountFilter.CONTACTS_INSERTABLE)
                 .first()
-                .map { it.account }
+                ?.map { it.account }
+
+            if (accounts == null) {
+                emitEffect(NfcImportVCardEffect.ShowImportError(ImportVCardError.Unknown))
+                emitEffect(NfcImportVCardEffect.Close)
+                return@launch
+            }
 
             when (accounts.size) {
                 0 -> startImport(AccountModel.NULL)

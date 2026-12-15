@@ -118,6 +118,10 @@ internal class SimImportViewModel @Inject constructor(
 
         loadAccounts(AccountFilter.CONTACTS_INSERTABLE)
             .onEach { newAccounts ->
+                if (newAccounts == null) {
+                    close(isSuccessful = false)
+                    return@onEach
+                }
                 accounts.value = newAccounts
                 currentAccount.value = findCurrentAccount(newAccounts)
             }

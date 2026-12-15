@@ -41,9 +41,12 @@ internal class ResolveAttachPhotoTargetImpl @Inject constructor(
     private suspend fun resolveNewRawContactTarget(): AttachPhotoTarget {
         val accounts = loadAccounts(AccountFilter.CONTACTS_INSERTABLE)
             .first()
-            .map { it.account }
+            ?.map { it.account }
 
         return when {
+            accounts == null -> {
+                AttachPhotoTarget.NotFound
+            }
             shouldPromptForDefaultAccount(accounts) -> {
                 AttachPhotoTarget.NeedsAccountSelection
             }

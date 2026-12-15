@@ -90,6 +90,23 @@ internal class GroupsViewModelTest {
         }
 
     @Test
+    fun whenAccountsFailToLoad_close() =
+        runTest(context = mainDispatcherRule.testDispatcher) {
+            every { getGroups(any(), any()) } returns flowOf(emptyList())
+            every { loadAccounts(any()) } returns flowOf(null)
+            val viewModel = createViewModel()
+
+            viewModel.uiState.test {
+                advanceUntilIdle()
+                cancelAndIgnoreRemainingEvents()
+            }
+
+            viewModel.effects.test {
+                assertEquals(Effect.Close, awaitItem())
+            }
+        }
+
+    @Test
     fun whenGroupsAndAccountsAreLoading_stateIsLoading() =
         runTest(context = mainDispatcherRule.testDispatcher) {
             val viewModel = createViewModel()

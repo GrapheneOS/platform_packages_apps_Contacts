@@ -104,6 +104,16 @@ internal class ResolveAttachPhotoTargetTest {
             )
         }
 
+    @Test
+    fun whenNoWritableRawContact_andAccountsFailToLoad_returnsNotFound() = runTest {
+        givenWritableRawContacts()
+        every { loadAccounts(AccountFilter.CONTACTS_INSERTABLE) } returns flowOf(null)
+
+        assertEquals(AttachPhotoTarget.NotFound, subject(CONTACT_URI))
+        verify(exactly = 0) { shouldPromptForDefaultAccount(any()) }
+        verify(exactly = 0) { getDefaultAccount() }
+    }
+
     private fun givenWritableRawContacts(vararg rawContacts: RawContactWithAccount) {
         every { loadRawContacts(CONTACT_URI, onlyWritable = true) } returns flowOf(
             RawContactsResult(
