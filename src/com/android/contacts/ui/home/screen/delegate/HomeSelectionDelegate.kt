@@ -40,9 +40,9 @@ internal class HomeSelectionDelegateImpl @Inject constructor(
             HomeAction.Selection.CancelClick -> clear()
             HomeAction.Selection.SelectAllClick -> selectAll()
             HomeAction.Selection.ShareClick -> onShareClick()
-            HomeAction.Selection.DeleteClick -> setDeleteConfirmationVisible(true)
+            HomeAction.Selection.DeleteClick -> onDeleteClick()
             HomeAction.Selection.DeleteConfirmed -> onDeleteConfirmed()
-            HomeAction.Selection.DeleteDismissed -> setDeleteConfirmationVisible(false)
+            HomeAction.Selection.DeleteDismissed -> dismissDeleteConfirmation()
             HomeAction.Selection.LinkClick -> onLinkClick()
         }
     }
@@ -54,17 +54,18 @@ internal class HomeSelectionDelegateImpl @Inject constructor(
     }
 
     override fun clear() {
-        holder.update { it.copy(selectedKeys = emptySet(), isDeleteConfirmationVisible = false) }
+        holder.update { it.copy(selectedKeys = emptySet(), deleteConfirmationKeys = null) }
     }
 
     private fun toggle(key: ContactItemKey) {
+        val selectedKeys = selectedKeys()
         holder.update { state ->
-            val selectedKeys = state.selectedKeys
             state.copy(
                 selectedKeys = when (key) {
                     in selectedKeys -> selectedKeys - key
                     else -> selectedKeys + key
                 },
+                deleteConfirmationKeys = null,
             )
         }
     }
@@ -73,13 +74,15 @@ internal class HomeSelectionDelegateImpl @Inject constructor(
         val contacts = contacts
         if (contacts.isEmpty()) return
         holder.update { state ->
-            state.copy(selectedKeys = contacts.mapTo(mutableSetOf()) { it.key })
+            state.copy(
+                selectedKeys = contacts.mapTo(mutableSetOf()) { it.key },
+                deleteConfirmationKeys = null,
+            )
         }
     }
 
     private fun onShareClick() {
-        val contacts = contacts
-        val selectedKeys = selectedKeys(contacts)
+        val selectedKeys = holder.state.value.selectedKeys
         val lookupKeys = contacts
             .filter { it.key in selectedKeys }
             .mapNotNull { it.lookupKey }
@@ -89,10 +92,22 @@ internal class HomeSelectionDelegateImpl @Inject constructor(
         clear()
     }
 
+    private fun onDeleteClick() {
+        val selectedKeys = selectedKeys()
+        if (selectedKeys.isEmpty()) return
+        holder.update { it.copy(deleteConfirmationKeys = selectedKeys) }
+    }
+
     private fun onDeleteConfirmed() {
-        val contacts = contacts
-        val selectedKeys = selectedKeys(contacts)
-        val deletable = contacts.filter { it.key in selectedKeys && it.key is ContactItemKey.Local }
+        val confirmedKeys = holder.state.value.deleteConfirmationKeys
+        // The selection changed (a background sync, for example) after the confirmation opened
+        if (confirmedKeys == null || confirmedKeys != selectedKeys()) {
+            dismissDeleteConfirmation()
+            return
+        }
+        val deletable = contacts.filter {
+            it.key in confirmedKeys && it.key is ContactItemKey.Local
+        }
         if (deletable.isNotEmpty()) {
             holder.send(
                 HomeEffect.DeleteContacts(
@@ -104,8 +119,8 @@ internal class HomeSelectionDelegateImpl @Inject constructor(
         clear()
     }
 
-    private fun setDeleteConfirmationVisible(isVisible: Boolean) {
-        holder.update { it.copy(isDeleteConfirmationVisible = isVisible) }
+    private fun dismissDeleteConfirmation() {
+        holder.update { it.copy(deleteConfirmationKeys = null) }
     }
 
     private fun onLinkClick() {
@@ -118,7 +133,7 @@ internal class HomeSelectionDelegateImpl @Inject constructor(
         clear()
     }
 
-    private fun selectedKeys(contacts: List<ContactItem> = this.contacts): Set<ContactItemKey> {
+    private fun selectedKeys(): Set<ContactItemKey> {
         return holder.state.value.selectedKeys intersect contacts.mapTo(mutableSetOf()) { it.key }
     }
 

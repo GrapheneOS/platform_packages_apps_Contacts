@@ -74,7 +74,7 @@ internal class HomeUiStateMapperImpl @Inject constructor(
             isCreateVisible = !isSelecting && content.canCreateContact,
             isImportVisible = content.contacts?.isEmpty() == true && state.activeFilters.isEmpty(),
             deleteConfirmationMessage = when {
-                state.isDeleteConfirmationVisible && isSelecting ->
+                isSelecting && state.deleteConfirmationKeys == selectedKeys ->
                     resources.getString(R.string.batch_delete_confirmation)
                 else -> null
             },

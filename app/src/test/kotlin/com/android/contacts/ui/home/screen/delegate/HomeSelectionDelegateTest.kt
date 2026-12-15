@@ -216,15 +216,61 @@ internal class HomeSelectionDelegateTest {
     // Delete
 
     @Test
-    fun onAction_withDeleteClick_showsTheDeleteConfirmation() {
+    fun onAction_withDeleteClick_confirmsTheSelection() {
         subject.onAction(Action.ContactLongClick(CONTACT_1.key))
 
         subject.onAction(Action.DeleteClick)
 
         assertEquals(
-            HomeState(selectedKeys = setOf(CONTACT_1.key), isDeleteConfirmationVisible = true),
+            HomeState(
+                selectedKeys = setOf(CONTACT_1.key),
+                deleteConfirmationKeys = setOf(CONTACT_1.key),
+            ),
             state,
         )
+    }
+
+    @Test
+    fun onAction_withDeleteClick_confirmsOnlyTheContactsStillInTheList() {
+        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
+        subject.onAction(Action.ContactLongClick(CONTACT_2.key))
+        content.value = READY.copy(contacts = listOf(CONTACT_2, CONTACT_3))
+
+        subject.onAction(Action.DeleteClick)
+
+        assertEquals(setOf(CONTACT_2.key), state.deleteConfirmationKeys)
+    }
+
+    @Test
+    fun onAction_withDeleteClickWithOnlyRemovedContactsSelected_doesNothing() {
+        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
+        content.value = READY.copy(contacts = listOf(CONTACT_2, CONTACT_3))
+
+        subject.onAction(Action.DeleteClick)
+
+        assertEquals(HomeState(selectedKeys = setOf(CONTACT_1.key)), state)
+    }
+
+    @Test
+    fun onAction_withLongClickAfterTheConfirmedContactIsRemoved_doesNotConfirmTheNewSelection() {
+        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
+        subject.onAction(Action.DeleteClick)
+        content.value = READY.copy(contacts = listOf(CONTACT_2, CONTACT_3))
+
+        subject.onAction(Action.ContactLongClick(CONTACT_2.key))
+
+        // The removed contact is dropped from the selection too
+        assertEquals(HomeState(selectedKeys = setOf(CONTACT_2.key)), state)
+    }
+
+    @Test
+    fun onAction_withSelectAllClick_dismissesTheDeleteConfirmation() {
+        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
+        subject.onAction(Action.DeleteClick)
+
+        subject.onAction(Action.SelectAllClick)
+
+        assertEquals(HomeState(selectedKeys = CONTACTS.mapTo(mutableSetOf()) { it.key }), state)
     }
 
     @Test
@@ -257,6 +303,33 @@ internal class HomeSelectionDelegateTest {
             )
         }
         assertEquals(HomeState(), state)
+    }
+
+    @Test
+    fun onAction_withDeleteConfirmedAfterAConfirmedContactIsRemoved_deletesNothing() = runTest {
+        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
+        subject.onAction(Action.ContactLongClick(CONTACT_2.key))
+        subject.onAction(Action.DeleteClick)
+        content.value = READY.copy(contacts = listOf(CONTACT_2, CONTACT_3))
+
+        holder.effects.test {
+            subject.onAction(Action.DeleteConfirmed)
+
+            expectNoEvents()
+        }
+        assertEquals(HomeState(selectedKeys = setOf(CONTACT_1.key, CONTACT_2.key)), state)
+    }
+
+    @Test
+    fun onAction_withDeleteConfirmedWithoutConfirmation_deletesNothing() = runTest {
+        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
+
+        holder.effects.test {
+            subject.onAction(Action.DeleteConfirmed)
+
+            expectNoEvents()
+        }
+        assertEquals(HomeState(selectedKeys = setOf(CONTACT_1.key)), state)
     }
 
     @Test

@@ -7,6 +7,6 @@ import kotlinx.parcelize.Parcelize
 @Parcelize
 internal data class HomeState(
     val selectedKeys: Set<ContactItemKey> = emptySet(),
-    val isDeleteConfirmationVisible: Boolean = false,
+    val deleteConfirmationKeys: Set<ContactItemKey>? = null,
     val activeFilters: Set<HomeContactsFilter> = emptySet(),
 ) : Parcelable
