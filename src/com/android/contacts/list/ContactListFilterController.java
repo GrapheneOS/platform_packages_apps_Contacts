@@ -176,6 +176,12 @@ class ContactListFilterControllerImpl extends ContactListFilterController {
                         ContactListFilter.restoreDefaultPreferences(getSharedPreferences()),
                         false, notifyListeners);
                 break;
+            case ContactListFilter.FILTER_TYPE_DEVICE_CONTACTS:
+                // Legacy device filters have no account: they always refer to the local account
+                if (mFilter.accountType == null && mFilter.accountName == null) {
+                    break;
+                }
+            case ContactListFilter.FILTER_TYPE_SIM_CONTACTS:
             case ContactListFilter.FILTER_TYPE_ACCOUNT:
                 if (!filterAccountExists()) {
                     // The current account filter points to invalid account. Use "all" filter
