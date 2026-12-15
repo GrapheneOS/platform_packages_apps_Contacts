@@ -32,9 +32,12 @@ internal object ContactShareIntents {
                 Uri.withAppendedPath(Contacts.CONTENT_VCARD_URI, lookupKeys.single())
             }
             else -> {
+                // Lookup keys are already encoded. The provider decodes the path segment,
+                // splits on ':' and then decodes each key, so the joined string needs one more
+                // layer of encoding.
                 Uri.withAppendedPath(
                     Contacts.CONTENT_MULTI_VCARD_URI,
-                    Uri.encode(lookupKeys.joinToString(LOOKUP_KEY_SEPARATOR) { Uri.encode(it) }),
+                    Uri.encode(lookupKeys.joinToString(LOOKUP_KEY_SEPARATOR)),
                 )
             }
         }

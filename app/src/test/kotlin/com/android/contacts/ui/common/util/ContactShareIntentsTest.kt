@@ -66,10 +66,15 @@ internal class ContactShareIntentsTest {
     }
 
     @Test
-    fun build_withSeveralContacts_encodesEachLookupKey() {
-        val stream = build("a:b", "c/d").sendIntent().stream()
+    fun build_withSeveralContacts_preservesEncodedLookupKeys() {
+        val stream = build("1234i${Uri.encode("a/b")}", "5678i${Uri.encode("c:d")}")
+            .sendIntent()
+            .stream()
 
-        assertEquals("${Uri.encode("a:b")}:${Uri.encode("c/d")}", stream.lastPathSegment)
+        assertEquals(
+            listOf("1234ia/b", "5678ic:d"),
+            stream.lastPathSegment!!.split(":").map(Uri::decode),
+        )
     }
 
     @Test
