@@ -76,6 +76,11 @@ internal class ContactDeletionViewModel @Inject constructor(
 
     private fun confirm() {
         val info = info ?: return
+        if (info.contactUris.isEmpty()) {
+            Log.e(TAG, "No contacts to delete")
+            emitEffect(Effect.Close)
+            return
+        }
         emitEffect(
             Effect.Delete(
                 contactUris = info.contactUris,

@@ -168,6 +168,12 @@
         other {Contacts deleted}
     }</string>
 
+    <!-- Toast shown when none of the contacts that the user has selected could be deleted. [CHAR LIMIT=50] -->
+    <string name="contacts_delete_error_toast"> {count, plural,
+        =1    {Couldn\'t delete contact}
+        other {Couldn\'t delete contacts}
+    }</string>
+
     <!-- List header indicating the number of contacts in the list [CHAR LIMIT=30] -->
     <string name="contacts_count"> {count, plural,
         =1    {# contact}
