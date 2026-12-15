@@ -2,6 +2,7 @@ package com.android.contacts.data.contacts.delegate
 
 import android.content.ContentResolver
 import android.database.MatrixCursor
+import android.provider.ContactsContract.Contacts
 import android.provider.ContactsContract.RawContacts
 import com.android.contacts.data.contacts.model.DeletableRawContact
 import io.mockk.every
@@ -48,7 +49,28 @@ internal class QueryDeletableRawContactsRepositoryDelegateTest {
             contentResolver.query(
                 RawContacts.CONTENT_URI,
                 QueryDeletableRawContactsRepositoryDelegateImpl.PROJECTION,
-                QueryDeletableRawContactsRepositoryDelegateImpl.SELECTION_PREFIX + "1,2)",
+                QueryDeletableRawContactsRepositoryDelegateImpl.SELECTION_PREFIX +
+                    "1,2" +
+                    QueryDeletableRawContactsRepositoryDelegateImpl.SELECTION_SUFFIX,
+                null,
+                null,
+            )
+        }
+    }
+
+    @Test
+    fun withContactIds_queriesTheContactNames() = runTest {
+        givenRows()
+
+        subject.queryDeletableRawContacts(listOf(1L, 2L))
+
+        verify {
+            contentResolver.query(
+                Contacts.CONTENT_URI,
+                QueryDeletableRawContactsRepositoryDelegateImpl.CONTACT_NAMES_PROJECTION,
+                QueryDeletableRawContactsRepositoryDelegateImpl.CONTACT_NAMES_SELECTION_PREFIX +
+                    "1,2" +
+                    QueryDeletableRawContactsRepositoryDelegateImpl.CONTACT_NAMES_SELECTION_SUFFIX,
                 null,
                 null,
             )
@@ -64,10 +86,12 @@ internal class QueryDeletableRawContactsRepositoryDelegateTest {
     }
 
     @Test
-    fun withRows_mapsThemToRawContacts() = runTest {
+    fun withRows_mapsThemToRawContactsWithTheirContactNames() = runTest {
         givenRows(
-            arrayOf(10L, "com.google", null, 1L, "Ada Lovelace", "Lovelace, Ada"),
-            arrayOf(11L, "local", "plus", 2L, null, null),
+            arrayOf(10L, "com.google", null, 1L),
+            arrayOf(11L, "local", "plus", 2L),
+            arrayOf(12L, "local", null, 1L),
+            contactNames = listOf(arrayOf(1L, "Ada Lovelace", "Lovelace, Ada")),
         )
 
         val result = subject.queryDeletableRawContacts(listOf(1L, 2L))
@@ -90,6 +114,14 @@ internal class QueryDeletableRawContactsRepositoryDelegateTest {
                     accountType = "local",
                     accountDataSet = "plus",
                 ),
+                DeletableRawContact(
+                    id = 12L,
+                    contactId = 1L,
+                    displayName = "Ada Lovelace",
+                    displayNameAlt = "Lovelace, Ada",
+                    accountType = "local",
+                    accountDataSet = null,
+                ),
             ),
             result,
         )
@@ -102,10 +134,24 @@ internal class QueryDeletableRawContactsRepositoryDelegateTest {
         assertNull(subject.queryDeletableRawContacts(listOf(1L)))
     }
 
-    private fun givenRows(vararg rows: Array<Any?>) {
-        every { contentResolver.query(any(), any(), any(), any(), any()) } answers {
+    private fun givenRows(
+        vararg rows: Array<Any?>,
+        contactNames: List<Array<Any?>> = emptyList(),
+    ) {
+        every {
+            contentResolver.query(RawContacts.CONTENT_URI, any(), any(), any(), any())
+        } answers {
             MatrixCursor(QueryDeletableRawContactsRepositoryDelegateImpl.PROJECTION).apply {
                 rows.forEach { addRow(it) }
+            }
+        }
+        every {
+            contentResolver.query(Contacts.CONTENT_URI, any(), any(), any(), any())
+        } answers {
+            MatrixCursor(
+                QueryDeletableRawContactsRepositoryDelegateImpl.CONTACT_NAMES_PROJECTION,
+            ).apply {
+                contactNames.forEach { addRow(it) }
             }
         }
     }
