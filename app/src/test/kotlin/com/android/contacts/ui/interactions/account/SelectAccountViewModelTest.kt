@@ -83,6 +83,20 @@ class SelectAccountViewModelTest {
             }
         }
 
+    @Test
+    fun close_whenAccountsFailToLoad_isEmittedWithoutAccount() =
+        runTest(context = mainDispatcherRule.testDispatcher) {
+            val viewModel = createViewModel(loadAccounts = { flowOf(null) })
+
+            viewModel.effects.test {
+                viewModel.uiState.test {
+                    advanceUntilIdle()
+                    cancelAndIgnoreRemainingEvents()
+                }
+                assertEquals(Effect.Close(account = null), awaitItem())
+            }
+        }
+
     private fun createViewModel(
         savedStateHandle: SavedStateHandle = SavedStateHandle(),
         loadAccounts: LoadAccounts = { emptyFlow() },

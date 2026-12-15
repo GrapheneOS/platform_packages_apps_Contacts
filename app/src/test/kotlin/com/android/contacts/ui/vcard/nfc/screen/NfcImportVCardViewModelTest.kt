@@ -105,6 +105,25 @@ internal class NfcImportVCardViewModelTest {
         }
 
     @Test
+    fun screenResumed_whenAccountsFailToLoad_showErrorAndCloseWithoutImporting() =
+        runTest(context = mainDispatcherRule.testDispatcher) {
+            val importNfcVCards = buildImportNfcVCards()
+            val viewModel = createViewModel(
+                loadAccounts = { flowOf(null) },
+                importNfcVCards = importNfcVCards,
+            )
+
+            viewModel.effects.test {
+                viewModel.onAction(Action.ScreenResumed)
+                advanceUntilIdle()
+                assertEquals(Effect.ShowImportError(ImportVCardError.Unknown), awaitItem())
+                assertEquals(Effect.Close, awaitItem())
+            }
+
+            verify(exactly = 0) { importNfcVCards(any(), any()) }
+        }
+
+    @Test
     fun screenResumed_whenResumedAgain_doNothing() =
         runTest(context = mainDispatcherRule.testDispatcher) {
             val loadAccounts = mockk<LoadAccounts> {

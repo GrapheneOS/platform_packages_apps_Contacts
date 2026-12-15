@@ -28,7 +28,7 @@ internal class LoadAccountsWithContactsCountImpl @Inject constructor(
         ) { accounts, counts ->
             ContactsCount(
                 all = counts?.all ?: 0,
-                byAccount = accounts.associateWith { account ->
+                byAccount = accounts.orEmpty().associateWith { account ->
                     counts?.byAccount[account.account] ?: 0
                 },
             )

@@ -17,7 +17,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 
 internal fun interface LoadAccounts {
-    operator fun invoke(filter: AccountFilter?): Flow<List<AccountDisplayModel>>
+    operator fun invoke(filter: AccountFilter?): Flow<List<AccountDisplayModel>?>
 }
 
 internal class LoadAccountsImpl @Inject constructor(
@@ -30,7 +30,7 @@ internal class LoadAccountsImpl @Inject constructor(
 
     override operator fun invoke(
         filter: AccountFilter?,
-    ): Flow<List<AccountDisplayModel>> {
+    ): Flow<List<AccountDisplayModel>?> {
         return buildBroadcastReceiverFlow(
             IntentFilter(AccountTypeManager.BROADCAST_ACCOUNTS_CHANGED),
         )
@@ -38,7 +38,7 @@ internal class LoadAccountsImpl @Inject constructor(
             .flowOn(coroutineDispatcher)
     }
 
-    private fun load(filter: AccountFilter?): List<AccountDisplayModel> {
+    private fun load(filter: AccountFilter?): List<AccountDisplayModel>? {
         val filterPredicate = accountFilterMapper.map(filter)
         return try {
             accountTypeManager
@@ -53,9 +53,9 @@ internal class LoadAccountsImpl @Inject constructor(
         }
     }
 
-    private fun onLoadError(e: Exception): List<AccountDisplayModel> {
+    private fun onLoadError(e: Exception): List<AccountDisplayModel>? {
         Log.w(TAG, "Could not load accounts", e)
-        return emptyList()
+        return null
     }
 
     companion object {

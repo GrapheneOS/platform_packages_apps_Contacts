@@ -26,7 +26,7 @@ internal class CanSwitchAccountsImpl @Inject constructor(
 ) : CanSwitchAccounts {
     override operator fun invoke(): Flow<Boolean> {
         return loadAccounts(AccountFilter.DRAWER_DISPLAYABLE)
-            .map { it.size > 1 }
+            .map { it != null && it.size > 1 }
             .distinctUntilChanged()
     }
 

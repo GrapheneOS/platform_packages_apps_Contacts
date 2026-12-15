@@ -78,11 +78,11 @@ internal class GroupsViewModel @Inject constructor(
 
     private fun buildState(
         groups: List<Group>?,
-        insertableAccounts: List<AccountDisplayModel>,
+        insertableAccounts: List<AccountDisplayModel>?,
         defaultAccount: AccountModel?,
     ): State {
-        if (groups == null) {
-            Log.w(TAG, "Failed to load groups")
+        if (groups == null || insertableAccounts == null) {
+            Log.w(TAG, "Failed to load groups or accounts")
             emitEffect(Effect.Close)
             return State.Loading
         }

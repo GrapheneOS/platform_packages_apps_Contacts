@@ -18,7 +18,9 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 
 internal interface SelectAccountScreenModel {
@@ -47,6 +49,8 @@ internal class SelectAccountViewModel @Inject constructor(
 
     override val uiState =
         loadAccounts(accountFilter)
+            .onEach { if (it == null) emitEffect(Effect.Close(account = null)) }
+            .filterNotNull()
             .map {
                 State(
                     titleId = titleResId,

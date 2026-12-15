@@ -48,7 +48,7 @@ internal class SeedTestDataImpl @Inject constructor(
      *  - First account from the accounts list
      */
     private suspend fun getDeviceAccount(): AccountModel? {
-        val accounts = loadAccounts(AccountFilter.CONTACTS_INSERTABLE).first()
+        val accounts = loadAccounts(AccountFilter.CONTACTS_INSERTABLE).first().orEmpty()
         return accounts.firstOrNull { it.isDeviceAccount }?.account
             ?: getDefaultAccount()
             ?: accounts.firstOrNull()?.account

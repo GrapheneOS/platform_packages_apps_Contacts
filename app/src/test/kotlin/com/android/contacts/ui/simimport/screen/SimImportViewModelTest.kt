@@ -144,6 +144,16 @@ class SimImportViewModelTest {
         }
 
     @Test
+    fun close_whenLoadAccountsFails_isEmittedAsUnsuccessful() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val subject = createViewModel(loadAccounts = { flowOf(null) })
+
+            subject.effects.test {
+                assertEquals(Effect.Close(isSuccessful = false), awaitItem())
+            }
+        }
+
+    @Test
     fun state_whenLoadSimContactsIsEmpty_isEmptyNoContacts() =
         runTest(mainDispatcherRule.testDispatcher) {
             val account = AccountDisplayModelFactory.build()
