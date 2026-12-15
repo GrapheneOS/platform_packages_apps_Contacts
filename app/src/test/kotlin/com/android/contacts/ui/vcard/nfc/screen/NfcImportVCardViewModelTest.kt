@@ -202,9 +202,34 @@ internal class NfcImportVCardViewModelTest {
             }
 
             assertEquals(
-                false,
+                true,
                 savedStateHandle.get<Boolean>(NfcImportVCardViewModel.KEY_SELECTING_ACCOUNT),
             )
+            verify(exactly = 0) { importNfcVCards(any(), any()) }
+        }
+
+    @Test
+    fun accountSelected_whenAccountIsNullBeforeResumeAfterRecreation_closeWithoutResolvingAgain() =
+        runTest(context = mainDispatcherRule.testDispatcher) {
+            val loadAccounts = mockk<LoadAccounts>()
+            val importNfcVCards = buildImportNfcVCards()
+            val viewModel = createViewModel(
+                savedStateHandle = buildSavedStateHandle(
+                    NfcImportVCardViewModel.KEY_SELECTING_ACCOUNT to true,
+                ),
+                loadAccounts = loadAccounts,
+                importNfcVCards = importNfcVCards,
+            )
+
+            viewModel.effects.test {
+                viewModel.onAction(Action.AccountSelected(null))
+                viewModel.onAction(Action.ScreenResumed)
+                advanceUntilIdle()
+                assertEquals(Effect.Close, awaitItem())
+                expectNoEvents()
+            }
+
+            verify(exactly = 0) { loadAccounts(any()) }
             verify(exactly = 0) { importNfcVCards(any(), any()) }
         }
 
