@@ -1140,23 +1140,28 @@ public class ContactSaveService extends IntentService {
     private void deleteMultipleContacts(Intent intent) {
         final ArrayList<Uri> contactUris =
                 intent.getParcelableArrayListExtra(EXTRA_CONTACT_URIS, Uri.class);
-        if (contactUris == null) {
+        if (contactUris == null || contactUris.isEmpty()) {
             Log.e(TAG, "Invalid arguments for deleteMultipleContacts request");
             return;
         }
+        int deletedCount = 0;
         for (Uri contactUri : contactUris) {
-            getContentResolver().delete(contactUri, null, null);
+            if (getContentResolver().delete(contactUri, null, null) > 0) {
+                deletedCount++;
+            } else {
+                Log.w(TAG, "Contact not deleted: " + contactUri);
+            }
         }
         final String[] names = intent.getStringArrayExtra(
                 ContactSaveService.EXTRA_DISPLAY_NAME_ARRAY);
         final String deleteToastMessage;
-        if (contactUris.size() != names.length || names.length == 0) {
-            MessageFormat msgFormat = new MessageFormat(
-                getResources().getString(R.string.contacts_deleted_toast),
-                Locale.getDefault());
-            Map<String, Object> arguments = new HashMap<>();
-            arguments.put("count", contactUris.size());
-            deleteToastMessage = msgFormat.format(arguments);
+        if (deletedCount == 0) {
+            deleteToastMessage = formatCountMessage(
+                    R.string.contacts_delete_error_toast, contactUris.size());
+        } else if (deletedCount != contactUris.size()
+                || names == null || deletedCount != names.length || names.length == 0) {
+            deleteToastMessage = formatCountMessage(
+                    R.string.contacts_deleted_toast, deletedCount);
         } else if (names.length == 1) {
             deleteToastMessage = getResources().getString(
                     R.string.contacts_deleted_one_named_toast, (Object[]) names);
@@ -1175,6 +1180,14 @@ public class ContactSaveService extends IntentService {
                         .show();
             }
         });
+    }
+
+    private String formatCountMessage(int messageRes, int count) {
+        MessageFormat msgFormat = new MessageFormat(
+                getResources().getString(messageRes), Locale.getDefault());
+        Map<String, Object> arguments = new HashMap<>();
+        arguments.put("count", count);
+        return msgFormat.format(arguments);
     }
 
     /**

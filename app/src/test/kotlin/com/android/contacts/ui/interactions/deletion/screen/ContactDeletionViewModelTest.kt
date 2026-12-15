@@ -102,6 +102,20 @@ internal class ContactDeletionViewModelTest {
     }
 
     @Test
+    fun onConfirmClickWithoutContactUris_close() = runTest(mainDispatcherRule.testDispatcher) {
+        val info = INFO.copy(contactUris = emptyList())
+        coEvery { getContactDeletionInfo(any()) } returns info
+        every { uiStateMapper.map(info) } returns CONFIRMING
+        val subject = createViewModel()
+        advanceUntilIdle()
+
+        subject.effects.test {
+            subject.onAction(Action.ConfirmClick)
+            assertEquals(Effect.Close, awaitItem())
+        }
+    }
+
+    @Test
     fun onConfirmClickBeforeLoading_doesNothing() = runTest(mainDispatcherRule.testDispatcher) {
         val subject = createViewModel()
 
