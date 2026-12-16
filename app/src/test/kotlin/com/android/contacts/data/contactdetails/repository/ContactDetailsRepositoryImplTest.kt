@@ -20,7 +20,7 @@ import com.android.contacts.ContactSaveService
 import com.android.contacts.data.contactdetails.mapper.ContactDetailsMapper
 import com.android.contacts.data.contactdetails.model.ContactDetailsResult
 import com.android.contacts.data.contactdetails.model.DirectoryContactPrefill
-import com.android.contacts.data.contactdetails.source.ContactLoaderSource
+import com.android.contacts.data.contactdetails.source.ContactDetailsLoaderSource
 import com.android.contacts.model.Contact
 import com.android.contacts.model.ContactLoader
 import com.android.contacts.model.RawContact
@@ -54,7 +54,7 @@ import org.robolectric.RuntimeEnvironment
 @RunWith(RobolectricTestRunner::class)
 internal class ContactDetailsRepositoryImplTest {
 
-    private val contactLoaderSource = mockk<ContactLoaderSource>()
+    private val contactDetailsLoaderSource = mockk<ContactDetailsLoaderSource>()
     private val contactDetailsMapper = mockk<ContactDetailsMapper>()
     private val contentResolver = mockk<ContentResolver>(relaxed = true)
     private val contactLoader = mockk<ContactLoader>(relaxed = true)
@@ -64,7 +64,7 @@ internal class ContactDetailsRepositoryImplTest {
 
     private val repository = ContactDetailsRepositoryImpl(
         context = context,
-        contactLoaderSource = contactLoaderSource,
+        contactLoaderSource = contactDetailsLoaderSource,
         contactDetailsMapper = contactDetailsMapper,
         contentResolver = contentResolver,
         ioDispatcher = UnconfinedTestDispatcher(),
@@ -73,7 +73,7 @@ internal class ContactDetailsRepositoryImplTest {
 
     @Before
     fun setUp() {
-        every { contactLoaderSource.create(any()) } returns contactLoader
+        every { contactDetailsLoaderSource.create(any()) } returns contactLoader
         every { contactLoader.registerListener(any(), capture(listenerSlot)) } just Runs
         every { contactDetailsMapper.map(any(), any()) } returns MAPPED_DETAILS
         every { context.startService(capture(serviceIntentSlot)) } returns null
@@ -148,7 +148,7 @@ internal class ContactDetailsRepositoryImplTest {
     @Test
     fun observeContactDetails_startsTheLoaderForTheLookupUri() = runTest {
         repository.observeContactDetails(LOOKUP_URI, excludedMimeTypes = emptySet()).test {
-            verify { contactLoaderSource.create(LOOKUP_URI) }
+            verify { contactDetailsLoaderSource.create(LOOKUP_URI) }
             verify { contactLoader.startLoading() }
             cancelAndIgnoreRemainingEvents()
         }
@@ -160,7 +160,9 @@ internal class ContactDetailsRepositoryImplTest {
             givenLookupRow(contactId = 7L, lookupKey = "lookup-key")
 
             repository.observeContactDetails(LEGACY_URI, excludedMimeTypes = emptySet()).test {
-                verify { contactLoaderSource.create(Contacts.getLookupUri(7L, "lookup-key")) }
+                verify {
+                    contactDetailsLoaderSource.create(Contacts.getLookupUri(7L, "lookup-key"))
+                }
                 cancelAndIgnoreRemainingEvents()
             }
         }
@@ -172,7 +174,7 @@ internal class ContactDetailsRepositoryImplTest {
 
             repository.observeContactDetails(LEGACY_URI, excludedMimeTypes = emptySet()).test {
                 assertEquals(ContactDetailsResult.NotFound, awaitItem())
-                verify(exactly = 0) { contactLoaderSource.create(any()) }
+                verify(exactly = 0) { contactDetailsLoaderSource.create(any()) }
                 cancelAndIgnoreRemainingEvents()
             }
         }

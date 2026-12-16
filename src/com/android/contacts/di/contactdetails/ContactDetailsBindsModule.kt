@@ -16,8 +16,8 @@ import com.android.contacts.data.contactdetails.repository.ContactDetailsReposit
 import com.android.contacts.data.contactdetails.repository.ContactDetailsRepositoryImpl
 import com.android.contacts.data.contactdetails.repository.ContactShortcutRepository
 import com.android.contacts.data.contactdetails.repository.ContactShortcutRepositoryImpl
-import com.android.contacts.data.contactdetails.source.ContactLoaderSource
-import com.android.contacts.data.contactdetails.source.ContactLoaderSourceImpl
+import com.android.contacts.data.contactdetails.source.ContactDetailsLoaderSource
+import com.android.contacts.data.contactdetails.source.ContactDetailsLoaderSourceImpl
 import com.android.contacts.data.contactdetails.source.RingtoneTitleSource
 import com.android.contacts.data.contactdetails.source.RingtoneTitleSourceImpl
 import com.android.contacts.domain.contactdetails.mapper.ContactEntryContentMapper
@@ -72,9 +72,9 @@ internal abstract class ContactDetailsBindsModule {
 
     @Binds
     @Reusable
-    abstract fun bindContactLoaderSource(
-        impl: ContactLoaderSourceImpl,
-    ): ContactLoaderSource
+    abstract fun bindContactDetailsLoaderSource(
+        impl: ContactDetailsLoaderSourceImpl,
+    ): ContactDetailsLoaderSource
 
     @Binds
     @Reusable

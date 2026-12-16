@@ -1,7 +1,7 @@
 package com.android.contacts.data.editor.repository
 
 import android.net.Uri
-import com.android.contacts.data.contactdetails.source.ContactLoaderSource
+import com.android.contacts.data.editor.source.ContactEditorLoaderSource
 import com.android.contacts.di.core.IoDispatcher
 import com.android.contacts.model.Contact
 import javax.inject.Inject
@@ -13,19 +13,14 @@ internal interface ContactEditorRepository {
 }
 
 internal class ContactEditorRepositoryImpl @Inject constructor(
-    private val contactLoaderSource: ContactLoaderSource,
+    private val contactLoaderSource: ContactEditorLoaderSource,
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
 ) : ContactEditorRepository {
 
     override suspend fun loadContact(lookupUri: Uri): Contact? {
         return withContext(ioDispatcher) {
             contactLoaderSource
-                .create(
-                    lookupUri = lookupUri,
-                    loadGroupMetaData = true,
-                    postViewNotification = false,
-                    computeFormattedPhoneNumber = false,
-                )
+                .create(lookupUri)
                 .loadInBackground()
                 ?.takeIf { it.isLoaded }
         }

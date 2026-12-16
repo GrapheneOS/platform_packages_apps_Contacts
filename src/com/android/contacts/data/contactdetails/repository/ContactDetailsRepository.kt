@@ -20,7 +20,7 @@ import com.android.contacts.data.contactdetails.mapper.ContactDetailsMapper
 import com.android.contacts.data.contactdetails.model.ContactDetailsResult
 import com.android.contacts.data.contactdetails.model.DirectoryContactPrefill
 import com.android.contacts.data.contactdetails.model.LoadedContact
-import com.android.contacts.data.contactdetails.source.ContactLoaderSource
+import com.android.contacts.data.contactdetails.source.ContactDetailsLoaderSource
 import com.android.contacts.di.core.IoDispatcher
 import com.android.contacts.di.core.MainDispatcher
 import com.android.contacts.model.Contact
@@ -53,7 +53,7 @@ internal interface ContactDetailsRepository {
 
 internal class ContactDetailsRepositoryImpl @Inject constructor(
     @param:ApplicationContext private val context: Context,
-    private val contactLoaderSource: ContactLoaderSource,
+    private val contactLoaderSource: ContactDetailsLoaderSource,
     private val contactDetailsMapper: ContactDetailsMapper,
     private val contentResolver: ContentResolver,
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,

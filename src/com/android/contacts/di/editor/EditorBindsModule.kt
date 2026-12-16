@@ -2,6 +2,8 @@ package com.android.contacts.di.editor
 
 import com.android.contacts.data.editor.repository.ContactEditorRepository
 import com.android.contacts.data.editor.repository.ContactEditorRepositoryImpl
+import com.android.contacts.data.editor.source.ContactEditorLoaderSource
+import com.android.contacts.data.editor.source.ContactEditorLoaderSourceImpl
 import com.android.contacts.ui.editor.contact.screen.mapper.ContactEditorArgumentsMapper
 import com.android.contacts.ui.editor.contact.screen.mapper.ContactEditorArgumentsMapperImpl
 import com.android.contacts.ui.editor.contact.screen.mapper.ContactEditorUiStateMapper
@@ -21,6 +23,12 @@ internal abstract class EditorBindsModule {
     abstract fun bindContactEditorRepository(
         impl: ContactEditorRepositoryImpl,
     ): ContactEditorRepository
+
+    @Binds
+    @Reusable
+    abstract fun bindContactEditorLoaderSource(
+        impl: ContactEditorLoaderSourceImpl,
+    ): ContactEditorLoaderSource
 
     @Binds
     @Reusable

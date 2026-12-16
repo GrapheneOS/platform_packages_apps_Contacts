@@ -11,11 +11,11 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 
 @RunWith(RobolectricTestRunner::class)
-internal class ContactLoaderSourceImplTest {
+internal class ContactDetailsLoaderSourceImplTest {
 
     private val context: Context = RuntimeEnvironment.getApplication()
 
-    private val source = ContactLoaderSourceImpl(context = context)
+    private val source = ContactDetailsLoaderSourceImpl(context = context)
 
     @Test
     fun create_returnsALoaderForTheLookupUri() {
