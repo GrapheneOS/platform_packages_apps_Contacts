@@ -228,7 +228,7 @@ class QueryContactsRepositoryDelegateTest {
         subject.queryContacts(
             searchQuery = null,
             sortOrder = SortOrder.GIVEN_NAME_FIRST,
-            requiredData = setOf(ContactDataRequirement.PHONE_NUMBER),
+            dataRequirements = setOf(ContactDataRequirement.PHONE_NUMBER),
         ).first()
 
         val query = queries.single()
@@ -243,7 +243,7 @@ class QueryContactsRepositoryDelegateTest {
         subject.queryContacts(
             searchQuery = null,
             sortOrder = SortOrder.GIVEN_NAME_FIRST,
-            requiredData = setOf(ContactDataRequirement.EMAIL),
+            dataRequirements = setOf(ContactDataRequirement.EMAIL),
         ).first()
 
         val query = queries.single()
@@ -261,7 +261,10 @@ class QueryContactsRepositoryDelegateTest {
             sortOrder = SortOrder.GIVEN_NAME_FIRST,
             account = account,
             excludedContactId = 42L,
-            requiredData = setOf(ContactDataRequirement.EMAIL, ContactDataRequirement.PHONE_NUMBER),
+            dataRequirements = setOf(
+                ContactDataRequirement.EMAIL,
+                ContactDataRequirement.PHONE_NUMBER,
+            ),
         ).first()
 
         val query = queries.single()

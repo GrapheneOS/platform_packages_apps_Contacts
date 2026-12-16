@@ -32,7 +32,7 @@ internal interface QueryContactsRepositoryDelegate {
         sortOrder: SortOrder,
         account: AccountModel? = null,
         excludedContactId: Long? = null,
-        requiredData: Set<ContactDataRequirement> = emptySet(),
+        dataRequirements: Set<ContactDataRequirement> = emptySet(),
     ): Flow<List<ContactColumn>>
 }
 
@@ -46,13 +46,21 @@ internal class QueryContactsRepositoryDelegateImpl @Inject constructor(
         sortOrder: SortOrder,
         account: AccountModel?,
         excludedContactId: Long?,
-        requiredData: Set<ContactDataRequirement>,
+        dataRequirements: Set<ContactDataRequirement>,
     ): Flow<List<ContactColumn>> {
         return observeContentUri(contentResolver, Contacts.CONTENT_URI)
             .map {
                 val accountSelection = AccountQuerySelection.forAccount(account)
-                val selection = selection(accountSelection, excludedContactId, requiredData)
-                val selectionArgs = selectionArgs(accountSelection, excludedContactId, requiredData)
+                val selection = selection(
+                    accountQuerySelection = accountSelection,
+                    excludedContactId = excludedContactId,
+                    dataRequirements = dataRequirements,
+                )
+                val selectionArgs = selectionArgs(
+                    accountQuerySelection = accountSelection,
+                    excludedContactId = excludedContactId,
+                    dataRequirements = dataRequirements,
+                )
                 query(
                     uri = buildUri(searchQuery),
                     selection = selection,
@@ -76,33 +84,33 @@ internal class QueryContactsRepositoryDelegateImpl @Inject constructor(
     private fun selection(
         accountQuerySelection: AccountQuerySelection,
         excludedContactId: Long?,
-        requiredData: Set<ContactDataRequirement>,
+        dataRequirements: Set<ContactDataRequirement>,
     ): String? {
         return listOfNotNull(
             accountSelection(accountQuerySelection),
             EXCLUDE_CONTACT_SELECTION.takeIf { excludedContactId != null },
             HAS_PHONE_NUMBER_SELECTION.takeIf {
-                ContactDataRequirement.PHONE_NUMBER in requiredData
+                ContactDataRequirement.PHONE_NUMBER in dataRequirements
             },
-            HAS_EMAIL_SELECTION.takeIf { ContactDataRequirement.EMAIL in requiredData },
+            HAS_EMAIL_SELECTION.takeIf { ContactDataRequirement.EMAIL in dataRequirements },
         )
             .takeIf { it.isNotEmpty() }
             ?.joinToString(" AND ") { "($it)" }
     }
 
-    private fun accountSelection(account: AccountQuerySelection): String? {
-        return account.rawContactSelection?.let { "$RAW_CONTACTS_SELECTION_PREFIX$it)" }
+    private fun accountSelection(querySelection: AccountQuerySelection): String? {
+        return querySelection.rawContactSelection?.let { "$RAW_CONTACTS_SELECTION_PREFIX$it)" }
     }
 
     private fun selectionArgs(
-        account: AccountQuerySelection,
+        accountQuerySelection: AccountQuerySelection,
         excludedContactId: Long?,
-        requiredData: Set<ContactDataRequirement>,
+        dataRequirements: Set<ContactDataRequirement>,
     ): Array<String>? {
         // Order must match the clause order in selection()
-        val accountArgs = account.rawContactSelectionArgs
+        val accountArgs = accountQuerySelection.rawContactSelectionArgs
         val emailArg = Email.CONTENT_ITEM_TYPE
-            .takeIf { ContactDataRequirement.EMAIL in requiredData }
+            .takeIf { ContactDataRequirement.EMAIL in dataRequirements }
         return (accountArgs + excludedContactId?.toString() + emailArg)
             .filterNotNull()
             .takeIf { it.isNotEmpty() }

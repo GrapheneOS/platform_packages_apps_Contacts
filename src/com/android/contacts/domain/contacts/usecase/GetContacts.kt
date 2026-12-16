@@ -128,7 +128,7 @@ internal class GetContactsImpl @Inject constructor(
             searchQuery = searchQuery,
             sortOrder = sortOrder,
             account = filter.account,
-            requiredData = filter.requiredData,
+            dataRequirements = filter.dataRequirements,
         ).map { columns ->
             columns
                 .toContactItems(displayOrder)

@@ -265,12 +265,12 @@ internal class HomeViewModel @Inject constructor(
     }
 
     private fun getContacts(): Flow<List<ContactItem>?> {
-        return combine(onAccount(), onRequiredData(), ::Pair)
-            .flatMapLatest { (account, requiredData) ->
+        return combine(onAccount(), onDataTypeRequirements(), ::Pair)
+            .flatMapLatest { (account, dataRequirements) ->
                 getContacts(
                     filter = ContactSelectionFilter.Contacts(
                         account = account,
-                        requiredData = requiredData,
+                        dataRequirements = dataRequirements,
                     ),
                 )
                     .map<_, List<ContactItem>?> { it.contacts }
@@ -285,7 +285,7 @@ internal class HomeViewModel @Inject constructor(
             .distinctUntilChanged()
     }
 
-    private fun onRequiredData(): Flow<Set<ContactDataRequirement>> {
+    private fun onDataTypeRequirements(): Flow<Set<ContactDataRequirement>> {
         return holder.state
             .map { it.activeFilters }
             .distinctUntilChanged()
@@ -304,7 +304,10 @@ internal class HomeViewModel @Inject constructor(
     private fun currentAccount(): AccountModel? = currentAccountFilter().account()
 
     private fun ContactsAccountFilter.account(): AccountModel? {
-        return (this as? ContactsAccountFilter.One)?.account
+        return when (this) {
+            is ContactsAccountFilter.One -> account
+            ContactsAccountFilter.All -> null
+        }
     }
 
     companion object {

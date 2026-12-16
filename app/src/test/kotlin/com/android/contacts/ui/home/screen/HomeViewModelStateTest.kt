@@ -153,7 +153,7 @@ internal class HomeViewModelStateTest : BaseHomeViewModelTest() {
 
         verify {
             getContacts(
-                ContactSelectionFilter.Contacts(account = null, requiredData = emptySet()),
+                ContactSelectionFilter.Contacts(account = null, dataRequirements = emptySet()),
                 any(),
             )
         }
@@ -168,7 +168,7 @@ internal class HomeViewModelStateTest : BaseHomeViewModelTest() {
         assertEquals(ACCOUNT_FILTER, uiStateMapper.lastAccountFilter)
         verify {
             getContacts(
-                ContactSelectionFilter.Contacts(account = ACCOUNT, requiredData = emptySet()),
+                ContactSelectionFilter.Contacts(account = ACCOUNT, dataRequirements = emptySet()),
                 any(),
             )
         }
@@ -184,7 +184,7 @@ internal class HomeViewModelStateTest : BaseHomeViewModelTest() {
         assertEquals(ACCOUNT_FILTER, uiStateMapper.lastAccountFilter)
         verify {
             getContacts(
-                ContactSelectionFilter.Contacts(account = ACCOUNT, requiredData = emptySet()),
+                ContactSelectionFilter.Contacts(account = ACCOUNT, dataRequirements = emptySet()),
                 any(),
             )
         }
@@ -201,7 +201,7 @@ internal class HomeViewModelStateTest : BaseHomeViewModelTest() {
     }
 
     @Test
-    fun uiState_withActiveFilters_queriesTheRequiredData() = runTest {
+    fun uiState_withActiveFilters_queriesTheDataRequirements() = runTest {
         val viewModel = loadedViewModel()
 
         viewModel.onAction(Action.FilterToggled(HomeContactsFilter.PHONE_CONTACTS))
@@ -212,7 +212,7 @@ internal class HomeViewModelStateTest : BaseHomeViewModelTest() {
             getContacts(
                 ContactSelectionFilter.Contacts(
                     account = null,
-                    requiredData = setOf(
+                    dataRequirements = setOf(
                         ContactDataRequirement.PHONE_NUMBER,
                         ContactDataRequirement.EMAIL,
                     ),

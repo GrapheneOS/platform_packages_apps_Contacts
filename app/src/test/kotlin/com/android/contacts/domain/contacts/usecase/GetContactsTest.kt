@@ -87,20 +87,23 @@ internal class GetContactsTest {
     }
 
     @Test
-    fun contacts_queriesContactsWithRequiredData() = runTest(dispatcher) {
-        val requiredData = setOf(ContactDataRequirement.PHONE_NUMBER, ContactDataRequirement.EMAIL)
+    fun contacts_queriesContactsWithDataRequirements() = runTest(dispatcher) {
+        val dataRequirements = setOf(
+            ContactDataRequirement.PHONE_NUMBER,
+            ContactDataRequirement.EMAIL,
+        )
         every {
             contactsRepository.queryContacts(any(), any(), any(), any(), any())
         } returns flowOf(emptyList())
 
-        subject(ContactSelectionFilter.Contacts(requiredData = requiredData), QUERY).first()
+        subject(ContactSelectionFilter.Contacts(dataRequirements = dataRequirements), QUERY).first()
 
         verify {
             contactsRepository.queryContacts(
                 searchQuery = QUERY,
                 sortOrder = SortOrder.GIVEN_NAME_FIRST,
                 account = null,
-                requiredData = requiredData,
+                dataRequirements = dataRequirements,
             )
         }
     }
