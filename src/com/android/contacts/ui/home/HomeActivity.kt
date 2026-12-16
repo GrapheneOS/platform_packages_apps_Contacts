@@ -54,12 +54,8 @@ class HomeActivity : ComponentActivity() {
         }
 
         if (savedInstanceState == null) {
-            val request = requestMapper.map(intent)
-            handleRequest(request)
-            if (request is HomeRequest.Redirect) {
-                finish()
-                return
-            }
+            handleIntent(intent)
+            if (isFinishing) return
             requestNotificationPermissionIfNeeded()
         }
 
@@ -90,14 +86,19 @@ class HomeActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        handleRequest(requestMapper.map(intent))
+        handleIntent(intent)
     }
 
-    private fun handleRequest(request: HomeRequest) {
-        when (request) {
+    private fun handleIntent(intent: Intent) {
+        when (val request = requestMapper.map(intent)) {
             HomeRequest.Default -> Unit
-            is HomeRequest.Internal -> viewModel.onAction(HomeAction.RequestReceived(request))
-            is HomeRequest.Redirect -> redirect(request)
+            is HomeRequest.Internal -> {
+                viewModel.onAction(HomeAction.RequestReceived(request))
+            }
+            is HomeRequest.Redirect -> {
+                redirect(request)
+                finish()
+            }
         }
     }
 
