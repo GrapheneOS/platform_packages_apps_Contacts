@@ -46,15 +46,17 @@ internal class ContactEditorViewModel @Inject constructor(
     private val arguments = MutableStateFlow<ContactEditorArguments?>(null)
     private val state = MutableStateFlow<State>(State.Loading)
 
-    override val uiState: StateFlow<UiState> = combine(
-        arguments,
-        state,
-        uiStateMapper::map,
-    ).stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(STATE_STOP_TIMEOUT_MILLIS),
-        initialValue = UiState(),
-    )
+    override val uiState: StateFlow<UiState> by lazy {
+        combine(
+            arguments,
+            state,
+            uiStateMapper::map,
+        ).stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(STATE_STOP_TIMEOUT_MILLIS),
+            initialValue = uiStateMapper.map(arguments.value, state.value),
+        )
+    }
 
     override fun bind(arguments: ContactEditorArguments) {
         if (!this.arguments.compareAndSet(null, arguments)) return
