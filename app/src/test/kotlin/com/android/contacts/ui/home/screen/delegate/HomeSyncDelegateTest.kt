@@ -145,7 +145,7 @@ internal class HomeSyncDelegateTest {
     fun onAction_withRefresh_refreshesUntilTheSyncEnds() = runTest {
         val state = bindSubject()
 
-        subject.onAction(Action.Refresh)
+        subject.onAction(Action.Refreshed)
         runCurrent()
         assertTrue(state.value!!.isRefreshing)
         coVerify { accountSyncRepository.requestSync(ACCOUNTS) }
@@ -164,7 +164,7 @@ internal class HomeSyncDelegateTest {
     fun onAction_withRefreshForOneAccount_syncsThatAccount() = runTest {
         bindSubject(ContactsAccountFilter.One(ACCOUNT_1))
 
-        subject.onAction(Action.Refresh)
+        subject.onAction(Action.Refreshed)
         runCurrent()
 
         coVerify { accountSyncRepository.requestSync(listOf(ACCOUNT_1)) }
@@ -174,7 +174,7 @@ internal class HomeSyncDelegateTest {
     fun onAction_withRefreshWhenTheSyncNeverStarts_stopsRefreshingAfterATimeout() = runTest {
         val state = bindSubject()
 
-        subject.onAction(Action.Refresh)
+        subject.onAction(Action.Refreshed)
         advanceTimeBy(2.seconds)
         runCurrent()
         assertTrue(state.value!!.isRefreshing)
@@ -187,7 +187,7 @@ internal class HomeSyncDelegateTest {
     fun onAction_withRefreshWhenTheSyncNeverEnds_stopsRefreshingAfterAMaxDuration() = runTest {
         val state = bindSubject()
 
-        subject.onAction(Action.Refresh)
+        subject.onAction(Action.Refreshed)
         runCurrent()
         isSyncing.value = true
         runCurrent()
@@ -203,9 +203,9 @@ internal class HomeSyncDelegateTest {
     fun onAction_withRefreshWhileRefreshing_doesNotSyncAgain() = runTest {
         bindSubject()
 
-        subject.onAction(Action.Refresh)
+        subject.onAction(Action.Refreshed)
         runCurrent()
-        subject.onAction(Action.Refresh)
+        subject.onAction(Action.Refreshed)
         runCurrent()
 
         coVerify(exactly = 1) { accountSyncRepository.requestSync(any()) }
@@ -217,7 +217,7 @@ internal class HomeSyncDelegateTest {
         val state = bindSubject()
 
         holder.effects.test {
-            subject.onAction(Action.Refresh)
+            subject.onAction(Action.Refreshed)
             runCurrent()
 
             assertEquals(HomeEffect.ShowConnectionError, awaitItem())
@@ -233,7 +233,7 @@ internal class HomeSyncDelegateTest {
         val state = bindSubject()
 
         holder.effects.test {
-            subject.onAction(Action.Refresh)
+            subject.onAction(Action.Refreshed)
             runCurrent()
 
             expectNoEvents()
@@ -245,7 +245,7 @@ internal class HomeSyncDelegateTest {
     @Test
     fun onAction_withRefreshBeforeBinding_doesNothing() = runTest {
         holder.effects.test {
-            subject.onAction(Action.Refresh)
+            subject.onAction(Action.Refreshed)
             runCurrent()
 
             expectNoEvents()
@@ -256,7 +256,7 @@ internal class HomeSyncDelegateTest {
     @Test
     fun cancel_whileRefreshing_stopsRefreshing() = runTest {
         val state = bindSubject()
-        subject.onAction(Action.Refresh)
+        subject.onAction(Action.Refreshed)
         runCurrent()
 
         subject.cancel()
@@ -268,11 +268,11 @@ internal class HomeSyncDelegateTest {
     @Test
     fun cancel_whileRefreshing_allowsANewRefresh() = runTest {
         bindSubject()
-        subject.onAction(Action.Refresh)
+        subject.onAction(Action.Refreshed)
         runCurrent()
         subject.cancel()
 
-        subject.onAction(Action.Refresh)
+        subject.onAction(Action.Refreshed)
         runCurrent()
 
         coVerify(exactly = 2) { accountSyncRepository.requestSync(ACCOUNTS) }
@@ -285,7 +285,7 @@ internal class HomeSyncDelegateTest {
         syncOff.value = SyncOff.Global
         val state = bindSubject()
 
-        subject.onAction(Action.SyncOffClick)
+        subject.onAction(Action.EnableSyncClicked)
         settle()
 
         assertTrue(state.value!!.isEnableSyncConfirmationVisible)
@@ -296,7 +296,7 @@ internal class HomeSyncDelegateTest {
     fun onAction_withEnableSyncConfirmed_enablesGlobalSync() = runTest {
         syncOff.value = SyncOff.Global
         val state = bindSubject()
-        subject.onAction(Action.SyncOffClick)
+        subject.onAction(Action.EnableSyncClicked)
 
         subject.onAction(Action.EnableSyncConfirmed)
         settle()
@@ -309,7 +309,7 @@ internal class HomeSyncDelegateTest {
     fun onAction_withEnableSyncDismissed_hidesTheConfirmation() = runTest {
         syncOff.value = SyncOff.Global
         val state = bindSubject()
-        subject.onAction(Action.SyncOffClick)
+        subject.onAction(Action.EnableSyncClicked)
 
         subject.onAction(Action.EnableSyncDismissed)
         settle()
@@ -322,7 +322,7 @@ internal class HomeSyncDelegateTest {
     fun syncState_whenGlobalSyncTurnsBackOn_hidesTheConfirmation() = runTest {
         syncOff.value = SyncOff.Global
         val state = bindSubject()
-        subject.onAction(Action.SyncOffClick)
+        subject.onAction(Action.EnableSyncClicked)
         settle()
 
         syncOff.value = null
@@ -336,7 +336,7 @@ internal class HomeSyncDelegateTest {
         syncOff.value = SyncOff.Account(ACCOUNT_1)
         val state = bindSubject(ContactsAccountFilter.One(ACCOUNT_1))
 
-        subject.onAction(Action.SyncOffClick)
+        subject.onAction(Action.EnableSyncClicked)
         settle()
 
         assertFalse(state.value!!.isEnableSyncConfirmationVisible)
@@ -347,7 +347,7 @@ internal class HomeSyncDelegateTest {
     fun onAction_withSyncOffClickWhileSyncIsOn_doesNothing() = runTest {
         val state = bindSubject()
 
-        subject.onAction(Action.SyncOffClick)
+        subject.onAction(Action.EnableSyncClicked)
         settle()
 
         assertEquals(HomeSyncState(canRefresh = true), state.value)
@@ -371,7 +371,7 @@ internal class HomeSyncDelegateTest {
         syncOff.value = SyncOff.Account(ACCOUNT_1)
         bindSubject(ContactsAccountFilter.One(ACCOUNT_1))
 
-        subject.onAction(Action.SyncOffDismissClick)
+        subject.onAction(Action.SyncOffDismissClicked)
         settle()
 
         coVerify { accountSyncRepository.dismissSyncOff(SyncOff.Account(ACCOUNT_1)) }
@@ -381,7 +381,7 @@ internal class HomeSyncDelegateTest {
     fun onAction_withSyncOffDismissClickWhileSyncIsOn_doesNothing() = runTest {
         bindSubject()
 
-        subject.onAction(Action.SyncOffDismissClick)
+        subject.onAction(Action.SyncOffDismissClicked)
         settle()
 
         coVerify(exactly = 0) { accountSyncRepository.dismissSyncOff(any()) }
@@ -391,9 +391,9 @@ internal class HomeSyncDelegateTest {
     fun onAction_withSyncOffActionsBeforeBinding_doesNothing() = runTest {
         syncOff.value = SyncOff.Global
 
-        subject.onAction(Action.SyncOffClick)
+        subject.onAction(Action.EnableSyncClicked)
         subject.onAction(Action.EnableSyncConfirmed)
-        subject.onAction(Action.SyncOffDismissClick)
+        subject.onAction(Action.SyncOffDismissClicked)
         settle()
 
         coVerify(exactly = 0) { accountSyncRepository.enableGlobalSync(any()) }

@@ -117,7 +117,7 @@ internal class HomeGroupEventsDelegateTest {
     fun onAction_withUndoGroupDeletionClick_restoresTheGroup() = runTest {
         bindSubject()
 
-        subject.onAction(HomeAction.GroupEvents.UndoGroupDeletionClick(GROUP_DELETION))
+        subject.onAction(HomeAction.GroupEvents.UndoGroupDeletionClicked(GROUP_DELETION))
         runCurrent()
 
         coVerify { groupsRepository.restoreGroup(GROUP_DELETION) }
@@ -125,7 +125,7 @@ internal class HomeGroupEventsDelegateTest {
 
     @Test
     fun onAction_withUndoGroupDeletionClickBeforeBinding_doesNothing() = runTest {
-        subject.onAction(HomeAction.GroupEvents.UndoGroupDeletionClick(GROUP_DELETION))
+        subject.onAction(HomeAction.GroupEvents.UndoGroupDeletionClicked(GROUP_DELETION))
         runCurrent()
 
         coVerify(exactly = 0) { groupsRepository.restoreGroup(any()) }

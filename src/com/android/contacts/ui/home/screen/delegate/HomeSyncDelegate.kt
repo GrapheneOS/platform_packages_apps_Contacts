@@ -116,9 +116,9 @@ internal class HomeSyncDelegateImpl @Inject constructor(
 
     override fun onAction(action: HomeAction.Sync) {
         when (action) {
-            HomeAction.Sync.Refresh -> refresh()
-            HomeAction.Sync.SyncOffClick -> onSyncOffClick()
-            HomeAction.Sync.SyncOffDismissClick -> dismissSyncOff()
+            HomeAction.Sync.Refreshed -> refresh()
+            HomeAction.Sync.EnableSyncClicked -> onSyncOffClick()
+            HomeAction.Sync.SyncOffDismissClicked -> dismissSyncOff()
             HomeAction.Sync.EnableSyncConfirmed -> onEnableSyncConfirmed()
             HomeAction.Sync.EnableSyncDismissed -> isEnableSyncConfirmationVisible.value = false
         }

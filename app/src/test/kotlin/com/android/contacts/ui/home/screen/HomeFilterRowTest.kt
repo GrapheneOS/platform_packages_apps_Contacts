@@ -41,7 +41,7 @@ internal class HomeFilterRowTest {
 
         onNodeWithText(string(R.string.local_search_label)).performClick()
 
-        assertEquals(listOf(Action.Navigation.AccountsClick), actions)
+        assertEquals(listOf(Action.Navigation.AccountsClicked), actions)
     }
 
     @Test
@@ -55,7 +55,7 @@ internal class HomeFilterRowTest {
 
         onNodeWithText("user@example.com").assertHasClickAction().performClick()
 
-        assertEquals(listOf(Action.Navigation.AccountsClick), actions)
+        assertEquals(listOf(Action.Navigation.AccountsClicked), actions)
     }
 
     @Test
@@ -113,7 +113,7 @@ internal class HomeFilterRowTest {
 
         onNodeWithContentDescription(string(R.string.menu_title_groups)).performClick()
 
-        assertEquals(listOf(Action.Navigation.GroupsClick), actions)
+        assertEquals(listOf(Action.Navigation.GroupsClicked), actions)
     }
 
     // Filters button

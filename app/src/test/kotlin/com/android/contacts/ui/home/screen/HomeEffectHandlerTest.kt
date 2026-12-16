@@ -287,7 +287,7 @@ internal class HomeEffectHandlerTest {
 
         snackbarHostState.currentSnackbarData?.performAction()
 
-        assertEquals(listOf(Action.GroupEvents.UndoGroupDeletionClick(GROUP_DELETION)), actions)
+        assertEquals(listOf(Action.GroupEvents.UndoGroupDeletionClicked(GROUP_DELETION)), actions)
     }
 
     @Test

@@ -142,7 +142,7 @@ internal class HomeEffectHandlerImpl(
                 duration = SnackbarDuration.Long,
             )
             if (result == SnackbarResult.ActionPerformed) {
-                onAction(Action.GroupEvents.UndoGroupDeletionClick(deletion))
+                onAction(Action.GroupEvents.UndoGroupDeletionClicked(deletion))
             }
         }
     }

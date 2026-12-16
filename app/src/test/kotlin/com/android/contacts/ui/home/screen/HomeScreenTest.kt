@@ -88,7 +88,7 @@ internal class HomeScreenTest {
 
         onNodeWithText(BOB.name).performClick()
 
-        assertEquals(listOf(Action.ContactClick(BOB.key)), actions)
+        assertEquals(listOf(Action.ContactClicked(BOB.key)), actions)
     }
 
     @Test
@@ -97,7 +97,7 @@ internal class HomeScreenTest {
 
         onNodeWithText(ALICE.name).performTouchInput { longClick() }
 
-        assertEquals(listOf(Action.Selection.ContactLongClick(ALICE.key)), actions)
+        assertEquals(listOf(Action.Selection.ContactLongClicked(ALICE.key)), actions)
     }
 
     @Test
@@ -106,7 +106,7 @@ internal class HomeScreenTest {
 
         onNodeWithText(string(R.string.hint_findContacts)).performClick()
 
-        assertEquals(listOf(Action.Navigation.SearchClick), actions)
+        assertEquals(listOf(Action.Navigation.SearchClicked), actions)
     }
 
     @Test
@@ -132,7 +132,7 @@ internal class HomeScreenTest {
         onNodeWithContentDescription(string(R.string.action_menu_add_new_contact_button))
             .performClick()
 
-        assertEquals(listOf(Action.Navigation.CreateClick), actions)
+        assertEquals(listOf(Action.Navigation.CreateClicked), actions)
     }
 
     @Test
@@ -170,7 +170,7 @@ internal class HomeScreenTest {
 
         onNodeWithText(string(R.string.action_menu_add_new_contact_button)).performClick()
 
-        assertEquals(listOf(Action.Navigation.CreateClick), actions)
+        assertEquals(listOf(Action.Navigation.CreateClicked), actions)
     }
 
     @Test
@@ -179,7 +179,7 @@ internal class HomeScreenTest {
 
         onNodeWithText(string(R.string.contacts_unavailable_import_contacts)).performClick()
 
-        assertEquals(listOf(Action.Navigation.ImportClick), actions)
+        assertEquals(listOf(Action.Navigation.ImportClicked), actions)
     }
 
     // Selection
@@ -210,7 +210,7 @@ internal class HomeScreenTest {
         onNodeWithContentDescription(string(R.string.cancel_button_content_description))
             .performClick()
 
-        assertEquals(listOf(Action.Selection.CancelClick), actions)
+        assertEquals(listOf(Action.Selection.CancelClicked), actions)
     }
 
     // Delete confirmation
@@ -272,7 +272,7 @@ internal class HomeScreenTest {
 
         onNodeWithText(SYNC_OFF_MESSAGE).performClick()
 
-        assertEquals(listOf(Action.Sync.SyncOffClick), actions)
+        assertEquals(listOf(Action.Sync.EnableSyncClicked), actions)
     }
 
     @Test
@@ -281,7 +281,7 @@ internal class HomeScreenTest {
 
         onNodeWithContentDescription(string(R.string.dismiss_sync_alert)).performClick()
 
-        assertEquals(listOf(Action.Sync.SyncOffDismissClick), actions)
+        assertEquals(listOf(Action.Sync.SyncOffDismissClicked), actions)
     }
 
     @Test
@@ -324,7 +324,7 @@ internal class HomeScreenTest {
 
         pullDown()
 
-        assertTrue(Action.Sync.Refresh in actions)
+        assertTrue(Action.Sync.Refreshed in actions)
     }
 
     @Test
@@ -333,7 +333,7 @@ internal class HomeScreenTest {
 
         pullDown()
 
-        assertFalse(Action.Sync.Refresh in actions)
+        assertFalse(Action.Sync.Refreshed in actions)
     }
 
     // Screen
@@ -374,7 +374,7 @@ internal class HomeScreenTest {
 
         onNodeWithText(ALICE.name).performClick()
 
-        assertEquals(Action.ContactClick(ALICE.key), screenModel.actions.last())
+        assertEquals(Action.ContactClicked(ALICE.key), screenModel.actions.last())
     }
 
     @Test
@@ -406,7 +406,7 @@ internal class HomeScreenTest {
 
         runOnIdle { dispatcher.onBackPressed() }
 
-        assertEquals(Action.Selection.CancelClick, screenModel.actions.last())
+        assertEquals(Action.Selection.CancelClicked, screenModel.actions.last())
     }
 
     @Test

@@ -19,7 +19,7 @@ internal sealed interface HomeAction {
         val filter: HomeContactsFilter,
     ) : HomeAction
 
-    data class ContactClick(
+    data class ContactClicked(
         val key: ContactItemKey,
     ) : HomeAction
 
@@ -29,54 +29,54 @@ internal sealed interface HomeAction {
 
     sealed interface Selection : HomeAction {
 
-        data class ContactLongClick(
+        data class ContactLongClicked(
             val key: ContactItemKey,
         ) : Selection
 
-        data object CancelClick : Selection
+        data object CancelClicked : Selection
 
-        data object SelectAllClick : Selection
+        data object SelectAllClicked : Selection
 
-        data object ShareClick : Selection
+        data object ShareClicked : Selection
 
-        data object DeleteClick : Selection
+        data object DeleteClicked : Selection
 
         data object DeleteConfirmed : Selection
 
         data object DeleteDismissed : Selection
 
-        data object LinkClick : Selection
+        data object LinkClicked : Selection
     }
 
     sealed interface Navigation : HomeAction {
 
-        data object SearchClick : Navigation
+        data object SearchClicked : Navigation
 
-        data object SettingsClick : Navigation
+        data object SettingsClicked : Navigation
 
-        data object AccountsClick : Navigation
+        data object AccountsClicked : Navigation
 
-        data object GroupsClick : Navigation
+        data object GroupsClicked : Navigation
 
-        data object CreateClick : Navigation
+        data object CreateClicked : Navigation
 
-        data object ImportClick : Navigation
+        data object ImportClicked : Navigation
     }
 
     sealed interface GroupEvents : HomeAction {
 
-        data class UndoGroupDeletionClick(
+        data class UndoGroupDeletionClicked(
             val deletion: GroupDeletion,
         ) : GroupEvents
     }
 
     sealed interface Sync : HomeAction {
 
-        data object Refresh : Sync
+        data object Refreshed : Sync
 
-        data object SyncOffClick : Sync
+        data object EnableSyncClicked : Sync
 
-        data object SyncOffDismissClick : Sync
+        data object SyncOffDismissClicked : Sync
 
         data object EnableSyncConfirmed : Sync
 

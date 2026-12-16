@@ -36,14 +36,14 @@ internal class HomeSelectionDelegateImpl @Inject constructor(
 
     override fun onAction(action: HomeAction.Selection) {
         when (action) {
-            is HomeAction.Selection.ContactLongClick -> toggle(action.key)
-            HomeAction.Selection.CancelClick -> clear()
-            HomeAction.Selection.SelectAllClick -> selectAll()
-            HomeAction.Selection.ShareClick -> onShareClick()
-            HomeAction.Selection.DeleteClick -> onDeleteClick()
+            is HomeAction.Selection.ContactLongClicked -> toggle(action.key)
+            HomeAction.Selection.CancelClicked -> clear()
+            HomeAction.Selection.SelectAllClicked -> selectAll()
+            HomeAction.Selection.ShareClicked -> onShareClick()
+            HomeAction.Selection.DeleteClicked -> onDeleteClick()
             HomeAction.Selection.DeleteConfirmed -> onDeleteConfirmed()
             HomeAction.Selection.DeleteDismissed -> dismissDeleteConfirmation()
-            HomeAction.Selection.LinkClick -> onLinkClick()
+            HomeAction.Selection.LinkClicked -> onLinkClick()
         }
     }
 

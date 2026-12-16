@@ -39,17 +39,17 @@ internal class HomeSelectionDelegateTest {
 
     @Test
     fun onAction_withContactLongClick_selectsTheContact() {
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
 
         assertEquals(setOf(CONTACT_1.key), state.selectedKeys)
     }
 
     @Test
     fun onAction_withSelectedContactLongClick_deselectsTheContact() {
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
-        subject.onAction(Action.ContactLongClick(CONTACT_2.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_2.key))
 
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
 
         assertEquals(setOf(CONTACT_2.key), state.selectedKeys)
     }
@@ -66,7 +66,7 @@ internal class HomeSelectionDelegateTest {
 
     @Test
     fun onContactClick_whileSelecting_togglesTheContact() {
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
 
         assertTrue(subject.onContactClick(CONTACT_2.key))
         assertEquals(setOf(CONTACT_1.key, CONTACT_2.key), state.selectedKeys)
@@ -77,7 +77,7 @@ internal class HomeSelectionDelegateTest {
 
     @Test
     fun onContactClick_withOnlyRemovedContactsSelected_isNotASelectionClick() {
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
         content.value = READY.copy(contacts = listOf(CONTACT_2, CONTACT_3))
 
         assertFalse(subject.onContactClick(CONTACT_2.key))
@@ -86,7 +86,7 @@ internal class HomeSelectionDelegateTest {
 
     @Test
     fun onContactClick_whileLoading_isNotASelectionClick() {
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
         content.value = HomeContentState.Loading
 
         assertFalse(subject.onContactClick(CONTACT_2.key))
@@ -96,18 +96,18 @@ internal class HomeSelectionDelegateTest {
 
     @Test
     fun onAction_withCancelClick_clearsTheSelection() {
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
-        subject.onAction(Action.DeleteClick)
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
+        subject.onAction(Action.DeleteClicked)
 
-        subject.onAction(Action.CancelClick)
+        subject.onAction(Action.CancelClicked)
 
         assertEquals(HomeState(), state)
     }
 
     @Test
     fun clear_clearsTheSelectionAndTheDeleteConfirmation() {
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
-        subject.onAction(Action.DeleteClick)
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
+        subject.onAction(Action.DeleteClicked)
 
         subject.clear()
 
@@ -118,7 +118,7 @@ internal class HomeSelectionDelegateTest {
     fun clear_keepsTheActiveFilters() {
         val filtered = HomeState(activeFilters = setOf(HomeContactsFilter.PHONE_CONTACTS))
         holder.update { filtered }
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
 
         subject.clear()
 
@@ -129,9 +129,9 @@ internal class HomeSelectionDelegateTest {
 
     @Test
     fun onAction_withSelectAllClick_selectsEveryContact() {
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
 
-        subject.onAction(Action.SelectAllClick)
+        subject.onAction(Action.SelectAllClicked)
 
         assertEquals(CONTACTS.map { it.key }.toSet(), state.selectedKeys)
     }
@@ -140,7 +140,7 @@ internal class HomeSelectionDelegateTest {
     fun onAction_withSelectAllClickWhileLoading_doesNothing() {
         content.value = HomeContentState.Loading
 
-        subject.onAction(Action.SelectAllClick)
+        subject.onAction(Action.SelectAllClicked)
 
         assertEquals(HomeState(), state)
     }
@@ -149,7 +149,7 @@ internal class HomeSelectionDelegateTest {
     fun onAction_withSelectAllClickWithoutContacts_doesNothing() {
         content.value = READY.copy(contacts = emptyList())
 
-        subject.onAction(Action.SelectAllClick)
+        subject.onAction(Action.SelectAllClicked)
 
         assertEquals(HomeState(), state)
     }
@@ -158,7 +158,7 @@ internal class HomeSelectionDelegateTest {
     fun onAction_withSelectAllClickBeforeBinding_doesNothing() {
         val unbound = HomeSelectionDelegateImpl(holder)
 
-        unbound.onAction(Action.SelectAllClick)
+        unbound.onAction(Action.SelectAllClicked)
 
         assertEquals(HomeState(), state)
     }
@@ -167,7 +167,7 @@ internal class HomeSelectionDelegateTest {
     fun bind_whenAlreadyBound_keepsTheFirstContent() {
         subject.bind(MutableStateFlow(READY.copy(contacts = emptyList())))
 
-        subject.onAction(Action.SelectAllClick)
+        subject.onAction(Action.SelectAllClicked)
 
         assertEquals(CONTACTS.map { it.key }.toSet(), state.selectedKeys)
     }
@@ -176,12 +176,12 @@ internal class HomeSelectionDelegateTest {
 
     @Test
     fun onAction_withShareClick_sharesTheSelectedContactsWithLookupKeys() = runTest {
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
-        subject.onAction(Action.ContactLongClick(CONTACT_2.key))
-        subject.onAction(Action.ContactLongClick(CONTACT_3.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_2.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_3.key))
 
         holder.effects.test {
-            subject.onAction(Action.ShareClick)
+            subject.onAction(Action.ShareClicked)
 
             assertEquals(Effect.ShareContacts(listOf("lookup-1", "lookup-3")), awaitItem())
         }
@@ -190,10 +190,10 @@ internal class HomeSelectionDelegateTest {
 
     @Test
     fun onAction_withShareClickWithoutLookupKeys_onlyClearsTheSelection() = runTest {
-        subject.onAction(Action.ContactLongClick(CONTACT_2.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_2.key))
 
         holder.effects.test {
-            subject.onAction(Action.ShareClick)
+            subject.onAction(Action.ShareClicked)
 
             expectNoEvents()
         }
@@ -202,11 +202,11 @@ internal class HomeSelectionDelegateTest {
 
     @Test
     fun onAction_withShareClickForRemovedContacts_onlyClearsTheSelection() = runTest {
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
         content.value = READY.copy(contacts = listOf(CONTACT_2))
 
         holder.effects.test {
-            subject.onAction(Action.ShareClick)
+            subject.onAction(Action.ShareClicked)
 
             expectNoEvents()
         }
@@ -217,9 +217,9 @@ internal class HomeSelectionDelegateTest {
 
     @Test
     fun onAction_withDeleteClick_confirmsTheSelection() {
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
 
-        subject.onAction(Action.DeleteClick)
+        subject.onAction(Action.DeleteClicked)
 
         assertEquals(
             HomeState(
@@ -232,32 +232,32 @@ internal class HomeSelectionDelegateTest {
 
     @Test
     fun onAction_withDeleteClick_confirmsOnlyTheContactsStillInTheList() {
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
-        subject.onAction(Action.ContactLongClick(CONTACT_2.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_2.key))
         content.value = READY.copy(contacts = listOf(CONTACT_2, CONTACT_3))
 
-        subject.onAction(Action.DeleteClick)
+        subject.onAction(Action.DeleteClicked)
 
         assertEquals(setOf(CONTACT_2.key), state.deleteConfirmationKeys)
     }
 
     @Test
     fun onAction_withDeleteClickWithOnlyRemovedContactsSelected_doesNothing() {
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
         content.value = READY.copy(contacts = listOf(CONTACT_2, CONTACT_3))
 
-        subject.onAction(Action.DeleteClick)
+        subject.onAction(Action.DeleteClicked)
 
         assertEquals(HomeState(selectedKeys = setOf(CONTACT_1.key)), state)
     }
 
     @Test
     fun onAction_withLongClickAfterTheConfirmedContactIsRemoved_doesNotConfirmTheNewSelection() {
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
-        subject.onAction(Action.DeleteClick)
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
+        subject.onAction(Action.DeleteClicked)
         content.value = READY.copy(contacts = listOf(CONTACT_2, CONTACT_3))
 
-        subject.onAction(Action.ContactLongClick(CONTACT_2.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_2.key))
 
         // The removed contact is dropped from the selection too
         assertEquals(HomeState(selectedKeys = setOf(CONTACT_2.key)), state)
@@ -265,18 +265,18 @@ internal class HomeSelectionDelegateTest {
 
     @Test
     fun onAction_withSelectAllClick_dismissesTheDeleteConfirmation() {
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
-        subject.onAction(Action.DeleteClick)
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
+        subject.onAction(Action.DeleteClicked)
 
-        subject.onAction(Action.SelectAllClick)
+        subject.onAction(Action.SelectAllClicked)
 
         assertEquals(HomeState(selectedKeys = CONTACTS.mapTo(mutableSetOf()) { it.key }), state)
     }
 
     @Test
     fun onAction_withDeleteDismissed_hidesTheDeleteConfirmationAndKeepsTheSelection() {
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
-        subject.onAction(Action.DeleteClick)
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
+        subject.onAction(Action.DeleteClicked)
 
         subject.onAction(Action.DeleteDismissed)
 
@@ -286,10 +286,10 @@ internal class HomeSelectionDelegateTest {
     @Test
     fun onAction_withDeleteConfirmed_deletesTheSelectedLocalContacts() = runTest {
         content.value = READY.copy(contacts = CONTACTS + DIRECTORY_CONTACT)
-        subject.onAction(Action.ContactLongClick(CONTACT_3.key))
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
-        subject.onAction(Action.ContactLongClick(DIRECTORY_CONTACT.key))
-        subject.onAction(Action.DeleteClick)
+        subject.onAction(Action.ContactLongClicked(CONTACT_3.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
+        subject.onAction(Action.ContactLongClicked(DIRECTORY_CONTACT.key))
+        subject.onAction(Action.DeleteClicked)
 
         holder.effects.test {
             subject.onAction(Action.DeleteConfirmed)
@@ -307,9 +307,9 @@ internal class HomeSelectionDelegateTest {
 
     @Test
     fun onAction_withDeleteConfirmedAfterAConfirmedContactIsRemoved_deletesNothing() = runTest {
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
-        subject.onAction(Action.ContactLongClick(CONTACT_2.key))
-        subject.onAction(Action.DeleteClick)
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_2.key))
+        subject.onAction(Action.DeleteClicked)
         content.value = READY.copy(contacts = listOf(CONTACT_2, CONTACT_3))
 
         holder.effects.test {
@@ -322,7 +322,7 @@ internal class HomeSelectionDelegateTest {
 
     @Test
     fun onAction_withDeleteConfirmedWithoutConfirmation_deletesNothing() = runTest {
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
 
         holder.effects.test {
             subject.onAction(Action.DeleteConfirmed)
@@ -335,8 +335,8 @@ internal class HomeSelectionDelegateTest {
     @Test
     fun onAction_withDeleteConfirmedForDirectoryContactsOnly_onlyClearsTheSelection() = runTest {
         content.value = READY.copy(contacts = CONTACTS + DIRECTORY_CONTACT)
-        subject.onAction(Action.ContactLongClick(DIRECTORY_CONTACT.key))
-        subject.onAction(Action.DeleteClick)
+        subject.onAction(Action.ContactLongClicked(DIRECTORY_CONTACT.key))
+        subject.onAction(Action.DeleteClicked)
 
         holder.effects.test {
             subject.onAction(Action.DeleteConfirmed)
@@ -350,11 +350,11 @@ internal class HomeSelectionDelegateTest {
 
     @Test
     fun onAction_withLinkClick_linksTheSelectedContacts() = runTest {
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
-        subject.onAction(Action.ContactLongClick(CONTACT_2.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_2.key))
 
         holder.effects.test {
-            subject.onAction(Action.LinkClick)
+            subject.onAction(Action.LinkClicked)
 
             assertEquals(Effect.LinkContacts(listOf(1L, 2L)), awaitItem())
         }
@@ -363,10 +363,10 @@ internal class HomeSelectionDelegateTest {
 
     @Test
     fun onAction_withLinkClickForOneContact_onlyClearsTheSelection() = runTest {
-        subject.onAction(Action.ContactLongClick(CONTACT_1.key))
+        subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
 
         holder.effects.test {
-            subject.onAction(Action.LinkClick)
+            subject.onAction(Action.LinkClicked)
 
             expectNoEvents()
         }
@@ -377,11 +377,11 @@ internal class HomeSelectionDelegateTest {
     fun onAction_withLinkClickForOneLocalAndOneDirectoryContact_onlyClearsTheSelection() =
         runTest {
             content.value = READY.copy(contacts = CONTACTS + DIRECTORY_CONTACT)
-            subject.onAction(Action.ContactLongClick(CONTACT_1.key))
-            subject.onAction(Action.ContactLongClick(DIRECTORY_CONTACT.key))
+            subject.onAction(Action.ContactLongClicked(CONTACT_1.key))
+            subject.onAction(Action.ContactLongClicked(DIRECTORY_CONTACT.key))
 
             holder.effects.test {
-                subject.onAction(Action.LinkClick)
+                subject.onAction(Action.LinkClicked)
 
                 expectNoEvents()
             }

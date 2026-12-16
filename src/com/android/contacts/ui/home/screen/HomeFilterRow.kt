@@ -73,7 +73,7 @@ internal fun HomeFilterRow(
                 is HomeAccountUiState.Ready -> {
                     AccountFilterButton(
                         accountState = accountState,
-                        onClick = { onAction(Action.Navigation.AccountsClick) },
+                        onClick = { onAction(Action.Navigation.AccountsClicked) },
                         modifier = Modifier.weight(1f, fill = false),
                     )
                 }
@@ -83,7 +83,7 @@ internal fun HomeFilterRow(
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(
-                    onClick = { onAction(Action.Navigation.GroupsClick) },
+                    onClick = { onAction(Action.Navigation.GroupsClicked) },
                     colors = IconButtonDefaults.iconButtonColors(
                         contentColor = MaterialTheme.colorScheme.onBackground,
                     ),

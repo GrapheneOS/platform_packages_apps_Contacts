@@ -89,7 +89,7 @@ internal fun HomeScreen(
     )
 
     BackHandler(enabled = (uiState as? State.Content)?.isSelecting == true) {
-        screenModel.onAction(Action.Selection.CancelClick)
+        screenModel.onAction(Action.Selection.CancelClicked)
     }
 }
 
@@ -109,7 +109,7 @@ internal fun HomeContent(
         floatingActionButton = {
             CreateContactButton(
                 isVisible = content?.isCreateVisible == true,
-                onClick = { onAction(Action.Navigation.CreateClick) },
+                onClick = { onAction(Action.Navigation.CreateClicked) },
             )
         },
         modifier = modifier,
@@ -162,7 +162,7 @@ private fun HomeContentInner(
             HomePullToRefreshBox(
                 isRefreshing = content.isRefreshing,
                 isEnabled = content.isRefreshEnabled,
-                onRefresh = { onAction(Action.Sync.Refresh) },
+                onRefresh = { onAction(Action.Sync.Refreshed) },
             ) {
                 CollapsingHeaderColumn(
                     state = headerState,
@@ -184,8 +184,8 @@ private fun HomeContentInner(
                             HomeEmpty(
                                 isCreateVisible = content.isCreateVisible,
                                 isImportVisible = content.isImportVisible,
-                                onCreateClick = { onAction(Action.Navigation.CreateClick) },
-                                onImportClick = { onAction(Action.Navigation.ImportClick) },
+                                onCreateClick = { onAction(Action.Navigation.CreateClicked) },
+                                onImportClick = { onAction(Action.Navigation.ImportClicked) },
                             )
                         }
                         else -> {
@@ -222,8 +222,8 @@ private fun HomeHeader(
         AnimatedVisibility(visible = syncOffMessage != null) {
             SyncOffBanner(
                 message = lastSyncOffMessage.value.orEmpty(),
-                onClick = { onAction(Action.Sync.SyncOffClick) },
-                onDismissClick = { onAction(Action.Sync.SyncOffDismissClick) },
+                onClick = { onAction(Action.Sync.EnableSyncClicked) },
+                onDismissClick = { onAction(Action.Sync.SyncOffDismissClicked) },
             )
         }
     }
@@ -244,8 +244,8 @@ private fun HomeContactList(
         contactSections = content.contacts,
         isSelectable = content.isSelecting,
         showAvatars = true,
-        onContactClick = { onAction(Action.ContactClick(it)) },
-        onContactLongClick = { onAction(Action.Selection.ContactLongClick(it)) },
+        onContactClick = { onAction(Action.ContactClicked(it)) },
+        onContactLongClick = { onAction(Action.Selection.ContactLongClicked(it)) },
         contentPadding = PaddingValues(bottom = bottomPadding),
     )
 }

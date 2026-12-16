@@ -61,7 +61,7 @@ private fun HomeSearchBar(
     onAction: (Action) -> Unit,
 ) {
     Surface(
-        onClick = { onAction(Action.Navigation.SearchClick) },
+        onClick = { onAction(Action.Navigation.SearchClicked) },
         shape = SearchBarDefaults.inputFieldShape,
         color = SearchBarDefaults.colors().containerColor,
         contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -90,7 +90,7 @@ private fun HomeSearchBar(
                     .weight(1f)
                     .padding(horizontal = 16.dp, vertical = 12.dp),
             )
-            IconButton(onClick = { onAction(Action.Navigation.SettingsClick) }) {
+            IconButton(onClick = { onAction(Action.Navigation.SettingsClicked) }) {
                 Icon(
                     imageVector = Icons.Outlined.Settings,
                     contentDescription = stringResource(R.string.menu_settings),
@@ -107,7 +107,7 @@ private fun HomeSelectionTopAppBar(
 ) {
     TopAppBar(
         navigationIcon = {
-            IconButton(onClick = { onAction(Action.Selection.CancelClick) }) {
+            IconButton(onClick = { onAction(Action.Selection.CancelClicked) }) {
                 Icon(
                     imageVector = Icons.Default.Close,
                     contentDescription = stringResource(R.string.cancel_button_content_description),
@@ -124,13 +124,13 @@ private fun HomeSelectionTopAppBar(
             }
         },
         actions = {
-            IconButton(onClick = { onAction(Action.Selection.ShareClick) }) {
+            IconButton(onClick = { onAction(Action.Selection.ShareClicked) }) {
                 Icon(
                     imageVector = Icons.Outlined.Share,
                     contentDescription = stringResource(R.string.menu_share),
                 )
             }
-            IconButton(onClick = { onAction(Action.Selection.DeleteClick) }) {
+            IconButton(onClick = { onAction(Action.Selection.DeleteClicked) }) {
                 Icon(
                     imageVector = Icons.Outlined.Delete,
                     contentDescription = stringResource(R.string.menu_deleteContact),
@@ -143,7 +143,7 @@ private fun HomeSelectionTopAppBar(
                             labelResId = R.string.menu_joinAggregate,
                             onClick = {
                                 dismiss()
-                                onAction(Action.Selection.LinkClick)
+                                onAction(Action.Selection.LinkClicked)
                             },
                         )
                     }
@@ -152,7 +152,7 @@ private fun HomeSelectionTopAppBar(
                             labelResId = R.string.menu_select_all,
                             onClick = {
                                 dismiss()
-                                onAction(Action.Selection.SelectAllClick)
+                                onAction(Action.Selection.SelectAllClicked)
                             },
                         )
                     }

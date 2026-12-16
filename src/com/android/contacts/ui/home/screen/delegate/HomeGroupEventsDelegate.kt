@@ -53,7 +53,7 @@ internal class HomeGroupEventsDelegateImpl @Inject constructor(
 
     override fun onAction(action: HomeAction.GroupEvents) {
         when (action) {
-            is HomeAction.GroupEvents.UndoGroupDeletionClick ->
+            is HomeAction.GroupEvents.UndoGroupDeletionClicked ->
                 undoDeletion(action.deletion)
         }
     }

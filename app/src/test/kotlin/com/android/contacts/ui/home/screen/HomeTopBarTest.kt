@@ -48,7 +48,7 @@ internal class HomeTopBarTest {
 
         onNodeWithText(string(R.string.hint_findContacts)).performClick()
 
-        assertEquals(listOf(Action.Navigation.SearchClick), actions)
+        assertEquals(listOf(Action.Navigation.SearchClicked), actions)
     }
 
     @Test
@@ -57,7 +57,7 @@ internal class HomeTopBarTest {
 
         onNodeWithContentDescription(string(R.string.menu_settings)).performClick()
 
-        assertEquals(listOf(Action.Navigation.SettingsClick), actions)
+        assertEquals(listOf(Action.Navigation.SettingsClicked), actions)
     }
 
     // Selection top app bar
@@ -82,7 +82,7 @@ internal class HomeTopBarTest {
         onNodeWithContentDescription(string(R.string.cancel_button_content_description))
             .performClick()
 
-        assertEquals(listOf(Action.Selection.CancelClick), actions)
+        assertEquals(listOf(Action.Selection.CancelClicked), actions)
     }
 
     @Test
@@ -91,7 +91,7 @@ internal class HomeTopBarTest {
 
         onNodeWithContentDescription(string(R.string.menu_share)).performClick()
 
-        assertEquals(listOf(Action.Selection.ShareClick), actions)
+        assertEquals(listOf(Action.Selection.ShareClicked), actions)
     }
 
     @Test
@@ -100,7 +100,7 @@ internal class HomeTopBarTest {
 
         onNodeWithContentDescription(string(R.string.menu_deleteContact)).performClick()
 
-        assertEquals(listOf(Action.Selection.DeleteClick), actions)
+        assertEquals(listOf(Action.Selection.DeleteClicked), actions)
     }
 
     // Overflow menu
@@ -149,7 +149,7 @@ internal class HomeTopBarTest {
         openOverflowMenu()
         onNodeWithText(string(R.string.menu_joinAggregate)).performClick()
 
-        assertEquals(listOf(Action.Selection.LinkClick), actions)
+        assertEquals(listOf(Action.Selection.LinkClicked), actions)
         onNodeWithText(string(R.string.menu_joinAggregate)).assertDoesNotExist()
     }
 
@@ -160,7 +160,7 @@ internal class HomeTopBarTest {
         openOverflowMenu()
         onNodeWithText(string(R.string.menu_select_all)).performClick()
 
-        assertEquals(listOf(Action.Selection.SelectAllClick), actions)
+        assertEquals(listOf(Action.Selection.SelectAllClicked), actions)
         onNodeWithText(string(R.string.menu_select_all)).assertDoesNotExist()
     }
 

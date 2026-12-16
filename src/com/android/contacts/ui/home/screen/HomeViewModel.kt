@@ -145,7 +145,7 @@ internal class HomeViewModel @Inject constructor(
             is Action.RequestReceived -> onRequestReceived(action.request)
             is Action.AccountFilterPicked -> onAccountFilterPicked(action.filter)
             is Action.FilterToggled -> toggleFilter(action.filter)
-            is Action.ContactClick -> onContactClick(action.key)
+            is Action.ContactClicked -> onContactClick(action.key)
             Action.ScreenStarted -> onScreenStarted()
             Action.ScreenStopped -> onScreenStopped()
             is Action.Navigation -> onNavigationAction(action)
@@ -166,12 +166,12 @@ internal class HomeViewModel @Inject constructor(
 
     private fun onNavigationAction(action: Action.Navigation) {
         val effect = when (action) {
-            Action.Navigation.AccountsClick -> Effect.OpenAccountFilter(currentAccountFilter())
-            Action.Navigation.CreateClick -> Effect.CreateContact(currentAccount())
-            Action.Navigation.GroupsClick -> Effect.OpenGroups(currentAccount())
-            Action.Navigation.ImportClick -> Effect.OpenImport
-            Action.Navigation.SearchClick -> Effect.OpenSearch()
-            Action.Navigation.SettingsClick -> Effect.OpenSettings
+            Action.Navigation.AccountsClicked -> Effect.OpenAccountFilter(currentAccountFilter())
+            Action.Navigation.CreateClicked -> Effect.CreateContact(currentAccount())
+            Action.Navigation.GroupsClicked -> Effect.OpenGroups(currentAccount())
+            Action.Navigation.ImportClicked -> Effect.OpenImport
+            Action.Navigation.SearchClicked -> Effect.OpenSearch()
+            Action.Navigation.SettingsClicked -> Effect.OpenSettings
         }
         holder.send(effect)
     }

@@ -34,7 +34,7 @@ internal class HomeViewModelActionTest : BaseHomeViewModelTest() {
         val viewModel = loadedViewModel()
 
         viewModel.effects.test {
-            viewModel.onAction(Action.Navigation.SearchClick)
+            viewModel.onAction(Action.Navigation.SearchClicked)
 
             assertEquals(Effect.OpenSearch(query = null, requestFocus = true), awaitItem())
         }
@@ -45,7 +45,7 @@ internal class HomeViewModelActionTest : BaseHomeViewModelTest() {
         val viewModel = loadedViewModel()
 
         viewModel.effects.test {
-            viewModel.onAction(Action.Navigation.SettingsClick)
+            viewModel.onAction(Action.Navigation.SettingsClicked)
 
             assertEquals(Effect.OpenSettings, awaitItem())
         }
@@ -56,7 +56,7 @@ internal class HomeViewModelActionTest : BaseHomeViewModelTest() {
         val viewModel = loadedViewModel()
 
         viewModel.effects.test {
-            viewModel.onAction(Action.Navigation.ImportClick)
+            viewModel.onAction(Action.Navigation.ImportClicked)
 
             assertEquals(Effect.OpenImport, awaitItem())
         }
@@ -68,7 +68,7 @@ internal class HomeViewModelActionTest : BaseHomeViewModelTest() {
         val viewModel = loadedViewModel()
 
         viewModel.effects.test {
-            viewModel.onAction(Action.Navigation.AccountsClick)
+            viewModel.onAction(Action.Navigation.AccountsClicked)
 
             assertEquals(Effect.OpenAccountFilter(ACCOUNT_FILTER), awaitItem())
         }
@@ -79,7 +79,7 @@ internal class HomeViewModelActionTest : BaseHomeViewModelTest() {
         val viewModel = createViewModel()
 
         viewModel.effects.test {
-            viewModel.onAction(Action.Navigation.AccountsClick)
+            viewModel.onAction(Action.Navigation.AccountsClicked)
 
             assertEquals(Effect.OpenAccountFilter(ContactsAccountFilter.All), awaitItem())
         }
@@ -90,7 +90,7 @@ internal class HomeViewModelActionTest : BaseHomeViewModelTest() {
         val viewModel = loadedViewModel()
 
         viewModel.effects.test {
-            viewModel.onAction(Action.Navigation.GroupsClick)
+            viewModel.onAction(Action.Navigation.GroupsClicked)
 
             assertEquals(Effect.OpenGroups(account = null), awaitItem())
         }
@@ -102,7 +102,7 @@ internal class HomeViewModelActionTest : BaseHomeViewModelTest() {
         val viewModel = loadedViewModel()
 
         viewModel.effects.test {
-            viewModel.onAction(Action.Navigation.GroupsClick)
+            viewModel.onAction(Action.Navigation.GroupsClicked)
 
             assertEquals(Effect.OpenGroups(account = ACCOUNT), awaitItem())
         }
@@ -113,7 +113,7 @@ internal class HomeViewModelActionTest : BaseHomeViewModelTest() {
         val viewModel = loadedViewModel()
 
         viewModel.effects.test {
-            viewModel.onAction(Action.Navigation.CreateClick)
+            viewModel.onAction(Action.Navigation.CreateClicked)
 
             assertEquals(Effect.CreateContact(account = null), awaitItem())
         }
@@ -125,7 +125,7 @@ internal class HomeViewModelActionTest : BaseHomeViewModelTest() {
         val viewModel = loadedViewModel()
 
         viewModel.effects.test {
-            viewModel.onAction(Action.Navigation.CreateClick)
+            viewModel.onAction(Action.Navigation.CreateClicked)
 
             assertEquals(Effect.CreateContact(account = ACCOUNT), awaitItem())
         }
@@ -222,7 +222,7 @@ internal class HomeViewModelActionTest : BaseHomeViewModelTest() {
         val viewModel = loadedViewModel()
 
         viewModel.effects.test {
-            viewModel.onAction(Action.ContactClick(CONTACT_2.key))
+            viewModel.onAction(Action.ContactClicked(CONTACT_2.key))
 
             assertEquals(
                 Effect.OpenContact(Uri.parse("content://com.android.contacts/contacts/2")),
@@ -237,7 +237,7 @@ internal class HomeViewModelActionTest : BaseHomeViewModelTest() {
         val viewModel = loadedViewModel()
 
         viewModel.effects.test {
-            viewModel.onAction(Action.ContactClick(CONTACT_1.key))
+            viewModel.onAction(Action.ContactClicked(CONTACT_1.key))
             advanceUntilIdle()
 
             expectNoEvents()
@@ -251,14 +251,14 @@ internal class HomeViewModelActionTest : BaseHomeViewModelTest() {
     fun onAction_withSelectionActions_delegatesToTheSelection() = runTest {
         val viewModel = loadedViewModel()
         val actions = listOf(
-            Action.Selection.ContactLongClick(CONTACT_1.key),
-            Action.Selection.CancelClick,
-            Action.Selection.SelectAllClick,
-            Action.Selection.ShareClick,
-            Action.Selection.DeleteClick,
+            Action.Selection.ContactLongClicked(CONTACT_1.key),
+            Action.Selection.CancelClicked,
+            Action.Selection.SelectAllClicked,
+            Action.Selection.ShareClicked,
+            Action.Selection.DeleteClicked,
             Action.Selection.DeleteConfirmed,
             Action.Selection.DeleteDismissed,
-            Action.Selection.LinkClick,
+            Action.Selection.LinkClicked,
         )
 
         actions.forEach(viewModel::onAction)
@@ -269,7 +269,7 @@ internal class HomeViewModelActionTest : BaseHomeViewModelTest() {
     @Test
     fun onAction_withGroupEventsAction_delegatesToTheGroupEvents() = runTest {
         val viewModel = loadedViewModel()
-        val action = Action.GroupEvents.UndoGroupDeletionClick(GroupDeletion(Bundle()))
+        val action = Action.GroupEvents.UndoGroupDeletionClicked(GroupDeletion(Bundle()))
 
         viewModel.onAction(action)
 
@@ -280,9 +280,9 @@ internal class HomeViewModelActionTest : BaseHomeViewModelTest() {
     fun onAction_withSyncActions_delegatesToTheSync() = runTest {
         val viewModel = loadedViewModel()
         val actions = listOf(
-            Action.Sync.Refresh,
-            Action.Sync.SyncOffClick,
-            Action.Sync.SyncOffDismissClick,
+            Action.Sync.Refreshed,
+            Action.Sync.EnableSyncClicked,
+            Action.Sync.SyncOffDismissClicked,
             Action.Sync.EnableSyncConfirmed,
             Action.Sync.EnableSyncDismissed,
         )
