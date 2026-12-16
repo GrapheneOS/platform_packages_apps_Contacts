@@ -38,7 +38,6 @@ import com.android.contacts.ContactPhotoManager;
 import com.android.contacts.ContactPhotoManager.DefaultImageRequest;
 import com.android.contacts.ContactsUtils;
 import com.android.contacts.R;
-import com.android.contacts.util.SearchUtil;
 
 import java.util.HashSet;
 
@@ -49,12 +48,6 @@ import java.util.HashSet;
 public abstract class ContactEntryListAdapter extends IndexerListAdapter {
 
     private static final String TAG = "ContactEntryListAdapter";
-
-    /**
-     * Indicates whether the {@link Directory#LOCAL_INVISIBLE} directory should
-     * be included in the search.
-     */
-    public static final boolean LOCAL_INVISIBLE_DIRECTORY_ENABLED = false;
 
     private int mDisplayOrder;
     private int mSortOrder;
@@ -98,14 +91,6 @@ public abstract class ContactEntryListAdapter extends IndexerListAdapter {
         super(context);
         setDefaultFilterHeaderText(R.string.local_search_label);
         addPartitions();
-    }
-
-    /**
-     * @param fragmentRootView Root view of the fragment. This is used to restrict the scope of
-     * image loading requests that get cancelled on cursor changes.
-     */
-    protected void setFragmentRootView(View fragmentRootView) {
-        mFragmentRootView = fragmentRootView;
     }
 
     protected void setDefaultFilterHeaderText(int resourceId) {
@@ -152,28 +137,6 @@ public abstract class ContactEntryListAdapter extends IndexerListAdapter {
         return partition;
     }
 
-    /**
-     * Remove all directories after the default directory. This is typically used when contacts
-     * list screens are asked to exit the search mode and thus need to remove all remote directory
-     * results for the search.
-     *
-     * This code assumes that the default directory and directories before that should not be
-     * deleted (e.g. Join screen has "suggested contacts" directory before the default director,
-     * and we should not remove the directory).
-     */
-    public void removeDirectoriesAfterDefault() {
-        final int partitionCount = getPartitionCount();
-        for (int i = partitionCount - 1; i >= 0; i--) {
-            final Partition partition = getPartition(i);
-            if ((partition instanceof DirectoryPartition)
-                    && ((DirectoryPartition) partition).getDirectoryId() == Directory.DEFAULT) {
-                break;
-            } else {
-                removePartition(i);
-            }
-        }
-    }
-
     protected int getPartitionByDirectoryId(long id) {
         int count = getPartitionCount();
         for (int i = 0; i < count; i++) {
@@ -204,27 +167,6 @@ public abstract class ContactEntryListAdapter extends IndexerListAdapter {
     public abstract String getContactDisplayName(int position);
     public abstract void configureLoader(CursorLoader loader, long directoryId);
 
-    /**
-     * Marks all partitions as "loading"
-     */
-    public void onDataReload() {
-        boolean notify = false;
-        int count = getPartitionCount();
-        for (int i = 0; i < count; i++) {
-            Partition partition = getPartition(i);
-            if (partition instanceof DirectoryPartition) {
-                DirectoryPartition directoryPartition = (DirectoryPartition)partition;
-                if (!directoryPartition.isLoading()) {
-                    notify = true;
-                }
-                directoryPartition.setStatus(DirectoryPartition.STATUS_NOT_LOADED);
-            }
-        }
-        if (notify) {
-            notifyDataSetChanged();
-        }
-    }
-
     @Override
     public void clearPartitions() {
         int count = getPartitionCount();
@@ -242,22 +184,8 @@ public abstract class ContactEntryListAdapter extends IndexerListAdapter {
         return mSearchMode;
     }
 
-    public void setSearchMode(boolean flag) {
-        mSearchMode = flag;
-    }
-
     public String getQueryString() {
         return mQueryString;
-    }
-
-    public void setQueryString(String queryString) {
-        mQueryString = queryString;
-        if (TextUtils.isEmpty(queryString)) {
-            mUpperCaseQueryString = null;
-        } else {
-            mUpperCaseQueryString = SearchUtil
-                    .cleanStartAndEndOfSearchQuery(queryString.toUpperCase()) ;
-        }
     }
 
     public String getUpperCaseQueryString() {
@@ -281,16 +209,8 @@ public abstract class ContactEntryListAdapter extends IndexerListAdapter {
         return limit == DirectoryPartition.RESULT_LIMIT_DEFAULT ? mDirectoryResultLimit : limit;
     }
 
-    public void setDirectoryResultLimit(int limit) {
-        this.mDirectoryResultLimit = limit;
-    }
-
     public int getContactNameDisplayOrder() {
         return mDisplayOrder;
-    }
-
-    public void setContactNameDisplayOrder(int displayOrder) {
-        mDisplayOrder = displayOrder;
     }
 
     public int getSortOrder() {
@@ -301,20 +221,12 @@ public abstract class ContactEntryListAdapter extends IndexerListAdapter {
         mSortOrder = sortOrder;
     }
 
-    public void setPhotoLoader(ContactPhotoManager photoLoader) {
-        mPhotoLoader = photoLoader;
-    }
-
     protected ContactPhotoManager getPhotoLoader() {
         return mPhotoLoader;
     }
 
     public boolean getDisplayPhotos() {
         return mDisplayPhotos;
-    }
-
-    public void setDisplayPhotos(boolean displayPhotos) {
-        mDisplayPhotos = displayPhotos;
     }
 
     public boolean getCircularPhotos() {
@@ -335,10 +247,6 @@ public abstract class ContactEntryListAdapter extends IndexerListAdapter {
 
     public boolean isSelectionVisible() {
         return mSelectionVisible;
-    }
-
-    public void setSelectionVisible(boolean flag) {
-        this.mSelectionVisible = flag;
     }
 
     public boolean isQuickContactEnabled() {
@@ -381,10 +289,6 @@ public abstract class ContactEntryListAdapter extends IndexerListAdapter {
         if (indexer != null) {
             ((ContactsSectionIndexer) indexer).setFavoritesHeader(numberOfItems);
         }
-    }
-
-    public void setDarkTheme(boolean value) {
-        mDarkTheme = value;
     }
 
     /**
@@ -567,36 +471,6 @@ public abstract class ContactEntryListAdapter extends IndexerListAdapter {
             }
         }
         return false;
-    }
-
-    public boolean areAllPartitionsEmpty() {
-        int count = getPartitionCount();
-        for (int i = 0; i < count; i++) {
-            if (!isPartitionEmpty(i)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    /**
-     * Changes visibility parameters for the default directory partition.
-     */
-    public void configureDefaultPartition(boolean showIfEmpty, boolean hasHeader) {
-        int defaultPartitionIndex = -1;
-        int count = getPartitionCount();
-        for (int i = 0; i < count; i++) {
-            Partition partition = getPartition(i);
-            if (partition instanceof DirectoryPartition &&
-                    ((DirectoryPartition)partition).getDirectoryId() == Directory.DEFAULT) {
-                defaultPartitionIndex = i;
-                break;
-            }
-        }
-        if (defaultPartitionIndex != -1) {
-            setShowIfEmpty(defaultPartitionIndex, showIfEmpty);
-            setHasHeader(defaultPartitionIndex, hasHeader);
-        }
     }
 
     @Override

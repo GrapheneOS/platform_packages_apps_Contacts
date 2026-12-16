@@ -92,13 +92,6 @@ public final class DirectoryPartition extends CompositeCursorAdapter.Partition {
         return mStatus == STATUS_NOT_LOADED || mStatus == STATUS_LOADING;
     }
 
-    /**
-     * Returns true if this directory should be loaded before non-priority directories.
-     */
-    public boolean isPriorityDirectory() {
-        return mPriorityDirectory;
-    }
-
     public void setPriorityDirectory(boolean priorityDirectory) {
         mPriorityDirectory = priorityDirectory;
     }

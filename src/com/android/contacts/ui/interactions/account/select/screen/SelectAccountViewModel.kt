@@ -4,8 +4,8 @@ import androidx.annotation.StringRes
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.android.contacts.data.accounts.repository.AccountsRepository
 import com.android.contacts.domain.accounts.model.AccountFilter
-import com.android.contacts.domain.accounts.usecase.LoadAccounts
 import com.android.contacts.ui.interactions.account.select.screen.model.SelectAccountAction as Action
 import com.android.contacts.ui.interactions.account.select.screen.model.SelectAccountEffect as Effect
 import com.android.contacts.ui.interactions.account.select.screen.model.SelectAccountUiState as State
@@ -33,7 +33,7 @@ internal interface SelectAccountScreenModel {
 @HiltViewModel
 internal class SelectAccountViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
-    loadAccounts: LoadAccounts,
+    accountsRepository: AccountsRepository,
     accountUiModelMapper: AccountUiModelMapper,
 ) : ViewModel(),
     SelectAccountScreenModel {
@@ -48,7 +48,7 @@ internal class SelectAccountViewModel @Inject constructor(
     private val titleResId: Int? = savedStateHandle[KEY_TITLE_RES_ID]
 
     override val uiState =
-        loadAccounts(accountFilter)
+        accountsRepository.observeAccounts(accountFilter)
             .onEach { if (it == null) emitEffect(Effect.Close(account = null)) }
             .filterNotNull()
             .map {

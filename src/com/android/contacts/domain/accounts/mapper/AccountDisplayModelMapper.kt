@@ -1,7 +1,8 @@
 package com.android.contacts.domain.accounts.mapper
 
+import com.android.contacts.data.accounts.mapper.AccountModelMapper
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.domain.accounts.model.AccountDisplayModel
-import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.model.AccountTypeManager
 import com.android.contacts.model.account.AccountInfo
 import javax.inject.Inject

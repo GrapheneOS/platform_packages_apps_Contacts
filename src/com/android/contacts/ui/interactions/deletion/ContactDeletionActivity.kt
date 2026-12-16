@@ -38,7 +38,6 @@ class ContactDeletionActivity : FragmentActivity() {
     companion object {
         const val RESULT_CODE_DELETED = 3
 
-        @JvmStatic
         fun buildIntent(context: Context, vararg contactIds: Long): Intent {
             return Intent(context, ContactDeletionActivity::class.java)
                 .putExtra(ContactDeletionViewModel.EXTRA_CONTACT_IDS, contactIds)

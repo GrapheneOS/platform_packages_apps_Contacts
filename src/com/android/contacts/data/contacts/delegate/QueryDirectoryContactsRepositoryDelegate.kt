@@ -5,16 +5,19 @@ import android.database.Cursor
 import android.net.Uri
 import android.provider.ContactsContract
 import android.provider.ContactsContract.Contacts
+import android.provider.ContactsContract.Directory
 import android.util.Log
 import androidx.annotation.VisibleForTesting
 import com.android.contacts.data.contacts.delegate.util.getContactPhoto
 import com.android.contacts.data.contacts.model.DirectoryContactColumn
-import com.android.contacts.di.core.IoDispatcher
+import com.android.contacts.di.core.DirectoryQueryDispatcher
+import com.android.contacts.util.core.queryCancellable
 import javax.inject.Inject
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.asExecutor
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.flowOn
 
 internal interface QueryDirectoryContactsRepositoryDelegate {
     fun queryDirectoryContacts(
@@ -25,31 +28,32 @@ internal interface QueryDirectoryContactsRepositoryDelegate {
 
 internal class QueryDirectoryContactsRepositoryDelegateImpl @Inject constructor(
     private val contentResolver: ContentResolver,
-    @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
+    @param:DirectoryQueryDispatcher directoryQueryDispatcher: CoroutineDispatcher,
 ) : QueryDirectoryContactsRepositoryDelegate {
+
+    private val executor = directoryQueryDispatcher.asExecutor()
 
     override fun queryDirectoryContacts(
         directoryId: Long,
         searchQuery: String,
     ): Flow<List<DirectoryContactColumn>> {
         return flow { emit(query(directoryId, searchQuery)) }
-            .flowOn(ioDispatcher)
     }
 
-    private fun query(
+    private suspend fun query(
         directoryId: Long,
         searchQuery: String,
     ): List<DirectoryContactColumn> {
         @Suppress("TooGenericExceptionCaught")
         return try {
-            contentResolver.query(
-                buildUri(directoryId, searchQuery),
-                PROJECTION,
-                null,
-                null,
-                null,
-            )?.use { it.toDirectoryContactColumns(directoryId) }
+            contentResolver.queryCancellable(
+                executor = executor,
+                uri = buildUri(directoryId, searchQuery),
+                projection = PROJECTION,
+            ) { it.toDirectoryContactColumns(directoryId) }
                 .orEmpty()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: RuntimeException) {
             Log.w(TAG, "Failed to query directory $directoryId", e)
             emptyList()
@@ -57,7 +61,11 @@ internal class QueryDirectoryContactsRepositoryDelegateImpl @Inject constructor(
     }
 
     private fun buildUri(directoryId: Long, searchQuery: String): Uri {
-        return Contacts.CONTENT_FILTER_URI.buildUpon()
+        val filterUri = when {
+            Directory.isEnterpriseDirectoryId(directoryId) -> Contacts.ENTERPRISE_CONTENT_FILTER_URI
+            else -> Contacts.CONTENT_FILTER_URI
+        }
+        return filterUri.buildUpon()
             .appendPath(searchQuery)
             .appendQueryParameter(ContactsContract.DIRECTORY_PARAM_KEY, directoryId.toString())
             .appendQueryParameter(ContactsContract.LIMIT_PARAM_KEY, RESULT_LIMIT.toString())

@@ -74,10 +74,6 @@ public abstract class IndexerListAdapter extends PinnedHeaderListAdapter impleme
         return mSectionHeaderDisplayEnabled;
     }
 
-    public void setSectionHeaderDisplayEnabled(boolean flag) {
-        this.mSectionHeaderDisplayEnabled = flag;
-    }
-
     public int getIndexedPartition() {
         return mIndexedPartition;
     }

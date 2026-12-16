@@ -5,8 +5,8 @@ import android.content.ComponentName
 import android.content.Intent
 import android.os.Bundle
 import android.provider.ContactsContract
-import com.android.contacts.activities.PeopleActivity
 import com.android.contacts.data.contacts.model.ContactLookupQuery
+import com.android.contacts.ui.home.HomeActivity
 import com.android.contacts.ui.interactions.showorcreate.screen.model.ShowOrCreateEffect as Effect
 import com.android.contacts.util.ImplicitIntentsUtil
 
@@ -35,7 +35,7 @@ internal class ShowOrCreateEffectHandlerImpl(
 
             is Effect.ShowContactList -> {
                 val intent = Intent(Intent.ACTION_SEARCH)
-                    .setComponent(ComponentName(activity, PeopleActivity::class.java))
+                    .setComponent(ComponentName(activity, HomeActivity::class.java))
                     .putExtras(originalExtras)
                     .putQueryExtra(effect.query)
                 activity.startActivity(intent)

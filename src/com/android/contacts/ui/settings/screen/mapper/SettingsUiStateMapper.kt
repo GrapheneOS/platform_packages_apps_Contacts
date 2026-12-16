@@ -12,6 +12,7 @@ import com.android.contacts.data.settings.model.PhoneticNameDisplay
 import com.android.contacts.data.settings.model.SettingsAvailability
 import com.android.contacts.data.settings.model.SortOrder
 import com.android.contacts.domain.settings.model.SettingsData
+import com.android.contacts.ui.settings.debug.model.DebugOption
 import com.android.contacts.ui.settings.screen.model.SettingsGroupId
 import com.android.contacts.ui.settings.screen.model.SettingsGroupUiModel
 import com.android.contacts.ui.settings.screen.model.SettingsItemId
@@ -40,6 +41,7 @@ internal class SettingsUiStateMapperImpl @Inject constructor(
             displayOrder = settingsData.displaySettings.displayOrder,
             phoneticNameDisplay = settingsData.displaySettings.phoneticNameDisplay,
             buildVersion = settingsData.buildVersion,
+            debugOptions = debugOptions(settingsData),
         )
     }
 
@@ -73,7 +75,7 @@ internal class SettingsUiStateMapperImpl @Inject constructor(
             ),
             buildGroup(
                 id = SettingsGroupId.ABOUT,
-                items = aboutItems(settingsData.availability),
+                items = aboutItems(settingsData),
             ),
         ).toImmutableList()
     }
@@ -191,17 +193,35 @@ internal class SettingsUiStateMapperImpl @Inject constructor(
         )
     }
 
-    private fun aboutItems(availability: SettingsAvailability): List<SettingsItemUiModel> {
+    private fun aboutItems(settingsData: SettingsData): List<SettingsItemUiModel> {
+        return buildList {
+            if (settingsData.availability.isAboutAvailable) {
+                add(
+                    buildItem(
+                        id = SettingsItemId.ABOUT,
+                        titleResId = R.string.setting_about,
+                    ),
+                )
+            }
+            if (settingsData.isDebugEnabled) {
+                add(
+                    buildItem(
+                        id = SettingsItemId.DEBUG,
+                        titleResId = R.string.menu_debug,
+                    ),
+                )
+            }
+        }
+    }
+
+    private fun debugOptions(settingsData: SettingsData): ImmutableList<DebugOption> {
         return when {
-            availability.isAboutAvailable -> listOf(
-                buildItem(
-                    id = SettingsItemId.ABOUT,
-                    titleResId = R.string.setting_about,
-                ),
-            )
+            settingsData.isDebugEnabled -> DebugOption.entries.filter { option ->
+                option != DebugOption.ExportDatabase || settingsData.isExportDatabaseAvailable
+            }
 
             else -> emptyList()
-        }
+        }.toImmutableList()
     }
 
     private fun buildItem(

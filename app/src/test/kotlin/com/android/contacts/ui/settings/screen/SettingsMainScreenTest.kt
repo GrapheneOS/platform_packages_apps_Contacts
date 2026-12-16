@@ -104,6 +104,24 @@ internal class SettingsMainScreenTest {
     }
 
     @Test
+    fun whenDebugIsClicked_navigatesToDebug() = runComposeUiTest {
+        val actions = mutableListOf<Action>()
+        var debugClicks = 0
+        setContent {
+            MainScreen(
+                uiState = DEBUG_UI_STATE,
+                onAction = actions::add,
+                onNavigateToDebug = { debugClicks++ },
+            )
+        }
+
+        onNodeWithTag(SETTINGS_ITEM_TEST_TAG_PREFIX + SettingsItemId.DEBUG.name).performClick()
+
+        assertEquals(1, debugClicks)
+        assertEquals(emptyList<Action>(), actions)
+    }
+
+    @Test
     fun whenDisplayOptionIsClicked_opensItsDialogWithoutReportingAnAction() = runComposeUiTest {
         val actions = mutableListOf<Action>()
         setContent {
@@ -148,12 +166,14 @@ internal class SettingsMainScreenTest {
         onAction: (Action) -> Unit = {},
         onNavigateBack: () -> Unit = {},
         onNavigateToAbout: () -> Unit = {},
+        onNavigateToDebug: () -> Unit = {},
     ) {
         SettingsMainScreen(
             uiState = uiState,
             onAction = onAction,
             onNavigateBack = onNavigateBack,
             onNavigateToAbout = onNavigateToAbout,
+            onNavigateToDebug = onNavigateToDebug,
         )
     }
 
@@ -199,6 +219,18 @@ internal class SettingsMainScreenTest {
             sortOrder = SortOrder.GIVEN_NAME_FIRST,
             displayOrder = DisplayOrder.GIVEN_NAME_FIRST,
             phoneticNameDisplay = PhoneticNameDisplay.SHOW_ALWAYS,
+        )
+
+        val DEBUG_UI_STATE = UI_STATE.copy(
+            groups = persistentListOf(
+                SettingsGroupUiModel(
+                    id = SettingsGroupId.ABOUT,
+                    items = persistentListOf(
+                        SettingsItemUiModel(id = SettingsItemId.ABOUT, title = "About Contacts"),
+                        SettingsItemUiModel(id = SettingsItemId.DEBUG, title = "Debug"),
+                    ),
+                ),
+            ),
         )
     }
 }

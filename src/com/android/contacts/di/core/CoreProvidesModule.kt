@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.content.pm.ShortcutManager
 import android.content.res.Resources
+import android.net.ConnectivityManager
 import android.os.PowerManager
 import android.os.UserManager
 import android.telecom.TelecomManager
@@ -21,7 +22,9 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import java.io.File
+import javax.inject.Singleton
 import kotlin.random.Random
+import kotlin.time.TimeSource
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.asCoroutineDispatcher
@@ -67,6 +70,13 @@ internal class CoreProvidesModule {
         return ContactsExecutors.getSimReadExecutor().asCoroutineDispatcher()
     }
 
+    @Provides
+    @Singleton
+    @DirectoryQueryDispatcher
+    fun provideDirectoryQueryDispatcher(): CoroutineDispatcher {
+        return Dispatchers.IO.limitedParallelism(MAX_PARALLEL_DIRECTORY_QUERIES)
+    }
+
     // Folders
 
     @Provides
@@ -79,6 +89,14 @@ internal class CoreProvidesModule {
     }
 
     // Others
+
+    @Provides
+    @Reusable
+    fun provideConnectivityManager(
+        @ApplicationContext context: Context,
+    ): ConnectivityManager {
+        return context.getSystemService(ConnectivityManager::class.java)
+    }
 
     @Provides
     @Reusable
@@ -136,6 +154,12 @@ internal class CoreProvidesModule {
 
     @Provides
     @Reusable
+    fun provideTimeSource(): TimeSource {
+        return TimeSource.Monotonic
+    }
+
+    @Provides
+    @Reusable
     fun provideSubscriptionManager(
         @ApplicationContext context: Context,
     ): SubscriptionManager {
@@ -177,3 +201,6 @@ internal class CoreProvidesModule {
         return context.resources
     }
 }
+
+// Directory providers can block on the network: keep them from taking over the IO pool
+private const val MAX_PARALLEL_DIRECTORY_QUERIES = 4

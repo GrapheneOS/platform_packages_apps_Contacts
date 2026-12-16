@@ -1,7 +1,5 @@
 package com.android.contacts.di.settings
 
-import com.android.contacts.data.accounts.repository.AccountsRepository
-import com.android.contacts.data.accounts.repository.AccountsRepositoryImpl
 import com.android.contacts.data.appinfo.repository.AppInfoRepository
 import com.android.contacts.data.appinfo.repository.AppInfoRepositoryImpl
 import com.android.contacts.data.permissions.repository.PermissionsRepository
@@ -58,12 +56,6 @@ internal abstract class SettingsBindsModule {
     abstract fun bindAppInfoRepository(
         impl: AppInfoRepositoryImpl,
     ): AppInfoRepository
-
-    @Binds
-    @Reusable
-    abstract fun bindAccountsRepository(
-        impl: AccountsRepositoryImpl,
-    ): AccountsRepository
 
     @Binds
     @Reusable

@@ -41,8 +41,6 @@ public final class ListEvent {
     // http://cs/google3/logs/proto/wireless/android/contacts/contacts_extensions.proto
     public static final class ActionType {
         public static final int UNKNOWN = 0;
-        public static final int LOAD = 1;
-        public static final int CLICK = 2;
         public static final int SELECT = 3;
         public static final int SHARE = 4;
         public static final int DELETE = 5;
@@ -60,7 +58,6 @@ public final class ListEvent {
         public static final int ALL_CONTACTS = 1;
         public static final int ACCOUNT = 2;
         public static final int GROUP = 3;
-        public static final int SEARCH_RESULT = 4;
         public static final int DEVICE = 5;
         public static final int CUSTOM = 6;
         public static final int STARRED = 7;

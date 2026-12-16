@@ -113,7 +113,9 @@ class SeedTestDataTest {
         testGroupsCount: Int = DEFAULT_TEST_GROUPS_COUNT,
     ): SeedTestData {
         return SeedTestDataImpl(
-            loadAccounts = loadAccounts,
+            accountsRepository = mockk {
+                every { observeAccounts(any()) } answers { loadAccounts(firstArg()) }
+            },
             getDefaultAccount = getDefaultAccount,
             clearSeededTestData = clearSeededTestData,
             generateTestContact = generateTestContact,

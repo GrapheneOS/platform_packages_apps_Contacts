@@ -44,10 +44,6 @@ public abstract class PinnedHeaderListAdapter extends CompositeCursorAdapter
         return mPinnedPartitionHeadersEnabled;
     }
 
-    public void setPinnedPartitionHeadersEnabled(boolean flag) {
-        this.mPinnedPartitionHeadersEnabled = flag;
-    }
-
     @Override
     public int getPinnedHeaderCount() {
         if (mPinnedPartitionHeadersEnabled) {

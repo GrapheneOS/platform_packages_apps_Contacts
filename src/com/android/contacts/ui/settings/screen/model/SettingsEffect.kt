@@ -10,6 +10,7 @@ internal sealed interface SettingsEffect {
     data object OpenBlockedNumbers : SettingsEffect
     data object OpenAppPermissions : SettingsEffect
     data object ShowSimImportFailure : SettingsEffect
+    data object ShowNfcVCardSamples : SettingsEffect
 
     data class OpenProfile(
         val contactId: Long,

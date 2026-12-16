@@ -25,6 +25,11 @@ internal class SettingsNavRouteSaverTest {
     }
 
     @Test
+    fun debugRoute_survivesSaveAndRestore() {
+        assertEquals(SettingsNavRoute.Debug, restore(SettingsNavRoute.Debug))
+    }
+
+    @Test
     fun unknownSavedValue_restoresTheMainRoute() {
         assertEquals(SettingsNavRoute.Main, SettingsNavRouteSaver.restore("nonsense"))
     }

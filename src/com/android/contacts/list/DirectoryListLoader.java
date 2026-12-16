@@ -98,14 +98,6 @@ public class DirectoryListLoader extends AsyncTaskLoader<Cursor> {
         mDirectorySearchMode = mode;
     }
 
-    /**
-     * A flag that indicates whether the {@link Directory#LOCAL_INVISIBLE} directory should
-     * be included in the results.
-     */
-    public void setLocalInvisibleDirectoryEnabled(boolean flag) {
-        this.mLocalInvisibleDirectoryEnabled = flag;
-    }
-
     @Override
     protected void onStartLoading() {
         getContext().getContentResolver().

@@ -13,6 +13,7 @@ import android.provider.ContactsContract.Data
 import android.provider.ContactsContract.RawContacts
 import androidx.annotation.VisibleForTesting
 import com.android.contacts.ContactSaveService
+import com.android.contacts.data.accounts.model.AccountModel
 import com.android.contacts.data.contacts.delegate.QueryContactsRepositoryDelegateImpl
 import com.android.contacts.data.contacts.delegate.QueryContactsRepositoryDelegateImpl.Companion.toContactColumns
 import com.android.contacts.data.contacts.delegate.util.appendAddressBookIndex
@@ -24,7 +25,6 @@ import com.android.contacts.data.contacts.model.ContactDataKind
 import com.android.contacts.data.groups.model.GroupSendTargetColumn
 import com.android.contacts.data.settings.model.SortOrder
 import com.android.contacts.di.core.IoDispatcher
-import com.android.contacts.domain.accounts.model.AccountModel
 import com.android.contacts.util.core.observeContentUri
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject

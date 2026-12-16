@@ -57,7 +57,6 @@ public final class QuickContactEvent {
 
     public static final class ActionType {
         public static final int UNKNOWN_ACTION = 0;
-        public static final int START = 1;
         public static final int STAR = 2;
         public static final int UNSTAR = 3;
         public static final int EDIT = 4;

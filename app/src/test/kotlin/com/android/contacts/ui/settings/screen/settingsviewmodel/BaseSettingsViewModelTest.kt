@@ -6,6 +6,9 @@ import com.android.contacts.data.settings.model.SortOrder
 import com.android.contacts.data.settings.repository.DisplaySettingsRepository
 import com.android.contacts.data.simimport.model.SimImportResult
 import com.android.contacts.data.simimport.repository.SimImportResultRepository
+import com.android.contacts.domain.debug.usecase.ClearSeededTestData
+import com.android.contacts.domain.debug.usecase.ExportDatabase
+import com.android.contacts.domain.debug.usecase.SeedTestData
 import com.android.contacts.domain.settings.model.SettingsData
 import com.android.contacts.domain.settings.usecase.GetSettingsData
 import com.android.contacts.tests.MainDispatcherRule
@@ -31,6 +34,9 @@ internal abstract class BaseSettingsViewModelTest {
     protected val getSettingsData = mockk<GetSettingsData>()
     protected val displaySettingsRepository = mockk<DisplaySettingsRepository>(relaxed = true)
     protected val settingsUiStateMapper = mockk<SettingsUiStateMapper>()
+    protected val exportDatabase = mockk<ExportDatabase>(relaxed = true)
+    protected val seedTestData = mockk<SeedTestData>(relaxed = true)
+    protected val clearSeededTestData = mockk<ClearSeededTestData>(relaxed = true)
 
     protected val profiles = MutableStateFlow(ProfileData())
     protected val simImportResults = MutableSharedFlow<SimImportResult>(extraBufferCapacity = 1)
@@ -61,6 +67,9 @@ internal abstract class BaseSettingsViewModelTest {
             getSettingsData = getSettingsData,
             displaySettingsRepository = displaySettingsRepository,
             settingsUiStateMapper = settingsUiStateMapper,
+            exportDatabase = exportDatabase,
+            seedTestData = seedTestData,
+            clearSeededTestData = clearSeededTestData,
             simImportResultRepository = simImportResultRepository,
             profileRepository = profileRepository,
         )

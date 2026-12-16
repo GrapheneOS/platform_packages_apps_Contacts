@@ -32,6 +32,13 @@ internal class ContactDirectoryMapperTest {
     }
 
     @Test
+    fun map_mapsEnterpriseFlag() {
+        val result = subject.map(DirectoryColumn(id = 5L, isEnterprise = true))
+
+        assertEquals(ContactDirectory(id = 5L, isEnterprise = true), result)
+    }
+
+    @Test
     fun map_whenOptionalFieldsAreNull_keepsThemNull() {
         val result = subject.map(DirectoryColumn(id = 5L))
 

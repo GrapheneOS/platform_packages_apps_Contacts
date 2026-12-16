@@ -61,6 +61,7 @@ internal fun SettingsMainScreen(
     onAction: (Action) -> Unit,
     onNavigateBack: () -> Unit,
     onNavigateToAbout: () -> Unit,
+    onNavigateToDebug: () -> Unit,
     modifier: Modifier = Modifier,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
@@ -103,6 +104,7 @@ internal fun SettingsMainScreen(
                     -> onAction(Action.ItemClicked(id))
 
                     SettingsItemId.ABOUT -> onNavigateToAbout()
+                    SettingsItemId.DEBUG -> onNavigateToDebug()
                 }
             },
         )
@@ -350,6 +352,7 @@ private fun SettingsMainScreenPreview() {
             onAction = {},
             onNavigateBack = {},
             onNavigateToAbout = {},
+            onNavigateToDebug = {},
         )
     }
 }

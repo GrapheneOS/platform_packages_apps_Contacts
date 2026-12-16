@@ -1,6 +1,7 @@
 package com.android.contacts.ui.settings.screen
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -8,6 +9,9 @@ import android.content.ContentUris
 import android.content.Intent
 import android.icu.text.MessageFormat
 import android.net.Uri
+import android.nfc.NdefMessage
+import android.nfc.NdefRecord
+import android.nfc.NfcAdapter
 import android.provider.ContactsContract.Contacts
 import android.provider.ContactsContract.Settings as ContactsContractSettings
 import android.provider.Settings
@@ -17,7 +21,9 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import com.android.contacts.R
 import com.android.contacts.ui.UIIntents
+import com.android.contacts.ui.settings.debug.model.NfcVCardSample
 import com.android.contacts.ui.settings.screen.model.SettingsEffect as Effect
+import com.android.contacts.ui.vcard.nfc.NfcImportVCardActivity
 import com.android.contacts.util.ImplicitIntentsUtil
 import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
@@ -51,6 +57,7 @@ internal class SettingsEffectHandlerImpl(
             is Effect.ShowSimImportFailure -> showMessage(
                 activity.getString(R.string.sim_import_failed_toast),
             )
+            is Effect.ShowNfcVCardSamples -> showNfcVCardSamples()
         }
     }
 
@@ -110,6 +117,26 @@ internal class SettingsEffectHandlerImpl(
         )
 
         showMessage(format.format(mapOf("count" to importedCount)))
+    }
+
+    private fun showNfcVCardSamples() {
+        val samples = NfcVCardSample.entries
+        AlertDialog.Builder(activity)
+            .setTitle(R.string.debug_simulate_nfc_vcard)
+            .setItems(samples.map { it.label }.toTypedArray()) { _, which ->
+                simulateNfcVCard(samples[which])
+            }
+            .show()
+    }
+
+    private fun simulateNfcVCard(sample: NfcVCardSample) {
+        val record = NdefRecord.createMime(sample.mimeType, sample.bytes)
+        val intent = Intent(NfcAdapter.ACTION_NDEF_DISCOVERED)
+            .setClass(activity, NfcImportVCardActivity::class.java)
+            .setType(sample.mimeType)
+            .putExtra(NfcAdapter.EXTRA_NDEF_MESSAGES, arrayOf(NdefMessage(record)))
+
+        startActivity(intent)
     }
 
     private fun showMessage(message: String) {
