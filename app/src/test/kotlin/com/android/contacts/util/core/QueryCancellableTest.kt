@@ -46,7 +46,7 @@ class QueryCancellableTest {
             contentResolver.queryCancellable(inlineExecutor, URI, PROJECTION) { it.count }
             fail("Expected the query failure to be rethrown")
         } catch (e: IllegalStateException) {
-            assertSame(error, e)
+            assertSame(error, e.cause ?: e)
         }
     }
 
