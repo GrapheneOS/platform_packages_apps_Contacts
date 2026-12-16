@@ -213,42 +213,6 @@ internal class HomeScreenTest {
         assertEquals(listOf(Action.Selection.CancelClicked), actions)
     }
 
-    // Delete confirmation
-
-    @Test
-    fun whenDeleteConfirmationMessageIsSet_showsTheDialog() = runComposeUiTest {
-        setContent(selecting(deleteConfirmationMessage = DELETE_MESSAGE))
-
-        onNodeWithText(DELETE_MESSAGE).assertIsDisplayed()
-        onNodeWithText(string(R.string.deleteConfirmation_positive_button)).assertIsDisplayed()
-    }
-
-    @Test
-    fun whenDeleteConfirmationMessageIsNull_dialogIsHidden() = runComposeUiTest {
-        setContent(selecting(deleteConfirmationMessage = null))
-
-        onNodeWithText(DELETE_MESSAGE).assertDoesNotExist()
-        onNodeWithText(string(R.string.deleteConfirmation_positive_button)).assertDoesNotExist()
-    }
-
-    @Test
-    fun deleteDialogConfirm_sendsDeleteConfirmed() = runComposeUiTest {
-        setContent(selecting(deleteConfirmationMessage = DELETE_MESSAGE))
-
-        onNodeWithText(string(R.string.deleteConfirmation_positive_button)).performClick()
-
-        assertEquals(listOf(Action.Selection.DeleteConfirmed), actions)
-    }
-
-    @Test
-    fun deleteDialogCancel_sendsDeleteDismissed() = runComposeUiTest {
-        setContent(selecting(deleteConfirmationMessage = DELETE_MESSAGE))
-
-        onNodeWithText(string(android.R.string.cancel)).performClick()
-
-        assertEquals(listOf(Action.Selection.DeleteDismissed), actions)
-    }
-
     // Sync
 
     @Test
@@ -483,7 +447,6 @@ internal class HomeScreenTest {
 
     private companion object {
         const val SELECTION_TITLE = "1 selected"
-        const val DELETE_MESSAGE = "Delete selected contacts?"
         const val SYNC_OFF_MESSAGE = "Auto-sync is off. Tap to turn on."
         const val PULL_DISTANCE = 1500f
         val ALICE = ContactUiModel(key = ContactItemKey.Local(1L), name = "Alice Smith")
@@ -518,12 +481,11 @@ internal class HomeScreenTest {
             isImportVisible = isImportVisible,
         )
 
-        fun selecting(deleteConfirmationMessage: String? = null) = State.Content(
+        fun selecting() = State.Content(
             accountState = HomeAccountUiState.AllAccounts,
             contacts = contacts(ALICE.copy(isSelected = true), BOB),
             selectionTitle = SELECTION_TITLE,
             isSelecting = true,
-            deleteConfirmationMessage = deleteConfirmationMessage,
         )
     }
 }

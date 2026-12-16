@@ -195,9 +195,7 @@ internal class HomeViewModel @Inject constructor(
 
     private fun isKeyInputBlocked(): Boolean {
         val content = uiState.value as? UiState.Content ?: return false
-        val isDialogVisible = content.deleteConfirmationMessage != null ||
-            content.isEnableSyncConfirmationVisible
-        return content.isSelecting || isDialogVisible
+        return content.isSelecting || content.isEnableSyncConfirmationVisible
     }
 
     private fun KeyEvent.isSearchShortcut(): Boolean {

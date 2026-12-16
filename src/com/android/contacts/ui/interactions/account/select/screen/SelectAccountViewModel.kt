@@ -6,8 +6,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.android.contacts.data.accounts.repository.AccountsRepository
 import com.android.contacts.domain.accounts.model.AccountFilter
+import com.android.contacts.ui.interactions.account.select.screen.model.SelectAccountAction as Action
+import com.android.contacts.ui.interactions.account.select.screen.model.SelectAccountEffect as Effect
+import com.android.contacts.ui.interactions.account.select.screen.model.SelectAccountUiState as State
 import com.android.contacts.ui.simimport.screen.mapper.AccountUiModelMapper
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -18,10 +22,6 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
-import javax.inject.Inject
-import com.android.contacts.ui.interactions.account.select.screen.model.SelectAccountAction as Action
-import com.android.contacts.ui.interactions.account.select.screen.model.SelectAccountEffect as Effect
-import com.android.contacts.ui.interactions.account.select.screen.model.SelectAccountUiState as State
 
 internal interface SelectAccountScreenModel {
     val effects: Flow<Effect>

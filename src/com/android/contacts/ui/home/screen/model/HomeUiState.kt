@@ -22,7 +22,6 @@ internal sealed interface HomeUiState {
         val isLinkVisible: Boolean = false,
         val isCreateVisible: Boolean = false,
         val isImportVisible: Boolean = false,
-        val deleteConfirmationMessage: String? = null,
         val syncOffMessage: String? = null,
         val isEnableSyncConfirmationVisible: Boolean = false,
         val isRefreshing: Boolean = false,

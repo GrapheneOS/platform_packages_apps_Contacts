@@ -135,22 +135,6 @@ private fun HomeSelectionPreview() {
 
 @PreviewLightDark
 @Composable
-private fun HomeDeleteConfirmationPreview() {
-    ContactsPreviewTheme {
-        HomeContent(
-            uiState = State.Content(
-                contacts = previewContacts(selectedIds = setOf(1L)),
-                selectionTitle = "1 selected",
-                isSelecting = true,
-                deleteConfirmationMessage = "Delete selected contacts?",
-            ),
-            onAction = {},
-        )
-    }
-}
-
-@PreviewLightDark
-@Composable
 private fun HomeSyncOffPreview() {
     ContactsPreviewTheme {
         HomeContent(

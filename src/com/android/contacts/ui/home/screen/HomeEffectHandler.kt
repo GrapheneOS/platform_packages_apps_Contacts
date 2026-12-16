@@ -26,6 +26,7 @@ import com.android.contacts.ui.group.list.GroupsActivity
 import com.android.contacts.ui.home.screen.model.HomeAction as Action
 import com.android.contacts.ui.home.screen.model.HomeEffect as Effect
 import com.android.contacts.ui.interactions.account.filter.AccountFilterActivity
+import com.android.contacts.ui.interactions.deletion.ContactDeletionActivity
 import com.android.contacts.ui.search.SearchActivity
 import com.android.contacts.ui.settings.SettingsActivity
 import com.android.contacts.util.ImplicitIntentsUtil
@@ -39,6 +40,7 @@ internal interface HomeEffectHandler {
 internal class HomeEffectHandlerImpl(
     private val activity: Activity,
     private val accountFilterLauncher: ActivityResultLauncher<Intent>,
+    private val deletionLauncher: ActivityResultLauncher<Intent>,
     private val snackbarHostState: SnackbarHostState,
     private val coroutineScope: CoroutineScope,
     private val onAction: (Action) -> Unit,
@@ -54,7 +56,7 @@ internal class HomeEffectHandlerImpl(
             Effect.OpenSettings -> openSettings()
             Effect.OpenImport -> openImport()
             is Effect.ShareContacts -> shareContacts(effect.lookupKeys)
-            is Effect.DeleteContacts -> deleteContacts(effect.contactIds, effect.names)
+            is Effect.DeleteContacts -> deleteContacts(effect.contactIds)
             is Effect.LinkContacts -> linkContacts(effect.contactIds)
             is Effect.ShowGroupDeleted -> showGroupDeleted(effect.deletion)
             Effect.ShowConnectionError -> showConnectionError()
@@ -117,13 +119,9 @@ internal class HomeEffectHandlerImpl(
         }
     }
 
-    private fun deleteContacts(contactIds: List<Long>, names: List<String>) {
-        val intent = ContactSaveService.createDeleteMultipleContactsIntent(
-            activity,
-            contactIds.toLongArray(),
-            names.toTypedArray(),
-        )
-        ContactSaveService.startService(activity, intent)
+    private fun deleteContacts(contactIds: List<Long>) {
+        val intent = ContactDeletionActivity.buildIntent(activity, *contactIds.toLongArray())
+        deletionLauncher.launch(intent)
     }
 
     private fun linkContacts(contactIds: List<Long>) {

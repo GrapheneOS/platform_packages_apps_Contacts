@@ -256,8 +256,7 @@ internal class HomeViewModelActionTest : BaseHomeViewModelTest() {
             Action.Selection.SelectAllClicked,
             Action.Selection.ShareClicked,
             Action.Selection.DeleteClicked,
-            Action.Selection.DeleteConfirmed,
-            Action.Selection.DeleteDismissed,
+            Action.Selection.DeletionFinished,
             Action.Selection.LinkClicked,
         )
 
@@ -442,17 +441,6 @@ internal class HomeViewModelActionTest : BaseHomeViewModelTest() {
         viewModel.effects.test {
             assertFalse(viewModel.onKeyDown(keyEvent(KeyEvent.KEYCODE_A, char = 'a'.code)))
             assertFalse(viewModel.onKeyDown(keyEvent(KeyEvent.KEYCODE_SEARCH)))
-            expectNoEvents()
-        }
-    }
-
-    @Test
-    fun onKeyDown_whileTheDeleteConfirmationIsVisible_isNotHandled() = runTest {
-        uiStateMapper.mappedContent = MAPPED_CONTENT.copy(deleteConfirmationMessage = "Delete?")
-        val viewModel = loadedViewModel()
-
-        viewModel.effects.test {
-            assertFalse(viewModel.onKeyDown(keyEvent(KeyEvent.KEYCODE_A, char = 'a'.code)))
             expectNoEvents()
         }
     }

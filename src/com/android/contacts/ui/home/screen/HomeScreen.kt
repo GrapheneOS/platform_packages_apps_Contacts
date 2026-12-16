@@ -24,7 +24,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -122,14 +121,6 @@ internal fun HomeContent(
         ) {
             HomeContentInner(content, onAction, contentPadding)
         }
-    }
-
-    content?.deleteConfirmationMessage?.let { message ->
-        DeleteConfirmationDialog(
-            message = message,
-            onConfirm = { onAction(Action.Selection.DeleteConfirmed) },
-            onDismiss = { onAction(Action.Selection.DeleteDismissed) },
-        )
     }
 
     if (content?.isEnableSyncConfirmationVisible == true) {
@@ -364,26 +355,4 @@ private fun HomeEmpty(
             }
         }
     }
-}
-
-@Composable
-private fun DeleteConfirmationDialog(
-    message: String,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit,
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        text = { Text(text = message) },
-        confirmButton = {
-            TextButton(onClick = onConfirm) {
-                Text(stringResource(R.string.deleteConfirmation_positive_button))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(android.R.string.cancel))
-            }
-        },
-    )
 }

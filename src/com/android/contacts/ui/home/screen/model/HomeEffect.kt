@@ -38,7 +38,6 @@ internal sealed interface HomeEffect {
 
     data class DeleteContacts(
         val contactIds: List<Long>,
-        val names: List<String>,
     ) : HomeEffect
 
     data class LinkContacts(

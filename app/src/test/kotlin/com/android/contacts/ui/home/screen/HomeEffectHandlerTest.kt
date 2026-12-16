@@ -22,6 +22,8 @@ import com.android.contacts.ui.group.list.GroupsActivity
 import com.android.contacts.ui.home.screen.model.HomeAction as Action
 import com.android.contacts.ui.home.screen.model.HomeEffect as Effect
 import com.android.contacts.ui.interactions.account.filter.AccountFilterActivity
+import com.android.contacts.ui.interactions.deletion.ContactDeletionActivity
+import com.android.contacts.ui.interactions.deletion.screen.ContactDeletionViewModel
 import com.android.contacts.ui.interactions.importing.ImportActivity
 import com.android.contacts.ui.search.SearchActivity
 import com.android.contacts.ui.settings.SettingsActivity
@@ -53,12 +55,14 @@ internal class HomeEffectHandlerTest {
 
     private val activity = mockk<Activity>(relaxed = true)
     private val accountFilterLauncher = mockk<ActivityResultLauncher<Intent>>(relaxed = true)
+    private val deletionLauncher = mockk<ActivityResultLauncher<Intent>>(relaxed = true)
     private val snackbarHostState = SnackbarHostState()
     private val actions = mutableListOf<Action>()
 
     private val handler = HomeEffectHandlerImpl(
         activity = activity,
         accountFilterLauncher = accountFilterLauncher,
+        deletionLauncher = deletionLauncher,
         snackbarHostState = snackbarHostState,
         coroutineScope = TestScope(UnconfinedTestDispatcher()),
         onAction = actions::add,
@@ -240,21 +244,18 @@ internal class HomeEffectHandlerTest {
     // Delete & link
 
     @Test
-    fun deleteContacts_startsTheSaveServiceDeletion() {
-        handler.handle(
-            Effect.DeleteContacts(contactIds = listOf(1L, 2L), names = listOf("Alice", "Bob")),
-        )
+    fun deleteContacts_launchesTheContactDeletion() {
+        handler.handle(Effect.DeleteContacts(contactIds = listOf(1L, 2L)))
 
-        val intent = startedServiceIntent()
-        assertEquals(ContactSaveService.ACTION_DELETE_MULTIPLE_CONTACTS, intent.action)
-        assertEquals(ContactSaveService::class.java.name, intent.component?.className)
+        val intent = slot<Intent>()
+        verify { deletionLauncher.launch(capture(intent)) }
+        assertEquals(
+            ContactDeletionActivity::class.java.name,
+            intent.captured.component?.className,
+        )
         assertArrayEquals(
             longArrayOf(1L, 2L),
-            intent.getLongArrayExtra(ContactSaveService.EXTRA_CONTACT_IDS),
-        )
-        assertArrayEquals(
-            arrayOf("Alice", "Bob"),
-            intent.getStringArrayExtra(ContactSaveService.EXTRA_DISPLAY_NAME_ARRAY),
+            intent.captured.getLongArrayExtra(ContactDeletionViewModel.EXTRA_CONTACT_IDS),
         )
     }
 

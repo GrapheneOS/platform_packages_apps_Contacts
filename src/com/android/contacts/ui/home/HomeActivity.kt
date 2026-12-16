@@ -42,6 +42,11 @@ class HomeActivity : ComponentActivity() {
         ::onAccountFilterPicked,
     )
 
+    private val deletionLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult(),
+        ::onDeletionResult,
+    )
+
     private val notificationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission(),
     ) { /* No action needed */ }
@@ -64,6 +69,7 @@ class HomeActivity : ComponentActivity() {
         val effectHandler = HomeEffectHandlerImpl(
             activity = this,
             accountFilterLauncher = accountFilterLauncher,
+            deletionLauncher = deletionLauncher,
             snackbarHostState = snackbarHostState,
             coroutineScope = lifecycleScope,
             onAction = viewModel::onAction,
@@ -126,5 +132,10 @@ class HomeActivity : ComponentActivity() {
             ContactsAccountFilter::class.java,
         ) ?: return
         viewModel.onAction(HomeAction.AccountFilterPicked(filter))
+    }
+
+    private fun onDeletionResult(result: ActivityResult) {
+        if (result.resultCode != RESULT_OK) return
+        viewModel.onAction(HomeAction.Selection.DeletionFinished)
     }
 }

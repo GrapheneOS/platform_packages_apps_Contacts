@@ -84,7 +84,6 @@ internal class HomeUiStateMapperTest {
                 isLinkVisible = false,
                 isCreateVisible = true,
                 isImportVisible = false,
-                deleteConfirmationMessage = null,
                 syncOffMessage = null,
                 isEnableSyncConfirmationVisible = false,
                 isRefreshing = false,
@@ -263,63 +262,6 @@ internal class HomeUiStateMapperTest {
     @Test
     fun map_withContacts_hidesImport() {
         assertFalse(map().isImportVisible)
-    }
-
-    // Delete confirmation
-
-    @Test
-    fun map_whenDeleteConfirmationIsForTheSelection_hasTheMessage() {
-        val result = map(
-            state = HomeState(
-                selectedKeys = setOf(CONTACT_1.key),
-                deleteConfirmationKeys = setOf(CONTACT_1.key),
-            ),
-        )
-
-        assertEquals("Delete selected contacts?", result.deleteConfirmationMessage)
-    }
-
-    @Test
-    fun map_withoutDeleteConfirmation_hasNoMessage() {
-        val result = map(state = HomeState(selectedKeys = setOf(CONTACT_1.key)))
-
-        assertNull(result.deleteConfirmationMessage)
-    }
-
-    @Test
-    fun map_whenDeleteConfirmationIsForAnotherSelection_hasNoMessage() {
-        val result = map(
-            state = HomeState(
-                selectedKeys = setOf(CONTACT_2.key),
-                deleteConfirmationKeys = setOf(CONTACT_1.key),
-            ),
-        )
-
-        assertNull(result.deleteConfirmationMessage)
-    }
-
-    @Test
-    fun map_whenAConfirmedContactIsRemoved_hasNoMessage() {
-        val confirmedKeys = setOf(CONTACT_1.key, CONTACT_2.key)
-
-        val result = map(
-            state = HomeState(selectedKeys = confirmedKeys, deleteConfirmationKeys = confirmedKeys),
-            contacts = listOf(CONTACT_2, CONTACT_3),
-        )
-
-        assertNull(result.deleteConfirmationMessage)
-    }
-
-    @Test
-    fun map_whenAllConfirmedContactsAreRemoved_hasNoMessage() {
-        val confirmedKeys = setOf(CONTACT_1.key)
-
-        val result = map(
-            state = HomeState(selectedKeys = confirmedKeys, deleteConfirmationKeys = confirmedKeys),
-            contacts = listOf(CONTACT_2, CONTACT_3),
-        )
-
-        assertNull(result.deleteConfirmationMessage)
     }
 
     // Sync

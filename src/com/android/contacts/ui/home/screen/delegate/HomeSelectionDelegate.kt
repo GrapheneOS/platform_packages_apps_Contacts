@@ -41,8 +41,7 @@ internal class HomeSelectionDelegateImpl @Inject constructor(
             HomeAction.Selection.SelectAllClicked -> selectAll()
             HomeAction.Selection.ShareClicked -> onShareClick()
             HomeAction.Selection.DeleteClicked -> onDeleteClick()
-            HomeAction.Selection.DeleteConfirmed -> onDeleteConfirmed()
-            HomeAction.Selection.DeleteDismissed -> dismissDeleteConfirmation()
+            HomeAction.Selection.DeletionFinished -> clear()
             HomeAction.Selection.LinkClicked -> onLinkClick()
         }
     }
@@ -54,7 +53,7 @@ internal class HomeSelectionDelegateImpl @Inject constructor(
     }
 
     override fun clear() {
-        holder.update { it.copy(selectedKeys = emptySet(), deleteConfirmationKeys = null) }
+        holder.update { it.copy(selectedKeys = emptySet()) }
     }
 
     private fun toggle(key: ContactItemKey) {
@@ -65,7 +64,6 @@ internal class HomeSelectionDelegateImpl @Inject constructor(
                     in selectedKeys -> selectedKeys - key
                     else -> selectedKeys + key
                 },
-                deleteConfirmationKeys = null,
             )
         }
     }
@@ -76,7 +74,6 @@ internal class HomeSelectionDelegateImpl @Inject constructor(
         holder.update { state ->
             state.copy(
                 selectedKeys = contacts.mapTo(mutableSetOf()) { it.key },
-                deleteConfirmationKeys = null,
             )
         }
     }
@@ -95,32 +92,15 @@ internal class HomeSelectionDelegateImpl @Inject constructor(
     private fun onDeleteClick() {
         val selectedKeys = selectedKeys()
         if (selectedKeys.isEmpty()) return
-        holder.update { it.copy(deleteConfirmationKeys = selectedKeys) }
-    }
-
-    private fun onDeleteConfirmed() {
-        val confirmedKeys = holder.state.value.deleteConfirmationKeys
-        // The selection changed (a background sync, for example) after the confirmation opened
-        if (confirmedKeys == null || confirmedKeys != selectedKeys()) {
-            dismissDeleteConfirmation()
+        val contactIds = contacts
+            .filter { it.key in selectedKeys }
+            .mapNotNull { (it.key as? ContactItemKey.Local)?.id }
+        if (contactIds.isEmpty()) {
+            clear()
             return
         }
-        val deletable = contacts.filter {
-            it.key in confirmedKeys && it.key is ContactItemKey.Local
-        }
-        if (deletable.isNotEmpty()) {
-            holder.send(
-                HomeEffect.DeleteContacts(
-                    contactIds = deletable.map { (it.key as ContactItemKey.Local).id },
-                    names = deletable.map { it.name },
-                ),
-            )
-        }
-        clear()
-    }
-
-    private fun dismissDeleteConfirmation() {
-        holder.update { it.copy(deleteConfirmationKeys = null) }
+        // The selection is kept until DeletionFinished is received
+        holder.send(HomeEffect.DeleteContacts(contactIds))
     }
 
     private fun onLinkClick() {

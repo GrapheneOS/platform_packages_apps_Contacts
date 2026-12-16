@@ -41,9 +41,7 @@ internal sealed interface HomeAction {
 
         data object DeleteClicked : Selection
 
-        data object DeleteConfirmed : Selection
-
-        data object DeleteDismissed : Selection
+        data object DeletionFinished : Selection
 
         data object LinkClicked : Selection
     }
