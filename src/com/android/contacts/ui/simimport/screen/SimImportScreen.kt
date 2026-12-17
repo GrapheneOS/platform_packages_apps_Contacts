@@ -318,7 +318,7 @@ private fun ContactsList(
 @Composable
 private fun SimImportScreenPreview() {
     val account = AccountModel(name = "user@example.org")
-    val iconData = AccountIconData(iconRes = R.drawable.logo_quick_contacts_color_44in48dp)
+    val iconData = AccountIconData(iconRes = R.drawable.ic_work_profile)
     val accountUi = AccountUiModel(account = account, name = account.name, iconData = iconData)
     ContactsPreviewTheme {
         SimImportContent(
@@ -370,7 +370,7 @@ private fun SimImportScreenNoAccountsPreview() {
 @Composable
 private fun SimImportScreenNoContactsPreview() {
     val account = AccountModel(name = "user@example.org")
-    val iconData = AccountIconData(iconRes = R.drawable.logo_quick_contacts_color_44in48dp)
+    val iconData = AccountIconData(iconRes = R.drawable.ic_work_profile)
     val accountUi = AccountUiModel(account = account, name = account.name, iconData = iconData)
     ContactsPreviewTheme {
         SimImportContent(

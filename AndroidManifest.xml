@@ -62,7 +62,6 @@
         android:name="com.android.contacts.ContactsApplication"
         android:hardwareAccelerated="true"
         android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/applicationLabel"
         android:appCategory="social"
         android:supportsRtl="true"
@@ -321,9 +320,9 @@
         </receiver>
 
         <activity-alias
-            android:name="ContactShortcut"
-            android:icon="@drawable/logo_quick_contacts_color_44in48dp"
-            android:label="@string/shortcutContact"
+            android:name="alias.MessageShortcut"
+            android:icon="@mipmap/ic_shortcut_message"
+            android:label="@string/shortcutMessageContact"
             android:exported="true"
             android:targetActivity=".ui.selection.ContactSelectionActivity">
 
@@ -334,9 +333,10 @@
 
         </activity-alias>
 
+
         <activity-alias
             android:name="alias.DialShortcut"
-            android:icon="@drawable/logo_quick_contacts_dialer_color_44in48dp"
+            android:icon="@mipmap/ic_shortcut_dial"
             android:label="@string/shortcutDialContact"
             android:exported="true"
             android:targetActivity=".ui.selection.ContactSelectionActivity">
@@ -351,9 +351,9 @@
         </activity-alias>
 
         <activity-alias
-            android:name="alias.MessageShortcut"
-            android:icon="@drawable/logo_quick_contacts_mail_color_44in48dp"
-            android:label="@string/shortcutMessageContact"
+            android:name="ContactShortcut"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/shortcutContact"
             android:exported="true"
             android:targetActivity=".ui.selection.ContactSelectionActivity">
 
