@@ -96,7 +96,7 @@ class ImportDialogTest {
     }
 
     @Test
-    fun onVCardClick_triggersAction() = runComposeUiTest {
+    fun onVCardClicked_triggersAction() = runComposeUiTest {
         setScreenContent()
 
         fakeUiStateFlow.value = State(
@@ -105,7 +105,7 @@ class ImportDialogTest {
         )
         onNodeWithTag(IMPORT_VCARD_BUTTON_TEST_TAG).performClick()
 
-        verify { screenModel.onAction(Action.VCardClick) }
+        verify { screenModel.onAction(Action.VCardClicked) }
     }
 
     @Test
@@ -160,7 +160,7 @@ class ImportDialogTest {
         onNodeWithTag(IMPORT_SIM_CARD_BUTTON_TEST_TAG_PREFIX + simCardOption.subscriptionId)
             .performClick()
 
-        verify { screenModel.onAction(Action.SimOptionClick(simCardOption)) }
+        verify { screenModel.onAction(Action.SimOptionClicked(simCardOption)) }
     }
 
     @Test

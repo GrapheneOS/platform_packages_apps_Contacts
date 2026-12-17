@@ -160,7 +160,7 @@ internal class ContactDetailsViewModel @Inject constructor(
             is Action.Menu -> onMenuAction(action)
             is Action.Entry -> onEntryAction(action)
             is Action.PickerResult -> onPickerResult(action)
-            is Action.UndoGroupDeletionClick -> undoGroupDeletion(action.deletion)
+            is Action.UndoGroupDeletionClicked -> undoGroupDeletion(action.deletion)
             is Action.ScreenStarted -> isScreenStarted.value = true
             is Action.ScreenStopped -> isScreenStarted.value = false
         }
@@ -169,29 +169,29 @@ internal class ContactDetailsViewModel @Inject constructor(
     @Suppress("CyclomaticComplexMethod")
     private fun onMenuAction(action: Action.Menu) {
         when (action) {
-            is Action.BackClick -> sendNavigationEvent(NavEvent.Close)
-            is Action.StarClick -> toggleStarred()
-            is Action.SendToVoicemailClick -> toggleSendToVoicemail()
-            is Action.EditClick -> editContact()
-            is Action.AddDetailsClick -> editContact()
-            is Action.DeleteClick -> deleteContact()
-            is Action.ShareClick -> shareContact()
-            is Action.ShortcutClick -> createShortcut()
-            is Action.RecentCallClick -> sendEffect(Effect.ViewCallLog)
-            is Action.CallingSimClick -> showCallingSimPicker()
-            is Action.RingtoneClick -> pickRingtone()
-            is Action.JoinClick -> pickJoinTarget()
-            is Action.LinkedContactsClick -> viewLinkedContacts()
-            is Action.GroupClick -> sendEffect(Effect.ViewGroupMembers(action.groupId))
+            is Action.BackClicked -> sendNavigationEvent(NavEvent.Close)
+            is Action.StarClicked -> toggleStarred()
+            is Action.SendToVoicemailClicked -> toggleSendToVoicemail()
+            is Action.EditClicked -> editContact()
+            is Action.AddDetailsClicked -> editContact()
+            is Action.DeleteClicked -> deleteContact()
+            is Action.ShareClicked -> shareContact()
+            is Action.ShortcutClicked -> createShortcut()
+            is Action.RecentCallClicked -> sendEffect(Effect.ViewCallLog)
+            is Action.CallingSimClicked -> showCallingSimPicker()
+            is Action.RingtoneClicked -> pickRingtone()
+            is Action.JoinClicked -> pickJoinTarget()
+            is Action.LinkedContactsClicked -> viewLinkedContacts()
+            is Action.GroupClicked -> sendEffect(Effect.ViewGroupMembers(action.groupId))
         }
     }
 
     private fun onEntryAction(action: Action.Entry) {
         when (action) {
-            is Action.SetDefaultClick -> setDefault(action.dataId)
-            is Action.ClearDefaultClick -> clearDefault(action.dataId)
-            is Action.EntryClick -> performEntryAction(action.action)
-            is Action.CopyClick -> sendEffect(Effect.CopyToClipboard(action.label, action.text))
+            is Action.SetDefaultClicked -> setDefault(action.dataId)
+            is Action.ClearDefaultClicked -> clearDefault(action.dataId)
+            is Action.EntryClicked -> performEntryAction(action.action)
+            is Action.CopyClicked -> sendEffect(Effect.CopyToClipboard(action.label, action.text))
         }
     }
 

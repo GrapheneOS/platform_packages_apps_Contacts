@@ -138,16 +138,16 @@ internal class ContactSelectionViewModel @Inject constructor(
 
     override fun onAction(action: Action) {
         when (action) {
-            Action.CloseClick -> onCloseClick()
-            is Action.ContactClick -> onContactClick(action.key)
-            Action.SearchClick -> onSearchClick()
-            is Action.SearchQueryChange -> onSearchQueryChange(action.query)
-            Action.CreateClick -> onCreateClick()
-            Action.SubmitClick -> onSubmitClick()
+            Action.CloseClicked -> onCloseClicked()
+            is Action.ContactClicked -> onContactClicked(action.key)
+            Action.SearchClicked -> onSearchClicked()
+            is Action.SearchQueryChanged -> onSearchQueryChanged(action.query)
+            Action.CreateClicked -> onCreateClicked()
+            Action.SubmitClicked -> onSubmitClicked()
         }
     }
 
-    private fun onCloseClick() {
+    private fun onCloseClicked() {
         when (state.value.searchState) {
             is SearchState.Searching ->
                 state.update { it.copy(searchState = SearchState.Regular) }
@@ -156,7 +156,7 @@ internal class ContactSelectionViewModel @Inject constructor(
         }
     }
 
-    private fun onContactClick(key: ContactItemKey) {
+    private fun onContactClicked(key: ContactItemKey) {
         when {
             // Remote contacts can't be multi-selected, so they're returned right away
             mode.isMultiple && key is ContactItemKey.Local -> {
@@ -176,23 +176,23 @@ internal class ContactSelectionViewModel @Inject constructor(
         }
     }
 
-    private fun onSearchClick() {
+    private fun onSearchClicked() {
         state.update { state ->
             state.copy(searchState = SearchState.Searching(""))
         }
     }
 
-    private fun onSearchQueryChange(newQuery: String) {
+    private fun onSearchQueryChanged(newQuery: String) {
         state.update { state ->
             state.copy(searchState = SearchState.Searching(newQuery))
         }
     }
 
-    private fun onCreateClick() {
+    private fun onCreateClicked() {
         emitEffect(Effect.ForwardToEditor.CreateContact)
     }
 
-    private fun onSubmitClick() {
+    private fun onSubmitClicked() {
         finishWithResult(state.value.selectedKeys)
     }
 

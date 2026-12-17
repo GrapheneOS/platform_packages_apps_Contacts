@@ -85,7 +85,7 @@ class ImportViewModelTest {
         }
 
     @Test
-    fun onVCardClick_openVCardImport() =
+    fun onVCardClicked_openVCardImport() =
         runTest(context = mainDispatcherRule.testDispatcher) {
             val viewModel = createViewModel()
 
@@ -95,7 +95,7 @@ class ImportViewModelTest {
             }
 
             viewModel.effects.test {
-                viewModel.onAction(Action.VCardClick)
+                viewModel.onAction(Action.VCardClicked)
                 advanceUntilIdle()
                 assertEquals(Effect.OpenVCardImport, awaitItem())
             }

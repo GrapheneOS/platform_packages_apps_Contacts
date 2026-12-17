@@ -63,7 +63,7 @@ internal fun ContactDetailsTopAppBar(
             }
         },
         navigationIcon = {
-            IconButton(onClick = { onAction(Action.BackClick) }) {
+            IconButton(onClick = { onAction(Action.BackClicked) }) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                     contentDescription = stringResource(R.string.back_arrow_content_description),
@@ -75,12 +75,12 @@ internal fun ContactDetailsTopAppBar(
                 StarAction(
                     menu = menu,
                     isStarred = isStarred,
-                    onClick = { onAction(Action.StarClick) },
+                    onClick = { onAction(Action.StarClicked) },
                 )
 
                 EditAction(
                     editAction = menu.editAction,
-                    onClick = { onAction(Action.EditClick) },
+                    onClick = { onAction(Action.EditClicked) },
                 )
             }
         },

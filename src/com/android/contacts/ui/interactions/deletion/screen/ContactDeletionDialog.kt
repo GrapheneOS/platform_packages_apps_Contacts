@@ -47,7 +47,7 @@ private fun ContactDeletionDialogContent(
         }
         is State.Confirming -> {
             AlertDialog(
-                onDismissRequest = { onAction(Action.Dismiss) },
+                onDismissRequest = { onAction(Action.Dismissed) },
                 text = {
                     Text(
                         text = stringResource(uiState.messageRes),
@@ -56,7 +56,7 @@ private fun ContactDeletionDialogContent(
                 },
                 confirmButton = {
                     TextButton(
-                        onClick = { onAction(Action.ConfirmClick) },
+                        onClick = { onAction(Action.ConfirmClicked) },
                         modifier = Modifier.testTag(CONTACT_DELETION_CONFIRM_BUTTON_TEST_TAG),
                     ) {
                         Text(stringResource(uiState.positiveButtonRes))
@@ -64,7 +64,7 @@ private fun ContactDeletionDialogContent(
                 },
                 dismissButton = {
                     TextButton(
-                        onClick = { onAction(Action.Dismiss) },
+                        onClick = { onAction(Action.Dismissed) },
                         modifier = Modifier.testTag(CONTACT_DELETION_CANCEL_BUTTON_TEST_TAG),
                     ) {
                         Text(stringResource(android.R.string.cancel))

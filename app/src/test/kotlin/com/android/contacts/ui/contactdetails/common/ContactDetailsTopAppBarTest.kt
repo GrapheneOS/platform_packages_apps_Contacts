@@ -60,7 +60,7 @@ internal class ContactDetailsTopAppBarTest {
 
         onNodeWithTag(CONTACT_DETAILS_STAR_TEST_TAG).performClick()
 
-        assertEquals(listOf(Action.StarClick), actions)
+        assertEquals(listOf(Action.StarClicked), actions)
     }
 
     @Test

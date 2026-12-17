@@ -80,7 +80,7 @@ class CallSubjectDialogTest {
 
         onNodeWithTag(CALL_SUBJECT_TEXT_FIELD_TEST_TAG).performTextInput("Hello")
 
-        verify { screenModel.onAction(Action.SubjectChange("Hello")) }
+        verify { screenModel.onAction(Action.SubjectChanged("Hello")) }
     }
 
     @Test
@@ -91,7 +91,7 @@ class CallSubjectDialogTest {
 
         onNodeWithTag(CALL_SUBJECT_TEXT_FIELD_TEST_TAG).performTextInput("Hello")
 
-        verify { screenModel.onAction(Action.SubjectChange("Hell")) }
+        verify { screenModel.onAction(Action.SubjectChanged("Hell")) }
     }
 
     @Test
@@ -112,7 +112,7 @@ class CallSubjectDialogTest {
         onNodeWithTag(CALL_SUBJECT_HISTORY_BUTTON_TEST_TAG).performClick()
         onNodeWithText("Call me back").performClick()
 
-        verify { screenModel.onAction(Action.HistorySubjectPick("Call me back")) }
+        verify { screenModel.onAction(Action.HistorySubjectPicked("Call me back")) }
     }
 
     @Test
@@ -121,7 +121,7 @@ class CallSubjectDialogTest {
 
         onNodeWithTag(CALL_SUBJECT_CALL_BUTTON_TEST_TAG).performClick()
 
-        verify { screenModel.onAction(Action.CallClick) }
+        verify { screenModel.onAction(Action.CallClicked) }
     }
 
     private fun ComposeUiTest.setScreenContent() {

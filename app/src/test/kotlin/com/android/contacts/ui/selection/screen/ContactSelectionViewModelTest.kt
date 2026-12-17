@@ -199,7 +199,7 @@ internal class ContactSelectionViewModelTest {
         val subject = createViewModel()
         collectUiState(subject)
 
-        subject.onAction(Action.SearchQueryChange("john"))
+        subject.onAction(Action.SearchQueryChanged("john"))
         runCurrent()
 
         assertEquals(SearchState.Searching("john"), lastUiMapperCall.state.searchState)
@@ -210,7 +210,7 @@ internal class ContactSelectionViewModelTest {
         val subject = createViewModel()
         collectUiState(subject)
 
-        subject.onAction(Action.SearchQueryChange("john"))
+        subject.onAction(Action.SearchQueryChanged("john"))
         advanceTimeBy(SEARCH_DEBOUNCE_MILLIS - 1)
         runCurrent()
 
@@ -229,9 +229,9 @@ internal class ContactSelectionViewModelTest {
             val subject = createViewModel()
             collectUiState(subject)
 
-            subject.onAction(Action.SearchQueryChange("j"))
+            subject.onAction(Action.SearchQueryChanged("j"))
             advanceTimeBy(SEARCH_DEBOUNCE_MILLIS / 2)
-            subject.onAction(Action.SearchQueryChange(" john "))
+            subject.onAction(Action.SearchQueryChanged(" john "))
             advanceUntilIdle()
 
             verify(exactly = 0) { getContactsForSelection(FILTER, "j") }
@@ -243,7 +243,7 @@ internal class ContactSelectionViewModelTest {
         val subject = createViewModel(Mode.Pick(searchQuery = "john"))
         collectUiState(subject)
 
-        subject.onAction(Action.SearchQueryChange(" "))
+        subject.onAction(Action.SearchQueryChanged(" "))
         runCurrent()
 
         verify(exactly = 1) { getContactsForSelection(FILTER, null) }
@@ -255,7 +255,7 @@ internal class ContactSelectionViewModelTest {
             val subject = createViewModel()
             collectUiState(subject)
 
-            subject.onAction(Action.SearchClick)
+            subject.onAction(Action.SearchClicked)
             advanceUntilIdle()
 
             assertEquals(SearchState.Searching(""), lastUiMapperCall.state.searchState)
@@ -290,8 +290,8 @@ internal class ContactSelectionViewModelTest {
         collectUiState(subject)
 
         subject.effects.test {
-            subject.onAction(Action.SearchClick)
-            subject.onAction(Action.CloseClick)
+            subject.onAction(Action.SearchClicked)
+            subject.onAction(Action.CloseClicked)
             advanceUntilIdle()
 
             assertEquals(SearchState.Regular, lastUiMapperCall.state.searchState)
@@ -304,7 +304,7 @@ internal class ContactSelectionViewModelTest {
         val subject = createViewModel()
 
         subject.effects.test {
-            subject.onAction(Action.CloseClick)
+            subject.onAction(Action.CloseClicked)
 
             assertEquals(Effect.Close(Result.Canceled), awaitItem())
         }
@@ -318,12 +318,12 @@ internal class ContactSelectionViewModelTest {
             val subject = createViewModel(Mode.Pick(multiple = true))
             collectUiState(subject)
 
-            subject.onAction(Action.ContactClick(local(1L)))
-            subject.onAction(Action.ContactClick(local(2L)))
+            subject.onAction(Action.ContactClicked(local(1L)))
+            subject.onAction(Action.ContactClicked(local(2L)))
             runCurrent()
             assertEquals(setOf(local(1L), local(2L)), lastUiMapperCall.state.selectedKeys)
 
-            subject.onAction(Action.ContactClick(local(1L)))
+            subject.onAction(Action.ContactClicked(local(1L)))
             runCurrent()
             assertEquals(setOf(local(2L)), lastUiMapperCall.state.selectedKeys)
             coVerify(exactly = 0) { effectMapper.map(any(), any()) }
@@ -336,7 +336,7 @@ internal class ContactSelectionViewModelTest {
             val subject = createViewModel(mode)
 
             subject.effects.test {
-                subject.onAction(Action.ContactClick(DIRECTORY_KEY))
+                subject.onAction(Action.ContactClicked(DIRECTORY_KEY))
 
                 assertEquals(MAPPED_EFFECT, awaitItem())
             }
@@ -350,7 +350,7 @@ internal class ContactSelectionViewModelTest {
             val subject = createViewModel(mode)
 
             subject.effects.test {
-                subject.onAction(Action.ContactClick(local(1L)))
+                subject.onAction(Action.ContactClicked(local(1L)))
 
                 assertEquals(MAPPED_EFFECT, awaitItem())
             }
@@ -362,9 +362,9 @@ internal class ContactSelectionViewModelTest {
         val subject = createViewModel()
 
         subject.effects.test {
-            subject.onAction(Action.ContactClick(local(1L)))
-            subject.onAction(Action.ContactClick(local(2L)))
-            subject.onAction(Action.SubmitClick)
+            subject.onAction(Action.ContactClicked(local(1L)))
+            subject.onAction(Action.ContactClicked(local(2L)))
+            subject.onAction(Action.SubmitClicked)
 
             assertEquals(MAPPED_EFFECT, awaitItem())
             expectNoEvents()
@@ -380,9 +380,9 @@ internal class ContactSelectionViewModelTest {
         val subject = createViewModel(mode)
 
         subject.effects.test {
-            subject.onAction(Action.ContactClick(local(1L)))
-            subject.onAction(Action.ContactClick(local(2L)))
-            subject.onAction(Action.SubmitClick)
+            subject.onAction(Action.ContactClicked(local(1L)))
+            subject.onAction(Action.ContactClicked(local(2L)))
+            subject.onAction(Action.SubmitClicked)
 
             assertEquals(MAPPED_EFFECT, awaitItem())
         }
@@ -396,7 +396,7 @@ internal class ContactSelectionViewModelTest {
             val subject = createViewModel(mode)
 
             subject.effects.test {
-                subject.onAction(Action.SubmitClick)
+                subject.onAction(Action.SubmitClicked)
 
                 assertEquals(MAPPED_EFFECT, awaitItem())
             }
@@ -410,7 +410,7 @@ internal class ContactSelectionViewModelTest {
         val subject = createViewModel()
 
         subject.effects.test {
-            subject.onAction(Action.CreateClick)
+            subject.onAction(Action.CreateClicked)
 
             assertEquals(Effect.ForwardToEditor.CreateContact, awaitItem())
         }
@@ -420,8 +420,8 @@ internal class ContactSelectionViewModelTest {
     fun state_isRestoredFromSavedState() = runTest(mainDispatcherRule.testDispatcher) {
         val savedStateHandle = savedStateHandle(ContactSelectionRequest(Mode.Pick(multiple = true)))
         val first = createViewModel(savedStateHandle)
-        first.onAction(Action.ContactClick(local(1L)))
-        first.onAction(Action.SearchQueryChange("john"))
+        first.onAction(Action.ContactClicked(local(1L)))
+        first.onAction(Action.SearchQueryChanged("john"))
 
         collectUiState(createViewModel(savedStateHandle))
 

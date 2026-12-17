@@ -90,7 +90,7 @@ internal fun ImportDialogContent(
     sheetState: SheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
 ) {
     ModalBottomSheet(
-        onDismissRequest = { onAction(Action.Dismiss) },
+        onDismissRequest = { onAction(Action.Dismissed) },
         sheetState = sheetState,
         sheetGesturesEnabled = false,
         dragHandle = null,
@@ -158,7 +158,7 @@ private fun ImportOptionsList(
                 VCardCell(
                     isFirst = true,
                     isLast = uiState.simCardOptions.isNullOrEmpty(),
-                    onClick = { onAction(Action.VCardClick) },
+                    onClick = { onAction(Action.VCardClicked) },
                 )
             }
         }
@@ -176,7 +176,7 @@ private fun ImportOptionsList(
                 },
                 isFirst = index == 0 && uiState.isVCardImportAvailable != true,
                 isLast = index == uiState.simCardOptions?.lastIndex,
-                onClick = { onAction(Action.SimOptionClick(option)) },
+                onClick = { onAction(Action.SimOptionClicked(option)) },
             )
         }
     }

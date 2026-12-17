@@ -83,7 +83,7 @@ internal class ContactDetailsScreenTest {
 
         onNodeWithTag(CONTACT_DETAILS_STAR_TEST_TAG).performClick()
 
-        verify { screenModel.onAction(Action.StarClick) }
+        verify { screenModel.onAction(Action.StarClicked) }
     }
 
     @Test

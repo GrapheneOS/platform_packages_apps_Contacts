@@ -4,19 +4,19 @@ import com.android.contacts.domain.contacts.model.ContactItemKey
 
 internal sealed interface ContactSelectionAction {
 
-    data object CloseClick : ContactSelectionAction
+    data object CloseClicked : ContactSelectionAction
 
-    data object SearchClick : ContactSelectionAction
+    data object SearchClicked : ContactSelectionAction
 
-    data object SubmitClick : ContactSelectionAction
+    data object SubmitClicked : ContactSelectionAction
 
-    data class SearchQueryChange(
+    data class SearchQueryChanged(
         val query: String,
     ) : ContactSelectionAction
 
-    data class ContactClick(
+    data class ContactClicked(
         val key: ContactItemKey,
     ) : ContactSelectionAction
 
-    data object CreateClick : ContactSelectionAction
+    data object CreateClicked : ContactSelectionAction
 }

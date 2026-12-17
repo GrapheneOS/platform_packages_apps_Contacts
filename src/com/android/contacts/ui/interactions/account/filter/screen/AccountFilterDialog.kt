@@ -81,7 +81,7 @@ internal fun AccountFilterDialogContent(
     sheetState: SheetState = rememberModalBottomSheetState(),
 ) {
     ModalBottomSheet(
-        onDismissRequest = { onAction(Action.Dismiss) },
+        onDismissRequest = { onAction(Action.Dismissed) },
         sheetState = sheetState,
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
         modifier = modifier,

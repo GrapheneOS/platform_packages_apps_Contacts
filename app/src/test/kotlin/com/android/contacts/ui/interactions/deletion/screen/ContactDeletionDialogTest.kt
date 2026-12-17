@@ -71,7 +71,7 @@ internal class ContactDeletionDialogTest {
 
         onNodeWithTag(CONTACT_DELETION_CONFIRM_BUTTON_TEST_TAG).performClick()
 
-        verify { screenModel.onAction(Action.ConfirmClick) }
+        verify { screenModel.onAction(Action.ConfirmClicked) }
     }
 
     @Test
@@ -80,7 +80,7 @@ internal class ContactDeletionDialogTest {
 
         onNodeWithTag(CONTACT_DELETION_CANCEL_BUTTON_TEST_TAG).performClick()
 
-        verify { screenModel.onAction(Action.Dismiss) }
+        verify { screenModel.onAction(Action.Dismissed) }
     }
 
     @Test

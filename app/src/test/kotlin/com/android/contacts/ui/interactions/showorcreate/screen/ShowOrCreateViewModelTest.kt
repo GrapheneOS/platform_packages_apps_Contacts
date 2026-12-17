@@ -199,7 +199,7 @@ class ShowOrCreateViewModelTest {
             )
             subject.effects.test {
                 advanceUntilIdle()
-                subject.onAction(ShowOrCreateAction.CreateConfirm)
+                subject.onAction(ShowOrCreateAction.CreateConfirmed)
                 advanceUntilIdle()
                 assertEquals(
                     ShowOrCreateEffect.CreateOrEditContact(ContactLookupQuery.Email(email)),
@@ -219,7 +219,7 @@ class ShowOrCreateViewModelTest {
             )
             subject.effects.test {
                 advanceUntilIdle()
-                subject.onAction(ShowOrCreateAction.CreateDismiss)
+                subject.onAction(ShowOrCreateAction.CreateDismissed)
                 advanceUntilIdle()
                 assertEquals(ShowOrCreateEffect.Close, awaitItem())
             }

@@ -81,11 +81,11 @@ class NonPhoneViewModelTest {
     }
 
     @Test
-    fun onAddToContactsClick_addToContacts() = runTest {
+    fun onAddToContactsClicked_addToContacts() = runTest {
         val subject = createViewModel(data = "tel:$PHONE_NUMBER".toUri())
 
         subject.effects.test {
-            subject.onAction(NonPhoneAction.AddToContactsClick)
+            subject.onAction(NonPhoneAction.AddToContactsClicked)
             assertEquals(NonPhoneEffect.AddToContacts(PHONE_NUMBER), awaitItem())
         }
     }
@@ -96,17 +96,17 @@ class NonPhoneViewModelTest {
 
         subject.effects.test {
             assertEquals(NonPhoneEffect.Close, awaitItem())
-            subject.onAction(NonPhoneAction.AddToContactsClick)
+            subject.onAction(NonPhoneAction.AddToContactsClicked)
             expectNoEvents()
         }
     }
 
     @Test
-    fun onDismiss_close() = runTest {
+    fun onDismissed_close() = runTest {
         val subject = createViewModel(data = "tel:$PHONE_NUMBER".toUri())
 
         subject.effects.test {
-            subject.onAction(NonPhoneAction.Dismiss)
+            subject.onAction(NonPhoneAction.Dismissed)
             assertEquals(NonPhoneEffect.Close, awaitItem())
         }
     }

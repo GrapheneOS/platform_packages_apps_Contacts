@@ -134,7 +134,7 @@ internal abstract class BaseContactDetailsUiStateMapperTest {
         state: ContactDetailsContent.Loaded,
     ): ContactSettingUiModel? {
         return state.settings.firstOrNull { setting ->
-            setting.action == ContactDetailsAction.SendToVoicemailClick
+            setting.action == ContactDetailsAction.SendToVoicemailClicked
         }
     }
 

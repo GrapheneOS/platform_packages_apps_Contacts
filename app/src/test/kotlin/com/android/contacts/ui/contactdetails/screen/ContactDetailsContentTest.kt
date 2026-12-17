@@ -166,7 +166,7 @@ internal class ContactDetailsContentTest {
 
         onNodeWithContentDescription("Coworkers").performClick()
 
-        assertEquals(listOf(Action.GroupClick(11L)), actions)
+        assertEquals(listOf(Action.GroupClicked(11L)), actions)
     }
 
     @Test
@@ -185,7 +185,7 @@ internal class ContactDetailsContentTest {
 
         onNodeWithText("Add phone number").performClick()
 
-        assertEquals(listOf(Action.AddDetailsClick), actions)
+        assertEquals(listOf(Action.AddDetailsClicked), actions)
     }
 
     @Test
@@ -212,7 +212,7 @@ internal class ContactDetailsContentTest {
 
         onNodeWithTag(CONTACT_DETAILS_STAR_TEST_TAG).performClick()
 
-        assertEquals(listOf(Action.StarClick), actions)
+        assertEquals(listOf(Action.StarClicked), actions)
     }
 
     @Test
@@ -254,7 +254,7 @@ internal class ContactDetailsContentTest {
         scrollToSetting("SHARE")
         onNodeWithTag(CONTACT_DETAILS_SETTING_TEST_TAG_PREFIX + "SHARE").performClick()
 
-        assertEquals(listOf(Action.ShareClick), actions)
+        assertEquals(listOf(Action.ShareClicked), actions)
     }
 
     @Test
@@ -268,7 +268,7 @@ internal class ContactDetailsContentTest {
         scrollToSetting("RINGTONE")
         onNodeWithTag(CONTACT_DETAILS_SETTING_TEST_TAG_PREFIX + "RINGTONE").performClick()
 
-        assertEquals(listOf(Action.RingtoneClick), actions)
+        assertEquals(listOf(Action.RingtoneClicked), actions)
     }
 
     @Test
@@ -293,7 +293,7 @@ internal class ContactDetailsContentTest {
             contactSettingUiModel(
                 icon = ContactSettingIcon.SEND_TO_VOICEMAIL,
                 title = "Send to voicemail",
-                action = Action.SendToVoicemailClick,
+                action = Action.SendToVoicemailClicked,
                 isChecked = true,
             ),
         )
@@ -356,7 +356,7 @@ internal class ContactDetailsContentTest {
 
         onNodeWithTag(CONTACT_DETAILS_QUICK_ACTION_TEST_TAG_PREFIX + "CALL").performClick()
 
-        assertEquals(listOf(Action.EntryClick(ContactEntryAction.Call("555 0001"))), actions)
+        assertEquals(listOf(Action.EntryClicked(ContactEntryAction.Call("555 0001"))), actions)
     }
 
     @Test
@@ -474,7 +474,7 @@ internal class ContactDetailsContentTest {
         val SHARE_SETTING = contactSettingUiModel(
             icon = ContactSettingIcon.SHARE,
             title = "Share",
-            action = Action.ShareClick,
+            action = Action.ShareClicked,
         )
 
         val SETTINGS = persistentListOf(
@@ -482,18 +482,18 @@ internal class ContactDetailsContentTest {
                 icon = ContactSettingIcon.RINGTONE,
                 title = "Set ringtone",
                 subtitle = "Bright Morning",
-                action = Action.RingtoneClick,
+                action = Action.RingtoneClicked,
             ),
             SHARE_SETTING,
             contactSettingUiModel(
                 icon = ContactSettingIcon.SHORTCUT,
                 title = "Create shortcut",
-                action = Action.ShortcutClick,
+                action = Action.ShortcutClicked,
             ),
             contactSettingUiModel(
                 icon = ContactSettingIcon.DELETE,
                 title = "Delete",
-                action = Action.DeleteClick,
+                action = Action.DeleteClicked,
                 isDestructive = true,
             ),
         )

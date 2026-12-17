@@ -88,12 +88,12 @@ internal class ContactDeletionViewModelTest {
     }
 
     @Test
-    fun onConfirmClick_deletesTheFoundContacts() = runTest(mainDispatcherRule.testDispatcher) {
+    fun onConfirmClicked_deletesTheFoundContacts() = runTest(mainDispatcherRule.testDispatcher) {
         val subject = createViewModel()
         advanceUntilIdle()
 
         subject.effects.test {
-            subject.onAction(Action.ConfirmClick)
+            subject.onAction(Action.ConfirmClicked)
             assertEquals(
                 Effect.Delete(contactUris = INFO.contactUris, names = INFO.names),
                 awaitItem(),
@@ -110,7 +110,7 @@ internal class ContactDeletionViewModelTest {
         advanceUntilIdle()
 
         subject.effects.test {
-            subject.onAction(Action.ConfirmClick)
+            subject.onAction(Action.ConfirmClicked)
             assertEquals(Effect.Close, awaitItem())
         }
     }
@@ -120,18 +120,18 @@ internal class ContactDeletionViewModelTest {
         val subject = createViewModel()
 
         subject.effects.test {
-            subject.onAction(Action.ConfirmClick)
+            subject.onAction(Action.ConfirmClicked)
             expectNoEvents()
         }
     }
 
     @Test
-    fun onDismiss_close() = runTest(mainDispatcherRule.testDispatcher) {
+    fun onDismissed_close() = runTest(mainDispatcherRule.testDispatcher) {
         val subject = createViewModel()
         advanceUntilIdle()
 
         subject.effects.test {
-            subject.onAction(Action.Dismiss)
+            subject.onAction(Action.Dismissed)
             assertEquals(Effect.Close, awaitItem())
         }
     }

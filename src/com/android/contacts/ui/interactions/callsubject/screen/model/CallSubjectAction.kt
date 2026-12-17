@@ -1,15 +1,15 @@
 package com.android.contacts.ui.interactions.callsubject.screen.model
 
 internal sealed interface CallSubjectAction {
-    data class SubjectChange(
+    data class SubjectChanged(
         val value: String,
     ) : CallSubjectAction
 
-    data class HistorySubjectPick(
+    data class HistorySubjectPicked(
         val subject: String,
     ) : CallSubjectAction
 
-    data object CallClick : CallSubjectAction
+    data object CallClicked : CallSubjectAction
 
-    data object Dismiss : CallSubjectAction
+    data object Dismissed : CallSubjectAction
 }

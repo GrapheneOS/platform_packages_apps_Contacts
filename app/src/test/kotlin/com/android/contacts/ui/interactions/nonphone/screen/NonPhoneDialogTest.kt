@@ -60,7 +60,7 @@ class NonPhoneDialogTest {
 
         onNodeWithTag(NON_PHONE_ADD_TO_CONTACTS_BUTTON_TEST_TAG).performClick()
 
-        verify { screenModel.onAction(Action.AddToContactsClick) }
+        verify { screenModel.onAction(Action.AddToContactsClicked) }
     }
 
     @Test
@@ -69,7 +69,7 @@ class NonPhoneDialogTest {
 
         onNodeWithTag(NON_PHONE_CLOSE_BUTTON_TEST_TAG).performClick()
 
-        verify { screenModel.onAction(Action.Dismiss) }
+        verify { screenModel.onAction(Action.Dismissed) }
     }
 
     private fun ComposeUiTest.setScreenContent() {

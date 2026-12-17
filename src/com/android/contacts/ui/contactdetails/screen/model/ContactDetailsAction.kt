@@ -9,38 +9,38 @@ internal sealed interface ContactDetailsAction {
     sealed interface Entry : ContactDetailsAction
     sealed interface PickerResult : ContactDetailsAction
 
-    data object BackClick : Menu
-    data object StarClick : Menu
-    data object EditClick : Menu
-    data object DeleteClick : Menu
-    data object ShareClick : Menu
-    data object ShortcutClick : Menu
-    data object RecentCallClick : Menu
-    data object CallingSimClick : Menu
-    data object RingtoneClick : Menu
-    data object SendToVoicemailClick : Menu
-    data object JoinClick : Menu
-    data object LinkedContactsClick : Menu
-    data object AddDetailsClick : Menu
+    data object BackClicked : Menu
+    data object StarClicked : Menu
+    data object EditClicked : Menu
+    data object DeleteClicked : Menu
+    data object ShareClicked : Menu
+    data object ShortcutClicked : Menu
+    data object RecentCallClicked : Menu
+    data object CallingSimClicked : Menu
+    data object RingtoneClicked : Menu
+    data object SendToVoicemailClicked : Menu
+    data object JoinClicked : Menu
+    data object LinkedContactsClicked : Menu
+    data object AddDetailsClicked : Menu
 
-    data class GroupClick(
+    data class GroupClicked(
         val groupId: Long,
     ) : Menu
 
-    data class EntryClick(
+    data class EntryClicked(
         val action: ContactEntryAction,
     ) : Entry
 
-    data class CopyClick(
+    data class CopyClicked(
         val label: String?,
         val text: String,
     ) : Entry
 
-    data class SetDefaultClick(
+    data class SetDefaultClicked(
         val dataId: Long,
     ) : Entry
 
-    data class ClearDefaultClick(
+    data class ClearDefaultClicked(
         val dataId: Long,
     ) : Entry
 
@@ -58,7 +58,7 @@ internal sealed interface ContactDetailsAction {
         val contactId: Long,
     ) : PickerResult
 
-    data class UndoGroupDeletionClick(
+    data class UndoGroupDeletionClicked(
         val deletion: GroupDeletion,
     ) : ContactDetailsAction
 

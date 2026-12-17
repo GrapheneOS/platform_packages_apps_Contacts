@@ -61,7 +61,7 @@ internal class AccountFilterViewModel @Inject constructor(
 
     override fun onAction(action: Action) {
         when (action) {
-            Action.Dismiss -> emitEffect(Close())
+            Action.Dismissed -> emitEffect(Close())
             is Action.ItemClicked -> emitEffect(Close(action.item.filter))
         }
     }

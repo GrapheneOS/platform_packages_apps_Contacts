@@ -69,7 +69,7 @@ internal fun ContactSelectionScreen(
     )
 
     BackHandler(enabled = state.searchState is SearchState.Searching) {
-        screenModel.onAction(Action.CloseClick)
+        screenModel.onAction(Action.CloseClicked)
     }
 }
 
@@ -125,8 +125,8 @@ internal fun ContactSelectionContent(
                     canCreate = state.canCreate,
                     allowMultiple = state.allowMultiple,
                     showAvatars = state.showAvatars,
-                    onCreateClick = { onAction(Action.CreateClick) },
-                    onContactClick = { onAction(Action.ContactClick(it)) },
+                    onCreateClick = { onAction(Action.CreateClicked) },
+                    onContactClick = { onAction(Action.ContactClicked(it)) },
                     contentPadding = contentPadding,
                     lazyListState = lazyListState,
                 )

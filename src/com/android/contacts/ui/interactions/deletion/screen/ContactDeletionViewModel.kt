@@ -58,8 +58,8 @@ internal class ContactDeletionViewModel @Inject constructor(
 
     override fun onAction(action: Action) {
         when (action) {
-            Action.ConfirmClick -> confirm()
-            Action.Dismiss -> emitEffect(Effect.Close)
+            Action.ConfirmClicked -> confirm()
+            Action.Dismissed -> emitEffect(Effect.Close)
         }
     }
 

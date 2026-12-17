@@ -31,11 +31,11 @@ import org.junit.Test
 internal class ContactDetailsViewModelActionTest : BaseContactDetailsViewModelTest() {
 
     @Test
-    fun onAction_withBackClick_closesTheScreen() = runTest {
+    fun onAction_withBackClicked_closesTheScreen() = runTest {
         val viewModel = createViewModel()
 
         viewModel.navigationEvents.test {
-            viewModel.onAction(ContactDetailsAction.BackClick)
+            viewModel.onAction(ContactDetailsAction.BackClicked)
 
             assertEquals(ContactDetailsNavEvent.Close, awaitItem())
             cancelAndIgnoreRemainingEvents()
@@ -43,14 +43,14 @@ internal class ContactDetailsViewModelActionTest : BaseContactDetailsViewModelTe
     }
 
     @Test
-    fun onAction_withStarClick_starsTheContact() = runTest {
+    fun onAction_withStarClicked_starsTheContact() = runTest {
         val viewModel = createViewModel().bindContact()
         viewModel.uiState.test {
             awaitItem()
             emitLoaded()
             awaitItem()
 
-            viewModel.onAction(ContactDetailsAction.StarClick)
+            viewModel.onAction(ContactDetailsAction.StarClicked)
             advanceUntilIdle()
 
             coVerify { contactActionsRepository.setStarred(LOOKUP_URI, true) }
@@ -62,7 +62,7 @@ internal class ContactDetailsViewModelActionTest : BaseContactDetailsViewModelTe
     fun onAction_withStarClickOnAStarredContact_removesTheStar() = runTest {
         val viewModel = loadedViewModel(contactDetails(isStarred = true))
 
-        viewModel.onAction(ContactDetailsAction.StarClick)
+        viewModel.onAction(ContactDetailsAction.StarClicked)
         advanceUntilIdle()
 
         coVerify { contactActionsRepository.setStarred(LOOKUP_URI, false) }
@@ -72,18 +72,18 @@ internal class ContactDetailsViewModelActionTest : BaseContactDetailsViewModelTe
     fun onAction_withStarClickBeforeTheContactLoads_doesNothing() = runTest {
         val viewModel = createViewModel().bindContact()
 
-        viewModel.onAction(ContactDetailsAction.StarClick)
+        viewModel.onAction(ContactDetailsAction.StarClicked)
         advanceUntilIdle()
 
         coVerify(exactly = 0) { contactActionsRepository.setStarred(any(), any()) }
     }
 
     @Test
-    fun onAction_withEditClick_cachesTheContactAndOpensTheEditor() = runTest {
+    fun onAction_withEditClicked_cachesTheContactAndOpensTheEditor() = runTest {
         val viewModel = loadedViewModel()
 
         viewModel.effects.test {
-            viewModel.onAction(ContactDetailsAction.EditClick)
+            viewModel.onAction(ContactDetailsAction.EditClicked)
 
             assertEquals(editContactEffect(), awaitItem())
             verify { contactDetailsRepository.cacheContact(loadedContact) }
@@ -92,11 +92,11 @@ internal class ContactDetailsViewModelActionTest : BaseContactDetailsViewModelTe
     }
 
     @Test
-    fun onAction_withAddDetailsClick_opensTheEditor() = runTest {
+    fun onAction_withAddDetailsClicked_opensTheEditor() = runTest {
         val viewModel = loadedViewModel()
 
         viewModel.effects.test {
-            viewModel.onAction(ContactDetailsAction.AddDetailsClick)
+            viewModel.onAction(ContactDetailsAction.AddDetailsClicked)
 
             assertEquals(editContactEffect(), awaitItem())
             cancelAndIgnoreRemainingEvents()
@@ -114,22 +114,22 @@ internal class ContactDetailsViewModelActionTest : BaseContactDetailsViewModelTe
         )
 
         viewModel.effects.test {
-            viewModel.onAction(ContactDetailsAction.DeleteClick)
+            viewModel.onAction(ContactDetailsAction.DeleteClicked)
             assertEquals(ContactDetailsEffect.ConfirmDelete(7L), awaitItem())
 
-            viewModel.onAction(ContactDetailsAction.ShareClick)
+            viewModel.onAction(ContactDetailsAction.ShareClicked)
             assertEquals(ContactDetailsEffect.ShareContact("lookup-key"), awaitItem())
 
-            viewModel.onAction(ContactDetailsAction.RingtoneClick)
+            viewModel.onAction(ContactDetailsAction.RingtoneClicked)
             assertEquals(ContactDetailsEffect.PickRingtone("content://tone/1"), awaitItem())
 
-            viewModel.onAction(ContactDetailsAction.JoinClick)
+            viewModel.onAction(ContactDetailsAction.JoinClicked)
             assertEquals(ContactDetailsEffect.PickJoinTarget(CONTACT_ID_UNDER_TEST), awaitItem())
 
-            viewModel.onAction(ContactDetailsAction.LinkedContactsClick)
+            viewModel.onAction(ContactDetailsAction.LinkedContactsClicked)
             assertEquals(ContactDetailsEffect.ViewLinkedContacts(LOOKUP_URI), awaitItem())
 
-            viewModel.onAction(ContactDetailsAction.GroupClick(11L))
+            viewModel.onAction(ContactDetailsAction.GroupClicked(11L))
             assertEquals(ContactDetailsEffect.ViewGroupMembers(11L), awaitItem())
 
             cancelAndIgnoreRemainingEvents()
@@ -137,10 +137,10 @@ internal class ContactDetailsViewModelActionTest : BaseContactDetailsViewModelTe
     }
 
     @Test
-    fun onAction_withShortcutClick_asksForAPinnedShortcut() = runTest {
+    fun onAction_withShortcutClicked_asksForAPinnedShortcut() = runTest {
         val viewModel = loadedViewModel()
 
-        viewModel.onAction(ContactDetailsAction.ShortcutClick)
+        viewModel.onAction(ContactDetailsAction.ShortcutClicked)
         advanceUntilIdle()
 
         verify {
@@ -169,7 +169,7 @@ internal class ContactDetailsViewModelActionTest : BaseContactDetailsViewModelTe
         )
 
         viewModel.effects.test {
-            viewModel.onAction(ContactDetailsAction.EditClick)
+            viewModel.onAction(ContactDetailsAction.EditClicked)
 
             assertEquals(ContactDetailsEffect.AddDirectoryContact(prefill), awaitItem())
             cancelAndIgnoreRemainingEvents()
@@ -185,7 +185,7 @@ internal class ContactDetailsViewModelActionTest : BaseContactDetailsViewModelTe
             ),
         )
 
-        viewModel.onAction(ContactDetailsAction.EditClick)
+        viewModel.onAction(ContactDetailsAction.EditClicked)
         advanceUntilIdle()
 
         verify {
@@ -204,7 +204,7 @@ internal class ContactDetailsViewModelActionTest : BaseContactDetailsViewModelTe
         advanceUntilIdle()
 
         viewModel.effects.test {
-            viewModel.onAction(ContactDetailsAction.EditClick)
+            viewModel.onAction(ContactDetailsAction.EditClicked)
 
             assertEquals(editContactEffect(), awaitItem())
             verify { contactDetailsRepository.cacheContact(loadedContact) }
@@ -213,12 +213,12 @@ internal class ContactDetailsViewModelActionTest : BaseContactDetailsViewModelTe
     }
 
     @Test
-    fun onAction_withEntryClick_asksTheHostToPerformTheAction() = runTest {
+    fun onAction_withEntryClicked_asksTheHostToPerformTheAction() = runTest {
         val action = ContactEntryAction.Call("4155551212")
         val viewModel = createViewModel().bindContact()
 
         viewModel.effects.test {
-            viewModel.onAction(ContactDetailsAction.EntryClick(action))
+            viewModel.onAction(ContactDetailsAction.EntryClicked(action))
 
             assertEquals(ContactDetailsEffect.PerformEntryAction(action), awaitItem())
             cancelAndIgnoreRemainingEvents()
@@ -226,11 +226,13 @@ internal class ContactDetailsViewModelActionTest : BaseContactDetailsViewModelTe
     }
 
     @Test
-    fun onAction_withCopyClick_asksTheHostToCopyTheText() = runTest {
+    fun onAction_withCopyClicked_asksTheHostToCopyTheText() = runTest {
         val viewModel = createViewModel().bindContact()
 
         viewModel.effects.test {
-            viewModel.onAction(ContactDetailsAction.CopyClick(label = "Phone", text = "4155551212"))
+            viewModel.onAction(
+                ContactDetailsAction.CopyClicked(label = "Phone", text = "4155551212")
+            )
 
             assertEquals(
                 ContactDetailsEffect.CopyToClipboard(label = "Phone", text = "4155551212"),
@@ -241,20 +243,20 @@ internal class ContactDetailsViewModelActionTest : BaseContactDetailsViewModelTe
     }
 
     @Test
-    fun onAction_withSetDefaultClick_marksTheDataItemAsDefault() = runTest {
+    fun onAction_withSetDefaultClicked_marksTheDataItemAsDefault() = runTest {
         val viewModel = createViewModel().bindContact()
 
-        viewModel.onAction(ContactDetailsAction.SetDefaultClick(42L))
+        viewModel.onAction(ContactDetailsAction.SetDefaultClicked(42L))
         advanceUntilIdle()
 
         coVerify { contactActionsRepository.setSuperPrimary(42L) }
     }
 
     @Test
-    fun onAction_withClearDefaultClick_clearsTheDefault() = runTest {
+    fun onAction_withClearDefaultClicked_clearsTheDefault() = runTest {
         val viewModel = createViewModel().bindContact()
 
-        viewModel.onAction(ContactDetailsAction.ClearDefaultClick(42L))
+        viewModel.onAction(ContactDetailsAction.ClearDefaultClicked(42L))
         advanceUntilIdle()
 
         coVerify { contactActionsRepository.clearPrimary(42L) }
@@ -306,7 +308,7 @@ internal class ContactDetailsViewModelActionTest : BaseContactDetailsViewModelTe
     fun onAction_withTheCallingSimPickerDismissed_writesNothing() = runTest {
         val viewModel = loadedViewModel()
 
-        viewModel.onAction(ContactDetailsAction.CallingSimClick)
+        viewModel.onAction(ContactDetailsAction.CallingSimClicked)
         viewModel.onAction(ContactDetailsAction.CallingSimDismissed)
         advanceUntilIdle()
 
@@ -316,10 +318,10 @@ internal class ContactDetailsViewModelActionTest : BaseContactDetailsViewModelTe
     }
 
     @Test
-    fun onAction_withSendToVoicemailClick_togglesTheFlag() = runTest {
+    fun onAction_withSendToVoicemailClicked_togglesTheFlag() = runTest {
         val viewModel = loadedViewModel(contactDetails(isSendToVoicemail = false))
 
-        viewModel.onAction(ContactDetailsAction.SendToVoicemailClick)
+        viewModel.onAction(ContactDetailsAction.SendToVoicemailClicked)
         advanceUntilIdle()
 
         coVerify { contactActionsRepository.setSendToVoicemail(LOOKUP_URI, true) }
@@ -329,7 +331,7 @@ internal class ContactDetailsViewModelActionTest : BaseContactDetailsViewModelTe
     fun onAction_withSendToVoicemailClickWhenEnabled_turnsTheFlagOff() = runTest {
         val viewModel = loadedViewModel(contactDetails(isSendToVoicemail = true))
 
-        viewModel.onAction(ContactDetailsAction.SendToVoicemailClick)
+        viewModel.onAction(ContactDetailsAction.SendToVoicemailClicked)
         advanceUntilIdle()
 
         coVerify { contactActionsRepository.setSendToVoicemail(LOOKUP_URI, false) }
@@ -339,8 +341,8 @@ internal class ContactDetailsViewModelActionTest : BaseContactDetailsViewModelTe
     fun onAction_withRepeatedStarClicks_togglesFromThePendingValue() = runTest {
         val viewModel = loadedViewModel(contactDetails(isStarred = false))
 
-        viewModel.onAction(ContactDetailsAction.StarClick)
-        viewModel.onAction(ContactDetailsAction.StarClick)
+        viewModel.onAction(ContactDetailsAction.StarClicked)
+        viewModel.onAction(ContactDetailsAction.StarClicked)
         advanceUntilIdle()
 
         coVerifyOrder {
@@ -353,8 +355,8 @@ internal class ContactDetailsViewModelActionTest : BaseContactDetailsViewModelTe
     fun onAction_withRepeatedSendToVoicemailClicks_togglesFromThePendingValue() = runTest {
         val viewModel = loadedViewModel(contactDetails(isSendToVoicemail = false))
 
-        viewModel.onAction(ContactDetailsAction.SendToVoicemailClick)
-        viewModel.onAction(ContactDetailsAction.SendToVoicemailClick)
+        viewModel.onAction(ContactDetailsAction.SendToVoicemailClicked)
+        viewModel.onAction(ContactDetailsAction.SendToVoicemailClicked)
         advanceUntilIdle()
 
         coVerifyOrder {
@@ -370,9 +372,9 @@ internal class ContactDetailsViewModelActionTest : BaseContactDetailsViewModelTe
         } throws SecurityException("not permitted")
         val viewModel = loadedViewModel(contactDetails(isStarred = false))
 
-        viewModel.onAction(ContactDetailsAction.StarClick)
+        viewModel.onAction(ContactDetailsAction.StarClicked)
         advanceUntilIdle()
-        viewModel.onAction(ContactDetailsAction.StarClick)
+        viewModel.onAction(ContactDetailsAction.StarClicked)
         advanceUntilIdle()
 
         coVerify(exactly = 2) { contactActionsRepository.setStarred(LOOKUP_URI, true) }
@@ -385,9 +387,9 @@ internal class ContactDetailsViewModelActionTest : BaseContactDetailsViewModelTe
         } throws IllegalStateException("no writable raw contact")
         val viewModel = loadedViewModel(contactDetails(isSendToVoicemail = false))
 
-        viewModel.onAction(ContactDetailsAction.SendToVoicemailClick)
+        viewModel.onAction(ContactDetailsAction.SendToVoicemailClicked)
         advanceUntilIdle()
-        viewModel.onAction(ContactDetailsAction.SendToVoicemailClick)
+        viewModel.onAction(ContactDetailsAction.SendToVoicemailClicked)
         advanceUntilIdle()
 
         coVerify(exactly = 2) { contactActionsRepository.setSendToVoicemail(LOOKUP_URI, true) }
@@ -498,10 +500,10 @@ internal class ContactDetailsViewModelActionTest : BaseContactDetailsViewModelTe
     }
 
     @Test
-    fun onAction_withUndoGroupDeletionClick_restoresTheGroup() = runTest {
+    fun onAction_withUndoGroupDeletionClicked_restoresTheGroup() = runTest {
         val viewModel = createViewModel()
 
-        viewModel.onAction(ContactDetailsAction.UndoGroupDeletionClick(GROUP_DELETION))
+        viewModel.onAction(ContactDetailsAction.UndoGroupDeletionClicked(GROUP_DELETION))
         advanceUntilIdle()
 
         coVerify { groupsRepository.restoreGroup(GROUP_DELETION) }

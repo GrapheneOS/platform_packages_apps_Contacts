@@ -100,7 +100,7 @@ internal class AccountFilterViewModelTest {
     }
 
     @Test
-    fun onDismiss_close() = runTest {
+    fun onDismissed_close() = runTest {
         onAccountsMap()
         val allItem = AccountFilterItem.All(1)
         onItems(listOf(allItem))
@@ -108,7 +108,7 @@ internal class AccountFilterViewModelTest {
         val viewModel = createViewModel()
 
         viewModel.effects.test {
-            viewModel.onAction(Action.Dismiss)
+            viewModel.onAction(Action.Dismissed)
             advanceUntilIdle()
             assertEquals(Effect.Close(filterPicked = null), awaitItem())
         }
