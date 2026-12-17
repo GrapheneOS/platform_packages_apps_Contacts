@@ -237,7 +237,7 @@ internal class ContactDetailsEffectHandlerImplTest {
 
         snackbarHostState.currentSnackbarData?.performAction()
 
-        assertEquals(listOf(Action.UndoGroupDeletionClick(GROUP_DELETION)), actions)
+        assertEquals(listOf(Action.UndoGroupDeletionClicked(GROUP_DELETION)), actions)
     }
 
     @Test

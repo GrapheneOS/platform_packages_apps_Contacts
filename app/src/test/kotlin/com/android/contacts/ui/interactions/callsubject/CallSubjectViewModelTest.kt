@@ -109,13 +109,13 @@ class CallSubjectViewModelTest {
         }
 
     @Test
-    fun subject_onSubjectChange_isUpdatedAndSaved() =
+    fun subject_onSubjectChanged_isUpdatedAndSaved() =
         runTest(context = mainDispatcherRule.testDispatcher) {
             val savedStateHandle = createSavedStateHandle()
             val viewModel = createViewModel(savedStateHandle = savedStateHandle)
 
             viewModel.uiState.test {
-                viewModel.onAction(Action.SubjectChange("Running late"))
+                viewModel.onAction(Action.SubjectChanged("Running late"))
                 advanceUntilIdle()
                 assertEquals("Running late", expectMostRecentItem().subject)
             }
@@ -126,25 +126,25 @@ class CallSubjectViewModelTest {
         }
 
     @Test
-    fun subject_onHistorySubjectPick_isUpdated() =
+    fun subject_onHistorySubjectPicked_isUpdated() =
         runTest(context = mainDispatcherRule.testDispatcher) {
             val viewModel = createViewModel()
 
             viewModel.uiState.test {
-                viewModel.onAction(Action.HistorySubjectPick("Call me back"))
+                viewModel.onAction(Action.HistorySubjectPicked("Call me back"))
                 advanceUntilIdle()
                 assertEquals("Call me back", expectMostRecentItem().subject)
             }
         }
 
     @Test
-    fun placeCall_onCallClick_isEmittedWithSubject() =
+    fun placeCall_onCallClicked_isEmittedWithSubject() =
         runTest(context = mainDispatcherRule.testDispatcher) {
             val viewModel = createViewModel()
-            viewModel.onAction(Action.SubjectChange("Running late"))
+            viewModel.onAction(Action.SubjectChanged("Running late"))
 
             viewModel.effects.test {
-                viewModel.onAction(Action.CallClick)
+                viewModel.onAction(Action.CallClicked)
                 advanceUntilIdle()
                 assertEquals(
                     Effect.PlaceCall(
@@ -158,25 +158,25 @@ class CallSubjectViewModelTest {
         }
 
     @Test
-    fun subject_onCallClick_isAddedToHistory() =
+    fun subject_onCallClicked_isAddedToHistory() =
         runTest(context = mainDispatcherRule.testDispatcher) {
             val viewModel = createViewModel()
-            viewModel.onAction(Action.SubjectChange("Running late"))
+            viewModel.onAction(Action.SubjectChanged("Running late"))
 
-            viewModel.onAction(Action.CallClick)
+            viewModel.onAction(Action.CallClicked)
             advanceUntilIdle()
 
             coVerify(exactly = 1) { callSubjectRepository.addToHistory("Running late") }
         }
 
     @Test
-    fun placeCall_onRepeatedCallClick_isEmittedOnce() =
+    fun placeCall_onRepeatedCallClicked_isEmittedOnce() =
         runTest(context = mainDispatcherRule.testDispatcher) {
             val viewModel = createViewModel()
 
             viewModel.effects.test {
-                viewModel.onAction(Action.CallClick)
-                viewModel.onAction(Action.CallClick)
+                viewModel.onAction(Action.CallClicked)
+                viewModel.onAction(Action.CallClicked)
                 advanceUntilIdle()
                 assertTrue(awaitItem() is Effect.PlaceCall)
                 expectNoEvents()
@@ -184,12 +184,12 @@ class CallSubjectViewModelTest {
         }
 
     @Test
-    fun close_onDismiss_isEmitted() =
+    fun close_onDismissed_isEmitted() =
         runTest(context = mainDispatcherRule.testDispatcher) {
             val viewModel = createViewModel()
 
             viewModel.effects.test {
-                viewModel.onAction(Action.Dismiss)
+                viewModel.onAction(Action.Dismissed)
                 advanceUntilIdle()
                 assertEquals(Effect.Close, awaitItem())
             }

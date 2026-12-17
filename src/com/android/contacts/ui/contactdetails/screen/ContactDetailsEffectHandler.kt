@@ -215,7 +215,7 @@ internal class ContactDetailsEffectHandlerImpl(
                 duration = SnackbarDuration.Long,
             )
             if (result == SnackbarResult.ActionPerformed) {
-                onAction(Action.UndoGroupDeletionClick(deletion))
+                onAction(Action.UndoGroupDeletionClicked(deletion))
             }
         }
     }

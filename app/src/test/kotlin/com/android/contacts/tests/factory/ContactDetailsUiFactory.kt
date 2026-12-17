@@ -113,7 +113,7 @@ internal fun contactSettingUiModel(
     icon: ContactSettingIcon = ContactSettingIcon.SHARE,
     title: String = "Share",
     subtitle: String? = null,
-    action: ContactDetailsAction = ContactDetailsAction.ShareClick,
+    action: ContactDetailsAction = ContactDetailsAction.ShareClicked,
     isDestructive: Boolean = false,
     isChecked: Boolean? = null,
 ): ContactSettingUiModel {

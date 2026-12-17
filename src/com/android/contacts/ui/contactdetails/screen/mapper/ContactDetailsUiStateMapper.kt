@@ -203,44 +203,44 @@ internal class ContactDetailsUiStateMapperImpl @Inject constructor(
             setting(
                 icon = ContactSettingIcon.CALLING_SIM,
                 titleResource = R.string.contact_details_set_calling_sim,
-                action = ContactDetailsAction.CallingSimClick,
+                action = ContactDetailsAction.CallingSimClicked,
             ).takeIf { callingSim != null },
             setting(
                 icon = ContactSettingIcon.RINGTONE,
                 titleResource = R.string.menu_set_ring_tone,
-                action = ContactDetailsAction.RingtoneClick,
+                action = ContactDetailsAction.RingtoneClicked,
                 subtitle = ringtoneSubtitle(details.customRingtone),
             ).takeIf { menu.isRingtoneVisible },
             setting(
                 icon = ContactSettingIcon.SEND_TO_VOICEMAIL,
                 titleResource = R.string.contact_details_send_to_voicemail,
-                action = ContactDetailsAction.SendToVoicemailClick,
+                action = ContactDetailsAction.SendToVoicemailClicked,
                 isChecked = details.isSendToVoicemail,
             ).takeIf { menu.isSendToVoicemailVisible },
             setting(
                 icon = ContactSettingIcon.SHARE,
                 titleResource = R.string.menu_share,
-                action = ContactDetailsAction.ShareClick,
+                action = ContactDetailsAction.ShareClicked,
             ).takeIf { menu.isShareVisible },
             setting(
                 icon = ContactSettingIcon.SHORTCUT,
                 titleResource = R.string.menu_create_contact_shortcut,
-                action = ContactDetailsAction.ShortcutClick,
+                action = ContactDetailsAction.ShortcutClicked,
             ).takeIf { menu.isShortcutVisible },
             setting(
                 icon = ContactSettingIcon.LINK,
                 titleResource = R.string.menu_joinAggregate,
-                action = ContactDetailsAction.JoinClick,
+                action = ContactDetailsAction.JoinClicked,
             ).takeIf { menu.isJoinVisible },
             setting(
                 icon = ContactSettingIcon.LINKED_CONTACTS,
                 titleResource = R.string.menu_linkedContacts,
-                action = ContactDetailsAction.LinkedContactsClick,
+                action = ContactDetailsAction.LinkedContactsClicked,
             ).takeIf { menu.isLinkedContactsVisible },
             setting(
                 icon = ContactSettingIcon.DELETE,
                 titleResource = R.string.menu_deleteContact,
-                action = ContactDetailsAction.DeleteClick,
+                action = ContactDetailsAction.DeleteClicked,
                 isDestructive = true,
             ).takeIf { menu.isDeleteVisible },
         ).toImmutableList()

@@ -49,11 +49,11 @@ internal class NonPhoneViewModel @Inject constructor(
 
     override fun onAction(action: Action) {
         when (action) {
-            Action.AddToContactsClick -> {
+            Action.AddToContactsClicked -> {
                 val phoneNumber = phoneNumber ?: return
                 emitEffect(Effect.AddToContacts(phoneNumber))
             }
-            Action.Dismiss -> {
+            Action.Dismissed -> {
                 emitEffect(Effect.Close)
             }
         }

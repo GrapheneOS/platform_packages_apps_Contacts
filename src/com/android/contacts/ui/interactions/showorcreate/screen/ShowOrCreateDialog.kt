@@ -47,7 +47,7 @@ private fun ShowOrCreateDialogContent(
         }
         is State.ConfirmingCreate -> {
             AlertDialog(
-                onDismissRequest = { onAction(Action.CreateDismiss) },
+                onDismissRequest = { onAction(Action.CreateDismissed) },
                 text = {
                     Text(
                         stringResource(
@@ -57,12 +57,12 @@ private fun ShowOrCreateDialogContent(
                     )
                 },
                 confirmButton = {
-                    TextButton(onClick = { onAction(Action.CreateConfirm) }) {
+                    TextButton(onClick = { onAction(Action.CreateConfirmed) }) {
                         Text(stringResource(android.R.string.ok))
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { onAction(Action.CreateDismiss) }) {
+                    TextButton(onClick = { onAction(Action.CreateDismissed) }) {
                         Text(stringResource(android.R.string.cancel))
                     }
                 },

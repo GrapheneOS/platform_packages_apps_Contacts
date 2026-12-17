@@ -70,7 +70,7 @@ internal fun SelectAccountDialogContent(
     sheetState: SheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
 ) {
     ModalBottomSheet(
-        onDismissRequest = { onAction(Action.Dismiss) },
+        onDismissRequest = { onAction(Action.Dismissed) },
         sheetState = sheetState,
         sheetGesturesEnabled = false,
         dragHandle = null,

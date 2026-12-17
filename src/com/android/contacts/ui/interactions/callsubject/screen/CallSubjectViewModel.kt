@@ -95,14 +95,14 @@ internal class CallSubjectViewModel @Inject constructor(
 
     override fun onAction(action: Action) {
         when (action) {
-            Action.CallClick -> onCallClick()
-            Action.Dismiss -> onDismiss()
-            is Action.HistorySubjectPick -> onHistoryPick(action.subject)
-            is Action.SubjectChange -> onSubjectChange(action)
+            Action.CallClicked -> onCallClicked()
+            Action.Dismissed -> onDismissed()
+            is Action.HistorySubjectPicked -> onHistoryPick(action.subject)
+            is Action.SubjectChanged -> onSubjectChanged(action)
         }
     }
 
-    private fun onCallClick() {
+    private fun onCallClicked() {
         if (isCalling) return
         isCalling = true
         val subject = uiState.value.subject
@@ -118,7 +118,7 @@ internal class CallSubjectViewModel @Inject constructor(
         }
     }
 
-    private fun onDismiss() {
+    private fun onDismissed() {
         emitEffect(Effect.Close)
     }
 
@@ -126,7 +126,7 @@ internal class CallSubjectViewModel @Inject constructor(
         _uiState.update { it.copy(subject = subject) }
     }
 
-    private fun onSubjectChange(action: Action.SubjectChange) {
+    private fun onSubjectChanged(action: Action.SubjectChanged) {
         _uiState.update { it.copy(subject = action.value) }
     }
 

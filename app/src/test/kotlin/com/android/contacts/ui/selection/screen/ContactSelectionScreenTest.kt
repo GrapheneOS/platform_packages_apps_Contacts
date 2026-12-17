@@ -78,21 +78,21 @@ internal class ContactSelectionScreenTest {
     }
 
     @Test
-    fun closeButton_sendsCloseClick() = runComposeUiTest {
+    fun closeButton_sendsCloseClicked() = runComposeUiTest {
         setContent(UiState(title = TITLE))
 
         onNodeWithTag(CONTACT_SELECTION_CLOSE_BUTTON_TEST_TAG).performClick()
 
-        assertEquals(listOf(Action.CloseClick), actions)
+        assertEquals(listOf(Action.CloseClicked), actions)
     }
 
     @Test
-    fun searchButton_whenSearchIsAvailable_sendsSearchClick() = runComposeUiTest {
+    fun searchButton_whenSearchIsAvailable_sendsSearchClicked() = runComposeUiTest {
         setContent(UiState(searchState = SearchState.Regular))
 
         onNodeWithTag(CONTACT_SELECTION_SEARCH_BUTTON_TEST_TAG).performClick()
 
-        assertEquals(listOf(Action.SearchClick), actions)
+        assertEquals(listOf(Action.SearchClicked), actions)
     }
 
     @Test
@@ -119,7 +119,7 @@ internal class ContactSelectionScreenTest {
     }
 
     @Test
-    fun submitButton_withSelection_sendsSubmitClick() = runComposeUiTest {
+    fun submitButton_withSelection_sendsSubmitClicked() = runComposeUiTest {
         setContent(UiState(allowMultiple = true, selectedCount = 2))
 
         onNodeWithTag(CONTACT_SELECTION_SUBMIT_BUTTON_TEST_TAG)
@@ -127,7 +127,7 @@ internal class ContactSelectionScreenTest {
             .assertTextContains(string(R.string.contactPickerDoneButton))
             .performClick()
 
-        assertEquals(listOf(Action.SubmitClick), actions)
+        assertEquals(listOf(Action.SubmitClicked), actions)
     }
 
     // Search
@@ -151,7 +151,7 @@ internal class ContactSelectionScreenTest {
         onNodeWithTag(CONTACT_SELECTION_SEARCH_FIELD_TEST_TAG).performTextInput("john")
         waitForIdle()
 
-        assertEquals(listOf(Action.SearchQueryChange("john")), actions)
+        assertEquals(listOf(Action.SearchQueryChanged("john")), actions)
     }
 
     @Test
@@ -172,16 +172,16 @@ internal class ContactSelectionScreenTest {
             .assert(hasEditableText(""))
             .assertTextContains(string(R.string.searchHint))
         onNodeWithTag(CONTACT_SELECTION_SEARCH_CLEAR_BUTTON_TEST_TAG).assertDoesNotExist()
-        assertEquals(listOf(Action.SearchQueryChange("")), actions)
+        assertEquals(listOf(Action.SearchQueryChanged("")), actions)
     }
 
     @Test
-    fun searchBackButton_sendsCloseClick() = runComposeUiTest {
+    fun searchBackButton_sendsCloseClicked() = runComposeUiTest {
         setContent(UiState(searchState = SearchState.Searching("john")))
 
         onNodeWithTag(CONTACT_SELECTION_SEARCH_BACK_BUTTON_TEST_TAG).performClick()
 
-        assertEquals(listOf(Action.CloseClick), actions)
+        assertEquals(listOf(Action.CloseClicked), actions)
     }
 
     // Content
@@ -251,14 +251,14 @@ internal class ContactSelectionScreenTest {
     }
 
     @Test
-    fun createButton_whenAllowed_sendsCreateClick() = runComposeUiTest {
+    fun createButton_whenAllowed_sendsCreateClicked() = runComposeUiTest {
         setContent(UiState(canCreate = true, listState = LOADED_EMPTY))
 
         onNodeWithTag(CONTACT_SELECTION_CREATE_BUTTON_TEST_TAG)
             .assertTextContains(string(R.string.header_entry_contact_list_adapter_header_title))
             .performClick()
 
-        assertEquals(listOf(Action.CreateClick), actions)
+        assertEquals(listOf(Action.CreateClicked), actions)
     }
 
     @Test
@@ -313,7 +313,7 @@ internal class ContactSelectionScreenTest {
         onNodeWithTag(contactSelectionSectionTestTag(section)).assertContainsText("Work Directory")
         onNodeWithTag(contactTag(section, contact)).performClick()
 
-        assertEquals(listOf(Action.ContactClick(contact.key)), actions)
+        assertEquals(listOf(Action.ContactClicked(contact.key)), actions)
     }
 
     @Test
@@ -331,12 +331,12 @@ internal class ContactSelectionScreenTest {
     }
 
     @Test
-    fun contactClick_sendsContactClick() = runComposeUiTest {
+    fun contactClick_sendsContactClicked() = runComposeUiTest {
         setContent(UiState(listState = contactList(ALICE, BOB)))
 
         onNodeWithTag(contactTag(Section.Undefined, BOB)).performClick()
 
-        assertEquals(listOf(Action.ContactClick(BOB.key)), actions)
+        assertEquals(listOf(Action.ContactClicked(BOB.key)), actions)
     }
 
     @Test
@@ -356,7 +356,7 @@ internal class ContactSelectionScreenTest {
         contactRow(contactTag(Section.Undefined, ALICE)).assertIsOff()
         contactRow(contactTag(Section.Undefined, selectedBob)).assertIsOn().performClick()
 
-        assertEquals(listOf(Action.ContactClick(BOB.key)), actions)
+        assertEquals(listOf(Action.ContactClicked(BOB.key)), actions)
     }
 
     // Screen
@@ -369,7 +369,7 @@ internal class ContactSelectionScreenTest {
         onNodeWithTag(CONTACT_SELECTION_TITLE_TEST_TAG).assertTextEquals(TITLE)
         onNodeWithTag(contactTag(Section.Undefined, ALICE)).performClick()
 
-        assertEquals(listOf(Action.ContactClick(ALICE.key)), screenModel.actions)
+        assertEquals(listOf(Action.ContactClicked(ALICE.key)), screenModel.actions)
     }
 
     @Test

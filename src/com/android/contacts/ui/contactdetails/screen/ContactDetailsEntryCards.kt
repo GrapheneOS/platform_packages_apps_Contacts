@@ -32,15 +32,15 @@ internal fun ContactDetailsEntryCard(
         groups = groups,
         isTopRounded = isTopRounded,
         onEntryClick = { entry ->
-            entry.action?.let { action -> onAction(Action.EntryClick(action)) }
+            entry.action?.let { action -> onAction(Action.EntryClicked(action)) }
         },
         onEntryCopyClick = { entry ->
-            entry.copyText?.let { text -> onAction(Action.CopyClick(entry.copyLabel, text)) }
+            entry.copyText?.let { text -> onAction(Action.CopyClicked(entry.copyLabel, text)) }
         },
-        onEntrySetDefaultClick = { entry -> onAction(Action.SetDefaultClick(entry.id)) },
-        onEntryClearDefaultClick = { entry -> onAction(Action.ClearDefaultClick(entry.id)) },
-        onEntryCallingSimClick = { onAction(Action.CallingSimClick) },
-        onEntryActionClick = { action -> onAction(Action.EntryClick(action)) },
+        onEntrySetDefaultClick = { entry -> onAction(Action.SetDefaultClicked(entry.id)) },
+        onEntryClearDefaultClick = { entry -> onAction(Action.ClearDefaultClicked(entry.id)) },
+        onEntryCallingSimClick = { onAction(Action.CallingSimClicked) },
+        onEntryActionClick = { action -> onAction(Action.EntryClicked(action)) },
         modifier = modifier,
     )
 }

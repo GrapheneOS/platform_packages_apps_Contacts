@@ -57,13 +57,13 @@ internal class ImportViewModel @Inject constructor(
 
     override fun onAction(action: Action) {
         when (action) {
-            Action.Dismiss -> {
+            Action.Dismissed -> {
                 emitEffect(Effect.Close)
             }
-            Action.VCardClick -> {
+            Action.VCardClicked -> {
                 emitEffect(Effect.OpenVCardImport)
             }
-            is Action.SimOptionClick -> {
+            is Action.SimOptionClicked -> {
                 emitEffect(Effect.OpenSimImport(action.simCardOption.subscriptionId))
             }
             is Action.AccountChosen -> {

@@ -92,7 +92,7 @@ internal fun CallSubjectContent(
     var showHistory by remember { mutableStateOf(false) }
 
     BasicAlertDialog(
-        onDismissRequest = { onAction(Action.Dismiss) },
+        onDismissRequest = { onAction(Action.Dismissed) },
         content = {
             Surface(
                 shape = AlertDialogDefaults.shape,
@@ -119,7 +119,7 @@ internal fun CallSubjectContent(
                             subjectEncoding = state.subjectEncoding,
                             onSubjectChange = {
                                 showHistory = false
-                                onAction(Action.SubjectChange(it))
+                                onAction(Action.SubjectChanged(it))
                             },
                             isHistoryAvailable = state.isHistoryAvailable,
                             onHistoryClick = { showHistory = !showHistory },
@@ -130,7 +130,7 @@ internal fun CallSubjectContent(
                             history = state.history,
                             onItemClick = {
                                 showHistory = false
-                                onAction(Action.HistorySubjectPick(it))
+                                onAction(Action.HistorySubjectPicked(it))
                             },
                         )
                     }
@@ -138,7 +138,7 @@ internal fun CallSubjectContent(
                     Spacer(Modifier.height(16.dp))
 
                     CallButton(
-                        onClick = { onAction(Action.CallClick) },
+                        onClick = { onAction(Action.CallClicked) },
                         modifier = Modifier.align(Alignment.End),
                     )
                 }

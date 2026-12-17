@@ -89,15 +89,15 @@ internal fun ContactSelectionTopAppBar(
                 enter = fadeIn(tween(ENTER_MILLIS)) + expandHorizontally(tween(ENTER_MILLIS)),
                 exit = fadeOut(tween(EXIT_FADE_MILLIS)) + shrinkHorizontally(tween(ENTER_MILLIS)),
             ) {
-                CloseButton(onClick = { onAction(Action.CloseClick) })
+                CloseButton(onClick = { onAction(Action.CloseClicked) })
             }
         },
         title = {
             TitleOrSearchField(
                 title = state.title,
                 searchState = state.searchState,
-                onQueryChange = { onAction(Action.SearchQueryChange(it)) },
-                onClose = { onAction(Action.CloseClick) },
+                onQueryChange = { onAction(Action.SearchQueryChanged(it)) },
+                onClose = { onAction(Action.CloseClicked) },
             )
         },
         actions = {
@@ -106,12 +106,12 @@ internal fun ContactSelectionTopAppBar(
                 enter = fadeIn(tween(ENTER_MILLIS)),
                 exit = fadeOut(tween(EXIT_FADE_MILLIS)),
             ) {
-                SearchButton(onClick = { onAction(Action.SearchClick) })
+                SearchButton(onClick = { onAction(Action.SearchClicked) })
             }
             if (state.allowMultiple) {
                 SubmitButton(
                     enabled = state.selectedCount > 0,
-                    onSubmit = { onAction(Action.SubmitClick) },
+                    onSubmit = { onAction(Action.SubmitClicked) },
                 )
             }
         },

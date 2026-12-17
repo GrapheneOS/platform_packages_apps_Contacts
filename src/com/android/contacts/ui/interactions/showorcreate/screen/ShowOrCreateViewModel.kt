@@ -64,11 +64,11 @@ internal class ShowOrCreateViewModel @Inject constructor(
 
     override fun onAction(action: Action) {
         when (action) {
-            Action.CreateConfirm -> {
+            Action.CreateConfirmed -> {
                 val query = query ?: return
                 emitEffect(Effect.CreateOrEditContact(query))
             }
-            Action.CreateDismiss -> {
+            Action.CreateDismissed -> {
                 emitEffect(Effect.Close)
             }
         }

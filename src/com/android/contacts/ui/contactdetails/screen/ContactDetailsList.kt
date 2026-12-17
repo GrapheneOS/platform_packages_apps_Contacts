@@ -142,7 +142,7 @@ private fun LazyListScope.headerItem(
 
         ContactDetailsHeader(
             header = header,
-            onNameLongClick = { onAction(Action.CopyClick(nameLabel, header.displayName)) },
+            onNameLongClick = { onAction(Action.CopyClicked(nameLabel, header.displayName)) },
             onNameBottomChanged = onNameBottomChanged,
             modifier = Modifier
                 .padding(itemPadding)
@@ -160,7 +160,7 @@ private fun LazyListScope.quickActionsItem(
     stickyHeader(key = QUICK_ACTIONS_KEY) {
         ContactDetailsQuickActions(
             quickActions = quickActions,
-            onActionClick = { action -> onAction(Action.EntryClick(action)) },
+            onActionClick = { action -> onAction(Action.EntryClicked(action)) },
             modifier = Modifier
                 .background(MaterialTheme.colorScheme.surface)
                 .padding(itemPadding)
@@ -181,7 +181,7 @@ private fun LazyListScope.groupsItem(
     item(key = GROUPS_KEY) {
         ContactDetailsGroups(
             groups = content.groups,
-            onGroupClick = { groupId -> onAction(Action.GroupClick(groupId)) },
+            onGroupClick = { groupId -> onAction(Action.GroupClicked(groupId)) },
             contentPadding = itemPadding,
             modifier = Modifier.padding(bottom = Tokens.groupChipSectionSpacing),
         )
@@ -242,7 +242,7 @@ private fun LazyListScope.emptyPromptItem(
     item(key = EMPTY_PROMPT_KEY) {
         ContactDetailsEmptyPrompt(
             prompt = emptyPrompt,
-            onEntryClick = { onAction(Action.AddDetailsClick) },
+            onEntryClick = { onAction(Action.AddDetailsClicked) },
             modifier = Modifier
                 .padding(itemPadding)
                 .padding(bottom = Tokens.cardGroupSpacing),
@@ -267,7 +267,7 @@ private fun LazyListScope.recentCallsSection(
     ) {
         ContactDetailsRecentCalls(
             recentCalls = content.recentCalls,
-            onRecentCallClick = { onAction(Action.RecentCallClick) },
+            onRecentCallClick = { onAction(Action.RecentCallClicked) },
         )
     }
 }

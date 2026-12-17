@@ -65,7 +65,7 @@ internal class SelectAccountViewModel @Inject constructor(
 
     override fun onAction(action: Action) {
         when (action) {
-            Action.Dismiss -> {
+            Action.Dismissed -> {
                 emitEffect(Effect.Close(account = null))
             }
             is Action.AccountSelected -> {

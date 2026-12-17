@@ -165,7 +165,7 @@ private fun previewSetting(
         icon = icon,
         title = title,
         subtitle = subtitle,
-        action = Action.RingtoneClick,
+        action = Action.RingtoneClicked,
         isDestructive = isDestructive,
         isChecked = isChecked,
     )

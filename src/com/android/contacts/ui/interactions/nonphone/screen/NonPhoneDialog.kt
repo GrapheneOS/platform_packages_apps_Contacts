@@ -54,7 +54,7 @@ private fun NonPhoneDialogContent(
         }
         is State.Showing -> {
             AlertDialog(
-                onDismissRequest = { onAction(Action.Dismiss) },
+                onDismissRequest = { onAction(Action.Dismissed) },
                 title = {
                     Text(stringResource(R.string.non_phone_caption))
                 },
@@ -68,7 +68,7 @@ private fun NonPhoneDialogContent(
                 },
                 confirmButton = {
                     TextButton(
-                        onClick = { onAction(Action.AddToContactsClick) },
+                        onClick = { onAction(Action.AddToContactsClicked) },
                         modifier = Modifier.testTag(NON_PHONE_ADD_TO_CONTACTS_BUTTON_TEST_TAG),
                     ) {
                         Text(stringResource(R.string.non_phone_add_to_contacts))
@@ -76,7 +76,7 @@ private fun NonPhoneDialogContent(
                 },
                 dismissButton = {
                     TextButton(
-                        onClick = { onAction(Action.Dismiss) },
+                        onClick = { onAction(Action.Dismissed) },
                         modifier = Modifier.testTag(NON_PHONE_CLOSE_BUTTON_TEST_TAG),
                     ) {
                         Text(stringResource(R.string.non_phone_close))
