@@ -122,7 +122,7 @@ public abstract class BaseAccountType extends AccountType {
         this.accountType = null;
         this.dataSet = null;
         this.titleRes = R.string.account_phone;
-        this.iconRes = R.mipmap.ic_launcher;
+        this.iconRes = R.drawable.ic_launcher_foreground;
     }
 
     protected static EditType buildPhoneType(int type) {
