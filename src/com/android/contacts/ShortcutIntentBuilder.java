@@ -300,11 +300,11 @@ public class ShortcutIntentBuilder {
             // Make the URI a direct tel: URI so that it will always continue to work
             phoneUri = Uri.fromParts(PhoneAccount.SCHEME_TEL, phoneNumber, null);
             icon = generatePhoneNumberIcon(drawable, phoneType, phoneLabel,
-                    R.drawable.quantum_ic_phone_vd_theme_24);
+                    R.drawable.ic_phone);
         } else {
             phoneUri = Uri.fromParts(ContactsUtils.SCHEME_SMSTO, phoneNumber, null);
             icon = generatePhoneNumberIcon(drawable, phoneType, phoneLabel,
-                    R.drawable.quantum_ic_message_vd_theme_24);
+                    R.drawable.ic_message);
         }
 
         final Intent shortcutIntent = new Intent(shortcutAction, phoneUri);
