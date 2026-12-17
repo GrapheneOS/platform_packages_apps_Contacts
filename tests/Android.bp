@@ -21,7 +21,7 @@ android_test {
     instrumentation_for: "Contacts",
 
     sdk_version: "current",
-    min_sdk_version: "21",
+    min_sdk_version: "36",
 
     static_libs: [
         "androidx.test.rules",
