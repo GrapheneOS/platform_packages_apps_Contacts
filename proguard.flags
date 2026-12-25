@@ -117,3 +117,5 @@
 -keepclassmembers class * {
   @com.google.common.annotations.VisibleForTesting *;
 }
+
+-dontobfuscate
